@@ -79,7 +79,7 @@
 > 本讲后面会把这个直觉精确化：结构 = reducibility（可归约性）——一个问题难在哪里，由它能把哪些问题编码进来决定。
 >
 > **接回正文**
-> 逐行读这张表还能得到一张"难度光谱预览"：s-t Shortest Path 是 P 的（Dijkstra，本课已证）；Negative Cycle 是 P 的（Bellman-Ford 或 Floyd-Warshall 检测负环，L12/L17）；Longest Simple Path 是 NP-complete 的（[第 3 页](#sec-reductions)正式登场）——注意它与 Shortest Path 只有 simple 一词之差，却从易解跳到极难；Subset Sum 是 weakly NP-complete 的（L18 的伪多项式 DP 是它最后的温柔）；Tetris 是 NP-complete 的（判定版为"给定方块序列能否活下来"，Breukelaar–Demaine–Hohenberger 等 2002（arXiv）/2003（COCOON）/2004（期刊）三处发表证明，见 "Tetris is Hard, Even to Approximate"）；Chess 是 EXP-complete 的——注意是推广到 $n \times n$ 棋盘才算 EXP-complete，普通 $8	imes8$ 棋盘是常数规模、理论上可蛮力穷举；
+> 逐行读这张表还能得到一张"难度光谱预览"：s-t Shortest Path 是 P 的（Dijkstra，本课已证）；Negative Cycle 是 P 的（Bellman-Ford 或 Floyd-Warshall 检测负环，L12/L17）；Longest Simple Path 是 NP-complete 的（[第 3 页](#sec-reductions)正式登场）——注意它与 Shortest Path 只有 simple 一词之差，却从易解跳到极难；Subset Sum 是 weakly NP-complete 的（L18 的伪多项式 DP 是它最后的温柔）；Tetris 是 NP-complete 的（判定版为"给定方块序列能否活下来"，Breukelaar–Demaine–Hohenberger 等 2002（arXiv）/2003（COCOON）/2004（期刊）三处发表证明，见 "Tetris is Hard, Even to Approximate"）；Chess 是 EXP-complete 的——注意是推广到 $n \times n$ 棋盘才算 EXP-complete，普通 $8\times8$ 棋盘是常数规模、理论上可蛮力穷举；
 >
 > Halting 根本不可判定——连"给够时间总能算完"都做不到。
 >
