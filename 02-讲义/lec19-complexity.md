@@ -2,13 +2,12 @@
 
 ## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span id="lec19" style="color:#c0392b">Lecture 19: Complexity（复杂度——决策问题、可判定性与 P/NP/EXP）</span>
 
-Massachusetts Institute of Technology
-Instructors: Erik Demaine, Jason Ku, and Justin Solomon
+> <span style="color:#7f8c8d;">本讲义出自 Massachusetts Institute of Technology（麻省理工学院），Instructors（授课教师）：Erik Demaine、Jason Ku、Justin Solomon</span>
 
 > <span style="color:#7f8c8d;">MIT 6.006 Spring 2020, Lecture 19 讲义（对应视频：Complexity）——衔接动态规划四讲 L15–L18 之后的独立收束讲：从"怎么设计快算法"转向"哪些问题根本不可能有快算法"。</span>
 > <span style="color:#7f8c8d;">本讲对应 CLRS 3/e 第 34 章 NP-Completeness（NP 完全性），书页 1048–1077：§34.1 Polynomial time（多项式时间，p1053）、§34.2 Polynomial-time verification（多项式时间验证，p1061）、§34.3 NP-completeness and reducibility（NP 完全性与归约，p1067，含 Lemma 34.6 / 34.7）。书页取自原书目录；本仓 01-教材 只译到书页 402，尚未收录本章译文。</span>
 
-🎥 *Demaine 开场如此定位本讲*："Today we're going to, in one lecture, cover an entire field, which is computational complexity... algorithms is mostly about showing how to solve problems well... And computational complexity is more about the lower bound side, proving that you can't solve a problem very well."（翻译：今天我们要用一节课覆盖一整个领域——computational complexity（计算复杂性）。算法课主要是展示如何把问题解决好；而计算复杂性更关心下界那一侧——证明你没法把某个问题解得很好。）
+🎥 *Demaine 开场如此定位本讲*（00:12）："Today we're going to, in one lecture, cover an entire field, which is computational complexity... algorithms is mostly about showing how to solve problems well... And computational complexity is more about the lower bound side, proving that you can't solve a problem very well."（翻译：今天我们要用一节课覆盖一整个领域——computational complexity（计算复杂性）。算法课主要是展示如何把问题解决好；而计算复杂性更关心下界那一侧——证明你没法把某个问题解得很好。）
 
 ---
 
@@ -56,11 +55,11 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 - 每个 problem 是一个函数 $p : \mathbb{N} \to \{0, 1\}$，即一个 infinite（无穷的）bit 串
 - （program（程序）的个数 $\left|\mathbb{N}\right|$，**countably infinite（可数无穷）**）小于（problem 的个数 $\left|\mathbb{R}\right|$，**uncountably infinite（不可数无穷）**）
 
-🎥 *Demaine 用"无穷的大小不一样"点破这一步的直觉*："There are also infinitely many integers. So that maybe doesn't seem that deep. But there's a difference in infinitude... infinite strings of bits are what's called uncountable. I think the most intuitive way to see this is... if I put a decimal or a binary point in front, this encodes a real number between 0 and 1."（翻译：整数也有无穷多个，所以这看起来也许没什么了不起。但无穷与无穷之间有大小之分……无穷 bit 串被称为不可数无穷。最直观的理解方式是——在无穷 bit 串前面加一个小数点，它就编码了 0 到 1 之间的一个实数。）
+🎥 *Demaine 用"无穷的大小不一样"点破这一步的直觉*（16:26）："There are also infinitely many integers. So that maybe doesn't seem that deep. But there's a difference in infinitude... infinite strings of bits are what's called uncountable. I think the most intuitive way to see this is... if I put a decimal or a binary point in front, this encodes a real number between 0 and 1."（翻译：整数也有无穷多个，所以这看起来也许没什么了不起。但无穷与无穷之间有大小之分……无穷 bit 串被称为不可数无穷。最直观的理解方式是——在无穷 bit 串前面加一个小数点，它就编码了 0 到 1 之间的一个实数。）
 - （证明用 Cantor's diagonalization argument（康托对角线论证），6.042 应该讲过）
 - 这证明了：**大多数决策问题不能被任何程序求解（即 undecidable，不可判定）**
 
-🎥 *Demaine 称这是本讲最令人吃惊的结论*："One result we'll prove today is that most problems actually have no algorithm, which is kind of shocking."（翻译：我们今天要证明的一个结论是——大多数问题实际上根本没有算法，这有点令人震惊。）
+🎥 *Demaine 称这是本讲最令人吃惊的结论*（01:36）："One result we'll prove today is that most problems actually have no algorithm, which is kind of shocking."（翻译：我们今天要证明的一个结论是——大多数问题实际上根本没有算法，这有点令人震惊。）
 - 例如 Halting problem（停机问题）就不可判定（6.045 里有很多精彩的证明）
 - 好在：我们通常思考的大多数问题在结构上都是 algorithmic（算法的），因而是可判定的
 
@@ -84,7 +83,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 **图 1-2**：EXP 的指数 $2^{n^{O(1)}}$ 与 P 的多项式 $n^{O(1)}$ 用的是**同一个** $O(1)$ 记号 —— 差别只在谁被指数化：$n$ 作底得多项式，$2$ 作底、$n^{O(1)}$ 作指数得指数。因此 $P \subsetneq EXP$ 不是「量」的差别（不是某个常数更大），而是 time hierarchy theorem 保证的严格分层；右列括号注把三个类的用途钉死：EXP 是「日常思考的问题所在」，P 才是本课的目标。*P and EXP share the same $O(1)$ exponent; only the base differs, and the time hierarchy theorem makes the gap strict rather than quantitative.*
 
-🎥 *Demaine 定义 P 与 EXP 时点明本课视角*："P is the set of all problems solvable in polynomial time. OK. So these are the problems that are efficiently solvable. P is set of all of them. And for contrast, EXP is the set of all problems solvable in exponential time. Exponential here means something like 2 to the n to the constant."（翻译：P 是所有能在多项式时间内求解的问题的集合——也就是能被高效求解的那些问题。作为对照，EXP 是所有能在指数时间内求解的问题的集合；这里的指数大致是 $2^{n^{O(1)}}$ 的意思。）
+🎥 *Demaine 定义 P 与 EXP 时点明本课视角*（01:48）："P is the set of all problems solvable in polynomial time. OK. So these are the problems that are efficiently solvable. P is set of all of them. And for contrast, EXP is the set of all problems solvable in exponential time. Exponential here means something like 2 to the n to the constant."（翻译：P 是所有能在多项式时间内求解的问题的集合——也就是能被高效求解的那些问题。作为对照，EXP 是所有能在指数时间内求解的问题的集合；这里的指数大致是 $2^{n^{O(1)}}$ 的意思。）
 - 这些集合两两不同：$P \subsetneq EXP \subsetneq R$（由 time hierarchy theorems（时间谱系定理）保证，见 6.045）
 - 例如 generalized chess（推广到 $n \times n$ 棋盘）属于 $EXP \setminus P$；标准 8×8 棋盘是有限问题、落在 P
 
@@ -151,7 +150,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 - **Open（未解）**：$P \stackrel{?}{=} NP$？$NP \stackrel{?}{=} EXP$？
 - 大多数人认为 $P \subsetneq NP \subsetneq EXP$（讲义原文如此；严格说 $P \subsetneq NP$ 是主流猜想，$NP$ 与 $EXP$ 的严格关系同样未证），即 **generating（生成）解比 checking（检查）解更难**
 
-🎥 *Demaine 说明这只是猜想而非定理*："People conjecture that P does not equal NP. It's sort of a standard conjecture in theoretical computer science. But we don't know how to prove whether P equals NP or does not equal NP."（翻译：人们猜想 $P \ne NP$。这是理论计算机科学里的一个标准猜想，但我们并不知道如何证明 $P = NP$ 还是 $P \ne NP$。）
+🎥 *Demaine 说明这只是猜想而非定理*（37:46）："People conjecture that P does not equal NP. It's sort of a standard conjecture in theoretical computer science. But we don't know how to prove whether P equals NP or does not equal NP."（翻译：人们猜想 $P \ne NP$。这是理论计算机科学里的一个标准猜想，但我们并不知道如何证明 $P = NP$ 还是 $P \ne NP$。）
 - 你若能证明其中任何一个方向，人们会给你很多钱（100 万美元的 Millennium Prize（千禧年大奖））
 - **我们为什么关心？** 若能证明某问题是 NP 中最难的问题，则当 $P \ne NP$ 时，该问题不可能在 polynomial time 内求解
 - **如何比较问题的难度？Reductions（归约）！**
@@ -176,7 +175,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ## <span style="color:#2471a3;font-weight:bold;">[section]</span> <span id="sec-reductions" style="color:#c0392b">Reductions（归约）</span>
 
-🎥 *Demaine 强调归约是全课反复使用的老朋友*："What does as hard as mean? This is our good friend reductions. We talk about reductions a lot in this class. Reductions are the easy way to use algorithms. You just take your problem, and you reduce it to a problem you already know how to solve."（翻译："至少一样难"是什么意思？就是我们这位老朋友 reductions（归约）。本课我们经常提到归约——归约是用算法的省力方式：把你的问题拿过来，归约成一个你已知怎么解的问题。）
+🎥 *Demaine 强调归约是全课反复使用的老朋友*（44:18）："What does as hard as mean? This is our good friend reductions. We talk about reductions a lot in this class. Reductions are the easy way to use algorithms. You just take your problem, and you reduce it to a problem you already know how to solve."（翻译："至少一样难"是什么意思？就是我们这位老朋友 reductions（归约）。本课我们经常提到归约——归约是用算法的省力方式：把你的问题拿过来，归约成一个你已知怎么解的问题。）
 
 - 假设你想求解 problem $A$
 - 一个办法是把 $A$ 转化成某个你知道怎么求解的 problem $B$
@@ -239,7 +238,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 - **Minesweeper（扫雷）、Sudoku（数独）以及大多数 puzzle（谜题）**
 - **Super Mario Bros.（超级马里奥）、Legend of Zelda（塞尔达传说）、Pokémon（宝可梦）以及大多数视频游戏都是 NP-hard 的（很多还更难）**
 
-🎥 *Demaine 提到视频游戏其实落在更高的复杂度类*："Super Mario Brothers is NP-hard. Legend of Zelda is NP-hard. Pokemon is NP-hard. These problems are actually all a little bit harder than NP in a different class called PSPACE, which I won't go into."（翻译：超级马里奥是 NP-hard，塞尔达传说是 NP-hard，宝可梦是 NP-hard。这些问题其实比 NP 还要再难一点，落在另一个叫 PSPACE 的类里——这个我就不展开了。）
+🎥 *Demaine 提到视频游戏其实落在更高的复杂度类*（58:25）："Super Mario Brothers is NP-hard. Legend of Zelda is NP-hard. Pokemon is NP-hard. These problems are actually all a little bit harder than NP in a different class called PSPACE, which I won't go into."（翻译：超级马里奥是 NP-hard，塞尔达传说是 NP-hard，宝可梦是 NP-hard。这些问题其实比 NP 还要再难一点，落在另一个叫 PSPACE 的类里——这个我就不展开了。）
 
 > > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这张清单是 NP-complete 问题的"名人堂"，也揭示了 complexity theory（计算复杂性理论）最反直觉的事实：**NP 完全性不是病态理论的专利，而是日常世界的常态**。逐类拆解前三类，后两类正文已展开。
 >
