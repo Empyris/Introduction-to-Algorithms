@@ -36,7 +36,7 @@ $P$ vs $NP$ 之前，判断一个问题难不难只能靠经验：没人做出�
 
 把它按量词拆开是 $\exists M\ \exists p\ \forall x$：机器和界是一次选定的，然后对所有输入都得对。
 
-定义 2（$NP$，verifier 版）：$L \in NP$ 当且仅当存在多项式时间谓词 $V$ 与多项式 $p$，使得
+定义 2（$NP$，verifier（验证器）版）：$L \in NP$ 当且仅当存在多项式时间谓词 $V$ 与多项式 $p$，使得
 
 ```math
 x \in L \iff \exists c,\ |c| \le p(|x|),\ V(x, c) = 1
@@ -245,10 +245,10 @@ $NP$-hard 不要求自己在 $NP$ 里：停机问题（Halting problem）是 $NP
 #### 目前战果（诚实版）
 
 - **尚未对 permanent（积和式） vs determinant（行列式）证出任何新下界**。
-- 出现障碍物（occurrence obstruction）这条路线已被证死：Bürgisser–Ikenmeyer–Panova 2019 证明「不存在 occurrence obstructions」，只能走 multiplicity obstructions。
+- 出现障碍物（occurrence obstruction）这条路线已被证死：Bürgisser–Ikenmeyer–Panova 2019 证明「不存在 occurrence obstructions（出现障碍物）」，只能走 multiplicity obstructions（重数障碍物）。
 - 其他模型（矩阵乘法、tensor rank（张量秩））上的分支我没逐条核实，所以不能写「GCT（几何复杂度理论）什么都没证出来」。
 
-为什么它值得知道：它是一条明确宣称「三大障碍全避」的路线（注意：AW 2008 只论证 GCT（几何复杂度理论）不受 relativization（相对化） / natural proofs（自然证明）影响，对 algebrization（代数化）是否真被避开并无定论）。如果它成功，那将是绕过 relativization 与 algebrization 的第一次（GCT 本来就不受 natural proofs 那条路线约束——见本段括注）。
+为什么它值得知道：它是一条明确宣称「三大障碍全避」的路线（注意：AW 2008 只论证 GCT（几何复杂度理论）不受 relativization（相对化） / natural proofs（自然证明）影响，对 algebrization（代数化）是否真被避开并无定论）。如果它成功，那将是绕过 relativization（相对化）与 algebrization（代数化）的第一次（GCT（几何复杂度理论）本来就不受 natural proofs（自然证明）那条路线约束——见本段括注）。
 
 坐标：Mulmuley–Sohoni, 2001, *Geometric Complexity Theory I*, SIAM J. Comput. 31(2):496–526, [DOI 10.1137/S009753970038715X](https://doi.org/10.1137/S009753970038715X)；Bürgisser–Ikenmeyer–Panova, 2019, *No occurrence obstructions in GCT*, JAMS 32(1):163–193, [DOI 10.1090/jams/908](https://doi.org/10.1090/jams/908)；综述 Mulmuley, *Comm. ACM* 55(6):98–107, [DOI 10.1145/2184319.2184341](https://doi.org/10.1145/2184319.2184341)
 
@@ -405,11 +405,11 @@ $P \ne NP$ 只说「没有多项式算法」，不说「$n^2$ 也不行」。细
 
 指数时间假设（ETH）说 $s_3 > 0$，即 3-SAT（三元可满足性）不能次指数求解；SETH（强指数时间假设）说 $\lim_{k \to \infty} s_k = 1$，等价于 $\forall \epsilon > 0$ 存在 $k$ 使 $k$-SAT 不能 $O(2^{(1-\epsilon)n})$ 解。
 
-出处：指数时间假设（ETH）与 $s_k$ 框架出自 Impagliazzo–Paturi 2001（"On the complexity of $k$-SAT"，JCSS 62(2):367–375）。SETH（强指数时间假设）的显式陈述与首次系统使用通常归给 Impagliazzo–Paturi–Zane 2001（"Which problems have strongly exponential complexity?"，JCSS 63(4):512–530）。
+出处：指数时间假设（ETH）与 $s_k$ 框架出自 Impagliazzo–Paturi 2001（"On the complexity of $k$-SAT"，JCSS 62(2):367–375）。强指数时间假设（SETH）的显式陈述与首次系统使用通常归给 Impagliazzo–Paturi–Zane 2001（"Which problems have strongly exponential complexity?"，JCSS 63(4):512–530）。
 
 这两种归属在文献里都在流通：$s_k \to 1$ 的形式 IP（交互式证明） 2001 已提出，而大量论文（如 Cygan et al.）把 SETH（强指数时间假设）归给 IP（交互式证明） 2001。写「只能归 IPZ 2001」过于绝对。
 
-导出的具体下界（都条件于 SETH）：
+导出的具体下界（都条件于 SETH（强指数时间假设））：
 
 最长公共子序列（LCS）不能 $O(n^{2-\epsilon})$（Abboud–Backurs–Vassilevska Williams, FOCS 2015）；Edit distance（编辑距离）不能 strongly subquadratic（强次二次）（Backurs–Indyk, STOC 2015）。
 
@@ -569,7 +569,7 @@ $P$ vs $NP$ 的独特地位不在于「它很难」，而在于**它是唯一一
 | ETH（指数时间假设） / SETH（强指数时间假设） | Impagliazzo–Paturi, *JCSS* 62(2):367–375, [DOI 10.1006/jcss.2000.1727](https://doi.org/10.1006/jcss.2000.1727)；Impagliazzo–Paturi–Zane, *JCSS* 63(4):512–530, [DOI 10.1006/jcss.2001.1774](https://doi.org/10.1006/jcss.2001.1774) | A |
 | LCS（最长公共子序列） / Edit distance（编辑距离）下界 | Abboud–Backurs–Vassilevska Williams, FOCS 2015, [DOI 10.1109/FOCS.2015.14](https://doi.org/10.1109/FOCS.2015.14)；Backurs–Indyk, STOC 2015, [DOI 10.1145/2746539.2746612](https://doi.org/10.1145/2746539.2746612) | A |
 | Grover / BBBV | Grover, STOC '96, [DOI 10.1145/237814.237866](https://doi.org/10.1145/237814.237866)；BBBV, *SICOMP* 26(5):1510–1523, [DOI 10.1137/S0097539796300933](https://doi.org/10.1137/S0097539796300933) | A |
-| $BQP$（量子多项式时间）$\not\subseteq PH$（多项式层级）（oracle） | Aaronson, STOC '10, [DOI 10.1145/1806689.1806711](https://doi.org/10.1145/1806689.1806711) | A |
+| $BQP$（量子多项式时间）$\not\subseteq PH$（多项式层级，oracle（谕示）） | Aaronson, STOC '10, [DOI 10.1145/1806689.1806711](https://doi.org/10.1145/1806689.1806711) | A |
 | 弱系统不可证性 | Pich–Santhanam STOC '21, [DOI 10.1145/3406325.3451117](https://doi.org/10.1145/3406325.3451117)；Li–Oliveira STOC '23, [DOI 10.1145/3564246.3585144](https://doi.org/10.1145/3564246.3585144) | A |
 | 3-SAT（三元可满足性）阈值 | 下界 3.52：Hajiaghayi–Sorkin 2003（IBM RC22942 / arXiv:math/0310193；同界 Kaporis–Kirousis–Lalas 2003）；上界 4.2667842940245：Achlioptas–Vorobyev 2026-12-06（arXiv:2611.40512v2）；阈值已定 4.266784294024443810…：Achlioptas–Vorobyev 2026-12-16（arXiv:2612.21251v2；Lean 4 formalization（形式化），Zenodo 25277249） | A |
 | 6.006 L19 的表述 | MIT OCW 6.006 Spring 2020, Lecture 19 | A |
