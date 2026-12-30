@@ -53,7 +53,7 @@
 
 因为许多程序把它用作中间步骤，所以 sorting（排序）是 computer science（计算机科学）中的一种 fundamental operation（基本操作）。因此，我们有大量优秀的排序算法可供使用。对给定的应用而言，哪个算法最好取决于——除其他因素外——item（待排序项）的数目、各项已部分有序的程度、对项值的可能限制、计算机的体系结构，以及所使用的存储设备类型：main memory（主存）、disk（磁盘）甚至 tape（磁带）。
 
-如果一个算法对每个输入实例都以正确的输出 halt（停机），我们就说该算法是正确的（correct）。我们说一个正确的算法解决了给定的计算问题。一个不正确的算法可能在某些输入实例上根本不停止，也可能以错误的答案停止。与你可能预期的相反，如果能够控制 error rate（错误率），不正确的算法有时也可能是有用的。在第 31 章研究寻找大素数的算法时，我们将看到一个错误率可控制的算法的例子。不过，通常我们只关心正确的算法。
+如果一个算法对每个输入实例都以正确的输出 halt（停机），我们就说该算法是 correct（正确的）。我们说一个正确的算法解决了给定的计算问题。一个不正确的算法可能在某些输入实例上根本不停止，也可能以错误的答案停止。与你可能预期的相反，如果能够控制 error rate（错误率），不正确的算法有时也可能是有用的。在第 31 章研究寻找大素数的算法时，我们将看到一个错误率可控制的算法的例子。不过，通常我们只关心正确的算法。
 
 算法可以用英语、计算机程序，甚至 hardware design（硬件设计）来描述。唯一的要求是，这种描述必须对所遵循的计算过程给出精确的描述。
 
@@ -61,7 +61,7 @@
 
 排序绝不是人们为其开发过算法的唯一计算问题。（看到这本书的厚度，你大概也早已猜到了。）算法的实际应用无处不在，下面是一些例子：
 
-- **人类基因组计划（Human Genome Project）**已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
+- **Human Genome Project**（人类基因组计划）已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 历史与算法的分工在这里最清楚：Human Genome Project（人类基因组计划）提供了问题规模，algorithm（算法）决定了这个问题在给定算力下是否可解。
 >
@@ -83,7 +83,7 @@
 >
 > 这类“数字随研究推进而变”的现象在算法书里很常见：input size（输入规模）的定义跟着对问题的理解走，而 complexity（复杂度）结论只依赖结构。所以被推翻的总是估计值，不是增长阶。
 
-- **互联网（Internet）**使全世界的人们能够快速访问和检索大量信息。借助巧妙的算法，互联网上的站点得以管理和操纵如此庞大的数据量。基本离不开算法的典型问题包括：为数据寻找良好的传输路由（解决此类问题的技术出现在第 24 章），以及利用搜索引擎快速找到承载特定信息的页面（相关技术在第 11 章和第 32 章）。
+- **Internet**（互联网）使全世界的人们能够快速访问和检索大量信息。借助巧妙的算法，互联网上的站点得以管理和操纵如此庞大的数据量。基本离不开算法的典型问题包括：为数据寻找良好的传输路由（解决此类问题的技术出现在第 24 章），以及利用搜索引擎快速找到承载特定信息的页面（相关技术在第 11 章和第 32 章）。
 
 ---
 
@@ -95,9 +95,9 @@
 
 ### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
-- **electronic commerce（电子商务）**使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
+- **electronic commerce**（电子商务）使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
 
-- **制造业及其他商业企业**常常需要以最有利的方式来分配稀缺资源。石油公司可能想知道把油井布置在何处才能使其期望利润（expected profit）最大化；政治候选人可能想知道把钱花在哪里购买竞选广告，才能使赢得选举的机会最大化；航空公司可能想以尽可能低的成本为航班安排机组人员，同时确保每个航班都有人覆盖并符合政府对机组排班的法规；互联网服务提供商可能想知道在哪里部署额外资源，才能更有效地服务其客户。所有这些都是可以用 linear programming（线性规划）解决的问题的例子，我们将在第 29 章中学习线性规划。
+- **制造业及其他商业企业**常常需要以最有利的方式来分配稀缺资源。石油公司可能想知道把油井布置在何处才能使其 expected profit（期望利润）最大化；政治候选人可能想知道把钱花在哪里购买竞选广告，才能使赢得选举的机会最大化；航空公司可能想以尽可能低的成本为航班安排机组人员，同时确保每个航班都有人覆盖并符合政府对机组排班的法规；互联网服务提供商可能想知道在哪里部署额外资源，才能更有效地服务其客户。所有这些都是可以用 linear programming（线性规划）解决的问题的例子，我们将在第 29 章中学习线性规划。
 
 虽然这些例子中的某些细节超出了本书的范围，但我们确实给出了适用于这些问题及问题领域的基础技术。我们还将展示如何解决许多具体的问题，包括下面这些：
 
@@ -189,17 +189,29 @@
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 拓展注：要把“没人找到多项式算法、也没人证明它不存在”这句读准，需要 P（多项式时间可解）与 NP（多项式时间可验证）这个框架。
 >
+> **本质**：两个类的差别只有一个词
+>
 > 两个类的差别只有一个词：解与验证。给一张填好的数独，验证合法性只要扫一遍棋盘，$9\times9$ 个格子每格常数检查，总共约 729 次比较；面对空盘找一个填法，合法终盘总数约 $6.7\times10^{21}$ 个，靠回溯搜索在最坏情况下要在这片空间里走很远。这就是“验证容易、求解未必容易”的最小可视化例子。
+>
+> **最小形式**：P、NP 与 NP-complete（NP 完全）的定义
 >
 > 严格一点的定义：P 是所有存在 polynomial-time（多项式时间）deterministic（确定性）algorithm（算法）的判定问题；NP 是所有“给定候选解后能在 polynomial-time（多项式时间）内验证”的判定问题。NP-complete（NP 完全）的含义更强：它们属于 NP，而且任何 NP 问题都能在 polynomial-time（多项式时间）内 reduction（归约）到它们。于是“一荣俱荣”：其中任何一个有了 polynomial-time（多项式时间）algorithm（算法），全体 NP 问题就都有了。
 >
+> **史实坐标**：Cook 1971 → Karp 1972 → 千禧年大奖
+>
 > 史实部分（已查一手线索）：NP 完全性的概念由 Stephen Cook 在 1971 年明确定义，并证明 propositional satisfiability（命题可满足性）是 NP-complete（NP 完全）的；Richard Karp 在 1972 年把这套方法扩展到一批组合问题；2000 年 Clay Mathematics Institute（克雷数学研究所）把“P 是否等于 NP”列入七个 Millennium Prize Problems（千禧年大奖难题），悬赏一百万美元。至今未决。
 >
+> **一个算得出的例子**：$100n^{2}$ 与 $2^{n}$ 的交叉点
+>
 > 一个可复算的规模感来自习题 1.2-3：最小的 $n$ 使 $100n^{2}$ 快于 $2^{n}$。代入：$n=14$ 时 $100n^{2}=19600$ 大于 $2^{14}=16384$；$n=15$ 时 $22500$ 小于 $32768$。所以指数 algorithm（算法）在极小规模上并不吃亏，痛点全在规模增长之后：$n=50$ 时 $2^{50}\approx1.1\times10^{15}$，按每秒 $10^{9}$ 次运算要 $1.1\times10^{6}$ 秒，约 13 天。
+>
+> **边界**：TSP 与 approximation algorithm（近似算法）
 >
 > traveling-salesman problem（旅行商问题）是这条界线的样板：$n$ 个城市的巡回路线有 $(n-1)!/2$ 条，$n=15$ 时约 $4.4\times10^{10}$，$n=20$ 时约 $6.1\times10^{16}$。第 35 章的 approximation algorithm（近似算法）不争最优，而是保证“解不超过最优值的某个固定倍数”——把不可算，换成可算加可证的误差。
 >
 > 三条出路怎么选：问题有可证明的近似比，走 approximation algorithm（近似算法）；输入分布已知或可采样，走 heuristic（启发式）与 randomization（随机化）；真实输入带额外结构（城市都沿一条公路），就挖结构把问题拉回可算区。识别出它是 NP-complete（NP 完全）本身就是成果——它替你省下的是几个月，而不是几个常数。
+>
+> **挂图与出口**：一个二分类器
 >
 > 收束：这一段的价值不在“难题很难”，而在于它给了一个二分类器。把问题分成“结构上可算”与“结构上大概不可算”，你的设计精力应当按这个分类分配，而不是按题目是否眼熟分配。
 >
@@ -246,19 +258,19 @@
 ### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **1.1-1**
-Give a real-world example that requires sorting or a real-world example that requires computing a convex hull.
+原文：Give a real-world example that requires sorting or a real-world example that requires computing a convex hull.
 
 **1.1-2**
-Other than speed, what other measures of efficiency might one use in a real-world setting?
+原文：Other than speed, what other measures of efficiency might one use in a real-world setting?
 
 **1.1-3**
-Select a data structure that you have seen previously, and discuss its strengths and limitations.
+原文：Select a data structure that you have seen previously, and discuss its strengths and limitations.
 
 **1.1-4**
-How are the shortest-path and traveling-salesman problems given above similar? How are they different?
+原文：How are the shortest-path and traveling-salesman problems given above similar? How are they different?
 
 **1.1-5**
-Come up with a real-world problem in which only the best solution will do. Then come up with one in which a solution that is "approximately" the best is good enough.
+原文：Come up with a real-world problem in which only the best solution will do. Then come up with one in which a solution that is "approximately" the best is good enough.
 
 ### Section 1.2（Algorithms as a technology，算法作为技术）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
@@ -369,7 +381,7 @@ Come up with a real-world problem in which only the best solution will do. Then 
 鉴于还有其他先进技术，你可能会怀疑算法在当代计算机上是否真的如此重要，这些技术包括：
 
 - advanced computer architectures and fabrication technologies（先进的计算机体系结构与制造技术），
-- easy-to-use, intuitive, graphical user interfaces (GUIs)（易用、直观的图形用户界面（GUIs）），
+- easy-to-use, intuitive, graphical user interfaces (GUIs)（易用、直观的图形用户界面，即 GUIs），
 - object-oriented systems（面向对象系统），
 - integrated Web technologies（集成化的 Web 技术），以及
 - fast networking, both wired and wireless（有线和无线的高速网络）。
@@ -395,19 +407,19 @@ Come up with a real-world problem in which only the best solution will do. Then 
 ### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **1.2-1**
-Give an example of an application that requires algorithmic content at the application level, and discuss the function of the algorithms involved.
+原文：Give an example of an application that requires algorithmic content at the application level, and discuss the function of the algorithms involved.
 
 **1.2-2**
-Suppose we are comparing implementations of insertion sort and merge sort on the same machine. For inputs of size $n$, insertion sort runs in $8n^2$ steps, while merge sort runs in $64n \lg n$ steps. For which values of $n$ does insertion sort beat merge sort?
+原文：Suppose we are comparing implementations of insertion sort and merge sort on the same machine. For inputs of size $n$, insertion sort runs in $8n^2$ steps, while merge sort runs in $64n \lg n$ steps. For which values of $n$ does insertion sort beat merge sort?
 
 **1.2-3**
-What is the smallest value of $n$ such that an algorithm whose running time is $100n^2$ runs faster than an algorithm whose running time is $2^n$ on the same machine?
+原文：What is the smallest value of $n$ such that an algorithm whose running time is $100n^2$ runs faster than an algorithm whose running time is $2^n$ on the same machine?
 
 ### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 **1-1** Comparison of running times（运行时间的比较）
 
-For each function $f(n)$ and time $t$ in the following table, determine the largest size $n$ of a problem that can be solved in time $t$, assuming that the algorithm to solve the problem takes $f(n)$ microseconds.
+原文：For each function $f(n)$ and time $t$ in the following table, determine the largest size $n$ of a problem that can be solved in time $t$, assuming that the algorithm to solve the problem takes $f(n)$ microseconds.
 
 ---
 
@@ -467,7 +479,7 @@ For each function $f(n)$ and time $t$ in the following table, determine the larg
 
 **Chapter notes**
 
-There are many excellent texts on the general topic of algorithms, including those by Aho, Hopcroft, and Ullman [5, 6]; Baase and Van Gelder [28]; Brassard and Bratley [54]; Dasgupta, Papadimitriou, and Vazirani [82]; Goodrich and Tamassia [148]; Hofri [175]; Horowitz, Sahni, and Rajasekaran [181]; Johnsonbaugh and Schaefer [193]; Kingston [205]; Kleinberg and Tardos [208]; Knuth [209, 210, 211]; Kozen [220]; Levitin [235]; Manber [242]; Mehlhorn [249, 250, 251]; Purdom and Brown [287]; Reingold, Nievergelt, and Deo [293]; Sedgewick [306]; Sedgewick and Flajolet [307]; Skiena [318]; and Wilf [356]. Some of the more practical aspects of algorithm design are discussed by Bentley [42, 43] and Gonnet [145]. Surveys of the field of algorithms can also be found in the Handbook of Theoretical Computer Science, Volume A [342] and the CRC Algorithms and Theory of Computation Handbook [25]. Overviews of the algorithms used in computational biology can be found in textbooks by Gusfield [156], Pevzner [275], Setubal and Meidanis [310], and Waterman [350].
+关于算法这一主题，优秀的教材很多，包括 Aho、Hopcroft 与 Ullman [5, 6]；Baase 与 Van Gelder [28]；Brassard 与 Bratley [54]；Dasgupta、Papadimitriou 与 Vazirani [82]；Goodrich 与 Tamassia [148]；Hofri [175]；Horowitz、Sahni 与 Rajasekaran [181]；Johnsonbaugh 与 Schaefer [193]；Kingston [205]；Kleinberg 与 Tardos [208]；Knuth [209, 210, 211]；Kozen [220]；Levitin [235]；Manber [242]；Mehlhorn [249, 250, 251]；Purdom 与 Brown [287]；Reingold、Nievergelt 与 Deo [293]；Sedgewick [306]；Sedgewick 与 Flajolet [307]；Skiena [318]；以及 Wilf [356]。算法设计中较偏实践的一面，Bentley [42, 43] 与 Gonnet [145] 有过讨论。算法领域的综述也能在 Handbook of Theoretical Computer Science, Volume A [342] 与 CRC Algorithms and Theory of Computation Handbook [25] 中找到。计算生物学所用算法的概览，则见 Gusfield [156]、Pevzner [275]、Setubal 与 Meidanis [310] 以及 Waterman [350] 的教材。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 历史注：文献列表里的 Knuth 三卷即《The Art of Computer Programming》，而 algorithm（算法）这个词本身，来自一位 9 世纪学者的名字。
 >
@@ -818,21 +830,21 @@ boolean operators（布尔运算符）“and”和“or”是 short circuiting�
 ### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **2.1-1**
-Using Figure 2.2 as a model, illustrate the operation of INSERTION-SORT on the array $A = \langle 31, 41, 59, 26, 41, 58\rangle$.
+原文：Using Figure 2.2 as a model, illustrate the operation of INSERTION-SORT on the array $A = \langle 31, 41, 59, 26, 41, 58\rangle$.
 
 **2.1-2**
-Rewrite the INSERTION-SORT procedure to sort into nonincreasing instead of nondecreasing order.
+原文：Rewrite the INSERTION-SORT procedure to sort into nonincreasing instead of nondecreasing order.
 
 **2.1-3**
-Consider the searching problem:
+原文：Consider the searching problem:
 
 *Input:* A sequence of $n$ numbers $A = \langle a_1, a_2, \ldots, a_n\rangle$ and a value $v$.
 *Output:* An index $i$ such that $v = A[i]$ or the special value NIL if $v$ does not appear in $A$.
 
-Write pseudocode for linear search, which scans through the sequence, looking for $v$. Using a loop invariant, prove that your algorithm is correct. Make sure that your loop invariant fulfills the three necessary properties.
+原文：Write pseudocode for linear search, which scans through the sequence, looking for $v$. Using a loop invariant, prove that your algorithm is correct. Make sure that your loop invariant fulfills the three necessary properties.
 
 **2.1-4**
-Consider the problem of adding two $n$-bit binary integers, stored in two $n$-element arrays $A$ and $B$. The sum of the two integers should be stored in binary form in an $(n+1)$-element array $C$. State the problem formally and write pseudocode for adding the two integers.
+原文：Consider the problem of adding two $n$-bit binary integers, stored in two $n$-element arrays $A$ and $B$. The sum of the two integers should be stored in binary form in an $(n+1)$-element array $C$. State the problem formally and write pseudocode for adding the two integers.
 
 ---
 
@@ -1067,16 +1079,16 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 ### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **2.2-1**
-Express the function $n^3/1000 - 100n^2 - 100n + 3$ in terms of $\Theta$-notation.
+原文：Express the function $n^3/1000 - 100n^2 - 100n + 3$ in terms of $\Theta$-notation.
 
 **2.2-2**
-Consider sorting $n$ numbers stored in array $A$ by first finding the smallest element of $A$ and exchanging it with the element in $A[1]$. Then find the second smallest element of $A$, and exchange it with $A[2]$. Continue in this manner for the first $n - 1$ elements of $A$. Write pseudocode for this algorithm, which is known as selection sort. What loop invariant does this algorithm maintain? Why does it need to run for only the first $n - 1$ elements, rather than for all $n$ elements? Give the best-case and worst-case running times of selection sort in $\Theta$-notation.
+原文：Consider sorting $n$ numbers stored in array $A$ by first finding the smallest element of $A$ and exchanging it with the element in $A[1]$. Then find the second smallest element of $A$, and exchange it with $A[2]$. Continue in this manner for the first $n - 1$ elements of $A$. Write pseudocode for this algorithm, which is known as selection sort. What loop invariant does this algorithm maintain? Why does it need to run for only the first $n - 1$ elements, rather than for all $n$ elements? Give the best-case and worst-case running times of selection sort in $\Theta$-notation.
 
 **2.2-3**
-Consider linear search again (see Exercise 2.1-3). How many elements of the input sequence need to be checked on the average, assuming that the element being searched for is equally likely to be any element in the array? How about in the worst case? What are the average-case and worst-case running times of linear search in $\Theta$-notation? Justify your answers.
+原文：Consider linear search again (see Exercise 2.1-3). How many elements of the input sequence need to be checked on the average, assuming that the element being searched for is equally likely to be any element in the array? How about in the worst case? What are the average-case and worst-case running times of linear search in $\Theta$-notation? Justify your answers.
 
 **2.2-4**
-How can we modify almost any algorithm to have a good best-case running time?
+原文：How can we modify almost any algorithm to have a good best-case running time?
 
 ### Section 2.3 Designing algorithms（设计算法）<span style="color:#2471a3;font-weight:bold;">[section]</span>
 
@@ -1119,7 +1131,7 @@ divide-and-conquer paradigm（分治法范式）在递归的每一层都包含�
 >
 > 模板还有一个容易忽略的前提：子问题的“类型”必须与原问题一致。若分解后得到的是另一种问题（比如把排序拆成“找第 k 小”），递归式 $aT(n/b)$ 就写不出来，得换别的方法——这也是好的分解往往保留问题“签名”的原因。
 >
-> 另一个前提：合并必须从子问题的解出发，不能回头修改子问题。merge sort（归并排序）满足这一点：MERGE 只读 $L$ 与 $R$），而某些原地算法不满足，代价分析就复杂得多。
+> 另一个前提：合并必须从子问题的解出发，不能回头修改子问题。merge sort（归并排序）满足这一点：MERGE 只读 $L$ 与 $R$，而某些原地算法不满足，代价分析就复杂得多。
 >
 > 最后一点：分治的收益上限由 $a$ 与 $b$ 的比值决定。$a$ 越小、$b$ 越大，指数 $\log_{b}a$ 才越低。这也是 Strassen 死磕“把 8 次乘法降到 7 次”而不在意加法变多的原因——只有乘法次数进指数。
 >
@@ -1168,7 +1180,7 @@ merge sort（归并排序）算法密切遵循分治法范式。直观上，它�
 >
 > 收束：sentinel（哨兵）不是小聪明，它是一次结构重构：把“检查边界”换成“让边界没有意义”。代价可见、收益可算，这种交易值得养成习惯去识别。
 >
-> 一个实现层面的取舍：sentinel（哨兵）要求元素类型存在“比所有合法值都大”的表示。整数可以取类型最大值，浮点却可能没有，因为 NaN 的比较语义会让判定失效），字符串则需要额外约定。选 sentinel（哨兵）值之前，先确认这个前提在类型上成立。
+> 一个实现层面的取舍：sentinel（哨兵）要求元素类型存在“比所有合法值都大”的表示。整数可以取类型最大值，浮点却可能没有，因为 NaN 的比较语义会让判定失效，字符串则需要额外约定。选 sentinel（哨兵）值之前，先确认这个前提在类型上成立。
 >
 > 另一条纪律：sentinel（哨兵）是“看不见的数据”，调试时容易被误统计成真实元素，所以打印或统计长度时要显式扣掉它。这类小坑在真实项目里比性能收益更常被踩到。
 >
@@ -1548,10 +1560,10 @@ c & \text{if } n = 1, \\
 ### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>
 
 **2.3-1**
-Using Figure 2.4 as a model, illustrate the operation of merge sort on the array $A = \langle 3, 41, 52, 26, 38, 57, 9, 49\rangle$.
+原文：Using Figure 2.4 as a model, illustrate the operation of merge sort on the array $A = \langle 3, 41, 52, 26, 38, 57, 9, 49\rangle$.
 
 **2.3-2**
-Rewrite the MERGE procedure so that it does not use sentinels, instead stopping once either array $L$ or $R$ has had all its elements copied back to $A$ and then copying the remainder of the other array back into $A$.
+原文：Rewrite the MERGE procedure so that it does not use sentinels, instead stopping once either array $L$ or $R$ has had all its elements copied back to $A$ and then copying the remainder of the other array back into $A$.
 
 ---
 
@@ -1593,7 +1605,7 @@ Rewrite the MERGE procedure so that it does not use sentinels, instead stopping 
 ### Exercises <span style="color:#2471a3;font-weight:bold;">[exercise]</span>（续）
 
 **2.3-3**
-Use mathematical induction to show that when $n$ is an exact power of 2, the solution of the recurrence
+原文：Use mathematical induction to show that when $n$ is an exact power of 2, the solution of the recurrence
 
 ```math
 T(n) =
@@ -1603,25 +1615,25 @@ T(n) =
 \end{cases}
 ```
 
-is $T(n) = n\lg n$.
+原文：is $T(n) = n\lg n$.
 
 **2.3-4**
-We can express insertion sort as a recursive procedure as follows. In order to sort $A[1..n]$, we recursively sort $A[1..n-1]$ and then insert $A[n]$ into the sorted array $A[1..n-1]$. Write a recurrence for the worst-case running time of this recursive version of insertion sort.
+原文：We can express insertion sort as a recursive procedure as follows. In order to sort $A[1..n]$, we recursively sort $A[1..n-1]$ and then insert $A[n]$ into the sorted array $A[1..n-1]$. Write a recurrence for the worst-case running time of this recursive version of insertion sort.
 
 **2.3-5**
-Referring back to the searching problem (see Exercise 2.1-3), observe that if the sequence $A$ is sorted, we can check the midpoint of the sequence against $v$ and eliminate half of the sequence from further consideration. The binary search algorithm repeats this procedure, halving the size of the remaining portion of the sequence each time. Write pseudocode, either iterative or recursive, for binary search. Argue that the worst-case running time of binary search is $\Theta(\lg n)$.
+原文：Referring back to the searching problem (see Exercise 2.1-3), observe that if the sequence $A$ is sorted, we can check the midpoint of the sequence against $v$ and eliminate half of the sequence from further consideration. The binary search algorithm repeats this procedure, halving the size of the remaining portion of the sequence each time. Write pseudocode, either iterative or recursive, for binary search. Argue that the worst-case running time of binary search is $\Theta(\lg n)$.
 
 **2.3-6**
-Observe that the while loop of lines 5–7 of the INSERTION-SORT procedure in Section 2.1 uses a linear search to scan (backward) through the sorted subarray $A[1..j-1]$. Can we use a binary search (see Exercise 2.3-5) instead to improve the overall worst-case running time of insertion sort to $\Theta(n\lg n)$?
+原文：Observe that the while loop of lines 5–7 of the INSERTION-SORT procedure in Section 2.1 uses a linear search to scan (backward) through the sorted subarray $A[1..j-1]$. Can we use a binary search (see Exercise 2.3-5) instead to improve the overall worst-case running time of insertion sort to $\Theta(n\lg n)$?
 
 **2.3-7** ?
-Describe a $\Theta(n\lg n)$-time algorithm that, given a set $S$ of $n$ integers and another integer $x$, determines whether or not there exist two elements in $S$ whose sum is exactly $x$.
+原文：Describe a $\Theta(n\lg n)$-time algorithm that, given a set $S$ of $n$ integers and another integer $x$, determines whether or not there exist two elements in $S$ whose sum is exactly $x$.
 
 ### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>
 
 **2-1** Insertion sort on small arrays in merge sort
 
-Although merge sort runs in $\Theta(n\lg n)$ worst-case time and insertion sort runs in $\Theta(n^2)$ worst-case time, the constant factors in insertion sort can make it faster in practice for small problem sizes on many machines. Thus, it makes sense to coarsen the leaves of the recursion by using insertion sort within merge sort when
+原文：Although merge sort runs in $\Theta(n\lg n)$ worst-case time and insertion sort runs in $\Theta(n^2)$ worst-case time, the constant factors in insertion sort can make it faster in practice for small problem sizes on many machines. Thus, it makes sense to coarsen the leaves of the recursion by using insertion sort within merge sort when
 
 ---
 
@@ -1634,19 +1646,19 @@ Although merge sort runs in $\Theta(n\lg n)$ worst-case time and insertion sort 
 
 **2-1**（续）Insertion sort on small arrays in merge sort
 
-subproblems become sufficiently small. Consider a modification to merge sort in which $n/k$ sublists of length $k$ are sorted using insertion sort and then merged using the standard merging mechanism, where $k$ is a value to be determined.
+原文：subproblems become sufficiently small. Consider a modification to merge sort in which $n/k$ sublists of length $k$ are sorted using insertion sort and then merged using the standard merging mechanism, where $k$ is a value to be determined.
 
-a. Show that insertion sort can sort the $n/k$ sublists, each of length $k$, in $\Theta(nk)$ worst-case time.
+原文：a. Show that insertion sort can sort the $n/k$ sublists, each of length $k$, in $\Theta(nk)$ worst-case time.
 
-b. Show how to merge the sublists in $\Theta(n\lg(n/k))$ worst-case time.
+原文：b. Show how to merge the sublists in $\Theta(n\lg(n/k))$ worst-case time.
 
-c. Given that the modified algorithm runs in $\Theta(nk + n\lg(n/k))$ worst-case time, what is the largest value of $k$ as a function of $n$ for which the modified algorithm has the same running time as standard merge sort, in terms of $\Theta$-notation?
+原文：c. Given that the modified algorithm runs in $\Theta(nk + n\lg(n/k))$ worst-case time, what is the largest value of $k$ as a function of $n$ for which the modified algorithm has the same running time as standard merge sort, in terms of $\Theta$-notation?
 
-d. How should we choose $k$ in practice?
+原文：d. How should we choose $k$ in practice?
 
 **2-2** Correctness of bubblesort
 
-Bubblesort is a popular, but inefficient, sorting algorithm. It works by repeatedly swapping adjacent elements that are out of order.
+原文：Bubblesort is a popular, but inefficient, sorting algorithm. It works by repeatedly swapping adjacent elements that are out of order.
 
 ```text
 BUBBLESORT(A)
@@ -1656,7 +1668,7 @@ BUBBLESORT(A)
 4              exchange A[j] with A[j − 1]
 ```
 
-a. Let $A'$ denote the output of BUBBLESORT($A$). To prove that BUBBLESORT is correct, we need to prove that it terminates and that
+原文：a. Let $A'$ denote the output of BUBBLESORT($A$). To prove that BUBBLESORT is correct, we need to prove that it terminates and that
 
 ```math
 A'[1] \le A'[2] \le \cdots \le A'[n],
@@ -1664,13 +1676,13 @@ A'[1] \le A'[2] \le \cdots \le A'[n],
 
 (2.3)
 
-where $n = A.length$. In order to show that BUBBLESORT actually sorts, what else do we need to prove?
+原文：where $n = A.length$. In order to show that BUBBLESORT actually sorts, what else do we need to prove?
 
-The next two parts will prove inequality (2.3).
+原文：The next two parts will prove inequality (2.3).
 
-b. State precisely a loop invariant for the for loop in lines 2–4, and prove that this loop invariant holds. Your proof should use the structure of the loop invariant proof presented in this chapter.
+原文：b. State precisely a loop invariant for the for loop in lines 2–4, and prove that this loop invariant holds. Your proof should use the structure of the loop invariant proof presented in this chapter.
 
-c. Using the termination condition of the loop invariant proved in part (b), state a loop invariant for the for loop in lines 1–4 that will allow you to prove inequality (2.3). Your proof should use the structure of the loop invariant proof presented in this chapter.
+原文：c. Using the termination condition of the loop invariant proved in part (b), state a loop invariant for the for loop in lines 1–4 that will allow you to prove inequality (2.3). Your proof should use the structure of the loop invariant proof presented in this chapter.
 
 ---
 
@@ -1683,17 +1695,17 @@ c. Using the termination condition of the loop invariant proved in part (b), sta
 
 **2-2**（续）Correctness of bubblesort
 
-d. What is the worst-case running time of bubblesort? How does it compare to the running time of insertion sort?
+原文：d. What is the worst-case running time of bubblesort? How does it compare to the running time of insertion sort?
 
 **2-3** Correctness of Horner's rule
 
-The following code fragment implements Horner's rule for evaluating a polynomial
+原文：The following code fragment implements Horner's rule for evaluating a polynomial
 
 ```math
 P(x) = \sum_{k=0}^{n} a_k x^k = a_0 + x\left(a_1 + x\left(a_2 + \cdots + x\left(a_{n-1} + xa_n\right)\cdots\right)\right),
 ```
 
-given the coefficients $a_0, a_1, \ldots, a_n$ and a value for $x$:
+原文：given the coefficients $a_0, a_1, \ldots, a_n$ and a value for $x$:
 
 ```text
 1  y = 0
@@ -1702,6 +1714,8 @@ given the coefficients $a_0, a_1, \ldots, a_n$ and a value for $x$:
 ```
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段代码在中国数学史上有更早的出处：Qin Jiushao（秦九韶）在 1247 年成书的 Shushu Jiuzhang（《数书九章》）里，已系统使用同样的嵌套乘法求多项式的值。
+>
+> **史实坐标**：Cook 1971 → Karp 1972 → 千禧年大奖
 >
 > 史实部分（已查一手线索）：Qin Jiushao（约 1202–1261）是南宋数学家，1247 年成书 Shushu Jiuzhang（《数书九章》）。William George Horner 的同名方法发表于 1819 年 Philosophical Transactions 第 109 卷 308–335 页，标题为 A new method of solving numerical equations of all orders, by continuous approximation；Horner 本人把优先权归给 Lagrange，而更早的波斯与阿拉伯数学家在 11 至 12 世纪已有类似做法。
 >
@@ -1729,27 +1743,27 @@ given the coefficients $a_0, a_1, \ldots, a_n$ and a value for $x$:
 >
 > 把规模再推大一档：多项式次数一千时，朴素法要五十万零五百次乘法，嵌套形式只要一千次，差五百倍。这个倍数随次数线性增长，所以次数越大，重排的价值越明显——这也是数值库里的多项式求值几乎从不写成逐项累加的原因。
 
-a. In terms of $\Theta$-notation, what is the running time of this code fragment for Horner's rule?
+原文：a. In terms of $\Theta$-notation, what is the running time of this code fragment for Horner's rule?
 
-b. Write pseudocode to implement the naive polynomial-evaluation algorithm that computes each term of the polynomial from scratch. What is the running time of this algorithm? How does it compare to Horner's rule?
+原文：b. Write pseudocode to implement the naive polynomial-evaluation algorithm that computes each term of the polynomial from scratch. What is the running time of this algorithm? How does it compare to Horner's rule?
 
-c. Consider the following loop invariant:
+原文：c. Consider the following loop invariant:
 
-At the start of each iteration of the for loop of lines 2–3,
+原文：At the start of each iteration of the for loop of lines 2–3,
 
 ```math
 y = \sum_{k=0}^{n-(i+1)} a_{k+i+1} x^k.
 ```
 
-Interpret a summation with no terms as equaling 0. Following the structure of the loop invariant proof presented in this chapter, use this loop invariant to show that, at termination, $y = \sum_{k=0}^{n} a_k x^k$.
+原文：Interpret a summation with no terms as equaling 0. Following the structure of the loop invariant proof presented in this chapter, use this loop invariant to show that, at termination, $y = \sum_{k=0}^{n} a_k x^k$.
 
-d. Conclude by arguing that the given code fragment correctly evaluates a polynomial characterized by the coefficients $a_0, a_1, \ldots, a_n$.
+原文：d. Conclude by arguing that the given code fragment correctly evaluates a polynomial characterized by the coefficients $a_0, a_1, \ldots, a_n$.
 
 **2-4** Inversions
 
-Let $A[1..n]$ be an array of $n$ distinct numbers. If $i < j$ and $A[i] > A[j]$, then the pair $(i, j)$ is called an inversion of $A$.
+原文：Let $A[1..n]$ be an array of $n$ distinct numbers. If $i < j$ and $A[i] > A[j]$, then the pair $(i, j)$ is called an inversion of $A$.
 
-a. List the five inversions of the array $\langle 2, 3, 8, 6, 1\rangle$.
+原文：a. List the five inversions of the array $\langle 2, 3, 8, 6, 1\rangle$.
 
 ---
 
@@ -1762,9 +1776,9 @@ a. List the five inversions of the array $\langle 2, 3, 8, 6, 1\rangle$.
 
 **2-4**（续）Inversions
 
-b. What array with elements from the set $\{1, 2, \ldots, n\}$ has the most inversions? How many does it have?
+原文：b. What array with elements from the set $\{1, 2, \ldots, n\}$ has the most inversions? How many does it have?
 
-c. What is the relationship between the running time of insertion sort and the number of inversions in the input array? Justify your answer.
+原文：c. What is the relationship between the running time of insertion sort and the number of inversions in the input array? Justify your answer.
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> inversion（逆序对）是连接“排序”与“计数”的桥梁概念：它把一个 algorithm（算法）的运行时间，翻译成一个与输入形状有关的整数。
 >
@@ -1794,17 +1808,17 @@ c. What is the relationship between the running time of insertion sort and the n
 >
 > 再给一个可算的量级：一千个互不相同的数，逆序数最大是四十九万九千五百，正好是最坏情况下 insertion sort（插入排序）的移位次数上界。这个数与 n 的平方同阶，所以最坏情况的二次代价不是估出来的，是数出来的。反过来，若输入几乎有序、逆序数只有几百，插入排序的实际代价就接近线性——同一段代码在两个输入上能差三个数量级，这是“输入分布”第一次进入代价公式。
 
-d. Give an algorithm that determines the number of inversions in any permutation on $n$ elements in $\Theta(n\lg n)$ worst-case time. (Hint: Modify merge sort.)
+原文：d. Give an algorithm that determines the number of inversions in any permutation on $n$ elements in $\Theta(n\lg n)$ worst-case time. (Hint: Modify merge sort.)
 
 ### Notes for Chapter 2 <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
-In 1968, Knuth published the first of three volumes with the general title *The Art of Computer Programming* [209, 210, 211]. The first volume ushered in the modern study of computer algorithms with a focus on the analysis of running time, and the full series remains an engaging and worthwhile reference for many of the topics presented here. According to Knuth, the word "algorithm" is derived from the name "al-Khowârizmî," a ninth-century Persian mathematician.
+1968 年，Knuth 出版了三卷本 *The Art of Computer Programming*（《计算机程序设计艺术》）[209, 210, 211] 的第一卷。这第一卷开启了计算机算法的现代研究，重点在 running time（运行时间）的分析；整套书至今仍是本书许多主题的引人入胜又值得参考的读物。据 Knuth 说，algorithm（算法）这个词来自 9 世纪波斯数学家 "al-Khowârizmî" 的名字。
 
-Aho, Hopcroft, and Ullman [5] advocated the asymptotic analysis of algorithms—using notations that Chapter 3 introduces, including $\Theta$-notation—as a means of comparing relative performance. They also popularized the use of recurrence relations to describe the running times of recursive algorithms.
+Aho、Hopcroft 与 Ullman [5] 提倡用 asymptotic analysis（渐近分析）比较相对性能——也就是用第 3 章引入的记号，包括 $\Theta$-notation（$\Theta$ 记号）。他们还推广了用 recurrence relation（递推关系）描述 recursive algorithm（递归算法）运行时间的做法。
 
-Knuth [211] provides an encyclopedic treatment of many sorting algorithms. His comparison of sorting algorithms (page 381) includes exact step-counting analyses, like the one we performed here for insertion sort. Knuth's discussion of insertion sort encompasses several variations of the algorithm. The most important of these is Shell's sort, introduced by D. L. Shell, which uses insertion sort on periodic subsequences of the input to produce a faster sorting algorithm.
+Knuth [211] 对许多 sorting algorithm（排序算法）做了百科全书式的论述。他在第 381 页对排序算法的比较包含精确的步数计数分析，就像我们在这里对 insertion sort（插入排序）所做的那样。Knuth 对插入排序的讨论涵盖了该算法的若干变体；其中最重要的是 D. L. Shell 提出的 Shell's sort（希尔排序）：它对输入的周期子序列做插入排序，从而得到更快的排序算法。
 
-Merge sort is also described by Knuth. He mentions that a mechanical collator capable of merging two decks of punched cards in a single pass was invented in 1938. J. von Neumann, one of the pioneers of computer science, apparently wrote a program for merge sort on the EDVAC computer in 1945.
+merge sort（归并排序）在 Knuth 的书里也有描述。他提到，一台能在单趟中合并两叠 punched card（穿孔卡片）的机械 collator（并卡机）于 1938 年发明。计算机科学的先驱之一 J. von Neumann 显然在 1945 年为 EDVAC 计算机写过归并排序的程序。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> John von Neumann（冯·诺伊曼）写归并排序程序这件事，是早期对 algorithm（算法）运行时间做认真分析的罕见范例——它把“机器能做什么”和“要花多久”第一次写在一起。
 >
@@ -1834,4 +1848,4 @@ Merge sort is also described by Knuth. He mentions that a mechanical collator ca
 >
 > 再补一条方法上的连线：本页提到的 Shell sort（希尔排序），是 D. L. Shell 在 insertion sort（插入排序）基础上做的改进——先用较大间隔把数组分成若干子序列各自排序，再逐步缩小间隔，最后一遍间隔为一。它说明同一个基本操作、不同的分组顺序，能换出不同的实际代价；这与本章反复出现的主题完全一致：改组织，不改数学。
 
-The early history of proving programs correct is described by Gries [153], who credits P. Naur with the first article in this field. Gries attributes loop invariants to R. W. Floyd. The textbook by Mitchell [256] describes more recent progress in proving programs correct.
+证明程序正确的早期历史由 Gries [153] 记述，他把这一领域的第一篇文章归功于 P. Naur。Gries 把 loop invariant（循环不变量）归功于 R. W. Floyd。Mitchell [256] 的教材描述了证明程序正确方面更近期的进展。
