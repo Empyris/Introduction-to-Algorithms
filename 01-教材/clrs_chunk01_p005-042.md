@@ -217,24 +217,19 @@
 > **挂图与出口**：第 34 章与第 35 章
 >
 > 参考第 34 章 NP-Completeness（NP 完全性）与第 35 章 approximation algorithm（近似算法）；下一个拿：reduction（归约）方向 $X\le_p Y$。
->
-> 延伸·数独的量级：给一张填好的数独，验证合法性只要扫一遍棋盘，$9\times9$ 个格子每格常数检查，总共约 729 次比较；面对空盘找一个填法，合法终盘总数约 $6.7\times10^{21}$ 个，靠回溯搜索在最坏情况下要在这片空间里走很远。
->
-> 延伸·规模的重量：$n=50$ 时 $2^{50}\approx1.1\times10^{15}$，按每秒 $10^{9}$ 次运算要 $1.1\times10^{6}$ 秒，约 13 天。
->
-> 延伸·史实坐标：NP 完全性的概念由 Stephen Cook 在 1971 年明确定义，并证明 propositional satisfiability（命题可满足性）是 NP-complete（NP 完全）的；Richard Karp 在 1972 年把这套方法扩展到一批组合问题；2000 年 Clay Mathematics Institute（克雷数学研究所）把“P 是否等于 NP”列入七个 Millennium Prize Problems（千禧年大奖难题），悬赏一百万美元。至今未决。
->
-> 延伸·“一荣俱荣”：NP-complete（NP 完全）的含义更强：它们属于 NP，而且任何 NP 问题都能在 polynomial-time（多项式时间）内 reduction（归约）到它们。于是其中任何一个有了 polynomial-time（多项式时间）algorithm（算法），全体 NP 问题就都有了。
->
-> 延伸·TSP 的阶乘：traveling-salesman problem（旅行商问题）是这条界线的样板：$n$ 个城市的巡回路线有 $(n-1)!/2$ 条，$n=15$ 时约 $4.4\times10^{10}$，$n=20$ 时约 $6.1\times10^{16}$。第 35 章的 approximation algorithm（近似算法）不争最优，而是保证“解不超过最优值的某个固定倍数”——把不可算，换成可算加可证的误差。
->
-> 延伸·三条出路：问题有可证明的近似比，走 approximation algorithm（近似算法）；输入分布已知或可采样，走 heuristic（启发式）与 randomization（随机化）；真实输入带额外结构（城市都沿一条公路），就挖结构把问题拉回可算区。识别出它是 NP-complete（NP 完全）本身就是成果——它替你省下的是几个月，而不是几个常数。
->
-> 延伸·收束：把问题分成“结构上可算”与“结构上大概不可算”，你的设计精力应当按这个分类分配，而不是按题目是否眼熟分配。
->
-> 延伸·代价：若 P 等于 NP，公钥密码学的安全性基础会被整体改写——这也是这个问题对工程界而不只对数学界重要的原因。
->
-> 延伸·reduction 的方向：$X\le_p Y$ 表示把已知难问题 $X$ 的每个实例在 polynomial-time（多项式时间）内改写成 $Y$ 的一个实例，于是“$Y$ 有解则 $X$ 有解”。所以只要 $Y$ 拿到 polynomial-time（多项式时间）algorithm（算法），$X$ 也就有了；反过来不成立。不等号右边是更难的一端，所以把 $X$ reduction（归约）到 $Y$ 表示 $Y$ 不比 $X$ 易。
+
+### 延伸：六块之外的骨架 <span style="color:#2471a3;font-weight:bold;">[note]</span>
+
+延伸·数独的量级：给一张填好的数独，验证合法性只要扫一遍棋盘，$9\times9$ 个格子每格常数检查，总共约 729 次比较；面对空盘找一个填法，合法终盘总数约 $6.7\times10^{21}$ 个，靠回溯搜索在最坏情况下要在这片空间里走很远。
+延伸·规模的重量：$n=50$ 时 $2^{50}\approx1.1\times10^{15}$，按每秒 $10^{9}$ 次运算要 $1.1\times10^{6}$ 秒，约 13 天。
+延伸·史实坐标：NP 完全性的概念由 Stephen Cook 在 1971 年明确定义，并证明 propositional satisfiability（命题可满足性）是 NP-complete（NP 完全）的；Richard Karp 在 1972 年把这套方法扩展到一批组合问题；2000 年 Clay Mathematics Institute（克雷数学研究所）把“P 是否等于 NP”列入七个 Millennium Prize Problems（千禧年大奖难题），悬赏一百万美元。至今未决。
+延伸·“一荣俱荣”：NP-complete（NP 完全）的含义更强：它们属于 NP，而且任何 NP 问题都能在 polynomial-time（多项式时间）内 reduction（归约）到它们。于是其中任何一个有了 polynomial-time（多项式时间）algorithm（算法），全体 NP 问题就都有了。
+延伸·TSP 的阶乘：traveling-salesman problem（旅行商问题）是这条界线的样板：$n$ 个城市的巡回路线有 $(n-1)!/2$ 条，$n=15$ 时约 $4.4\times10^{10}$，$n=20$ 时约 $6.1\times10^{16}$。第 35 章的 approximation algorithm（近似算法）不争最优，而是保证“解不超过最优值的某个固定倍数”——把不可算，换成可算加可证的误差。
+延伸·三条出路：问题有可证明的近似比，走 approximation algorithm（近似算法）；输入分布已知或可采样，走 heuristic（启发式）与 randomization（随机化）；真实输入带额外结构（城市都沿一条公路），就挖结构把问题拉回可算区。识别出它是 NP-complete（NP 完全）本身就是成果——它替你省下的是几个月，而不是几个常数。
+延伸·收束：把问题分成“结构上可算”与“结构上大概不可算”，你的设计精力应当按这个分类分配，而不是按题目是否眼熟分配。
+延伸·代价：若 P 等于 NP，公钥密码学的安全性基础会被整体改写——这也是这个问题对工程界而不只对数学界重要的原因。
+延伸·reduction 的方向：$X\le_p Y$ 表示把已知难问题 $X$ 的每个实例在 polynomial-time（多项式时间）内改写成 $Y$ 的一个实例，于是“$Y$ 有解则 $X$ 有解”。所以只要 $Y$ 拿到 polynomial-time（多项式时间）algorithm（算法），$X$ 也就有了；反过来不成立。不等号右边是更难的一端，所以把 $X$ reduction（归约）到 $Y$ 表示 $Y$ 不比 $X$ 易。
+
 
 为什么 NP 完全问题有趣？首先，虽然人们从未找到过任何一个 NP 完全问题的高效算法，但也从未有人证明过……
 
