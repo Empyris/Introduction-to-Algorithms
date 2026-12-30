@@ -262,7 +262,7 @@ $NP$-hard 不要求自己在 $NP$ 里：停机问题（Halting problem）是 $NP
 
 L3 实现：本文实验代码 `~/.dsh/.learn/run/npnote/phase5.py:10`（`exact_sat`）与 `~/.dsh/.learn/run/npnote/fig3.py:1`（图 1）。
 
-L4 前沿：随机 3-SAT 阈值 arXiv:2612.21251v2；algebrization Aaronson–Wigderson 2008；细粒度 SETH（§5.8）。
+L4 前沿：随机 3-SAT（三元可满足性）阈值 arXiv:2612.21251v2；algebrization（代数化）Aaronson–Wigderson 2008；细粒度 SETH（强指数时间假设）（§5.8）。
 
 ### 5.2 电路下界：目前能证到多强
 
@@ -319,7 +319,7 @@ TAUT \text{ 存在 polynomially bounded proof system} \iff NP = coNP
 
 ### 5.5 随机 3-SAT（三元可满足性）的相变：$NP$-hard 问题的「可测量结构」
 
-随机 3-SAT（三元可满足性）有一个惊人的经验现象：可满足率随子句/变量比 $m/n$ 急剧下降，转折点约在 $4.267$（这就是 3-SAT 的相变阈值）。
+随机 3-SAT（三元可满足性）有一个惊人的经验现象：可满足率随子句/变量比 $m/n$ 急剧下降，转折点约在 $4.267$（这就是 3-SAT（三元可满足性）的相变阈值）。
 
 但在 2026-12-16，Achlioptas–Vorobyev 的 *The Random $k$-SAT threshold*（[arXiv:2612.21251v2](https://arxiv.org/abs/2612.21251v2)）把 $4.267$ 从猜想变成了定理：对每个 $k \ge 3$ 阈值都已确定，其中 $\alpha_{\rm SAT}(3)=4.266784294024443810\ldots$，与统计物理的 survey propagation（调查传播）预测一致；同一结果有 Lean 4 formalization（形式化，Zenodo 25277249）。
 
@@ -383,7 +383,7 @@ n=12      100%    100%     87%     73%     45%     12%
 
 于是近似到某个常数比之内也是 $NP$-hard 的。这就是为什么 Max-3SAT（最大 3-SAT）没有 PTAS（多项式时间近似方案）（除非 $P = NP$）。
 
-与第 4.2 节 algebrization（代数化）障碍的关联：概率可检验证明（PCP）定理的证明正是用 arithmetization（算术化）完成的——而 algebrization 障碍不封堵 PCP（PCP 是关于 $NP$ 的刻画，不是 $P$ vs $NP$ 的分离）。
+与第 4.2 节 algebrization（代数化）障碍的关联：概率可检验证明（PCP）定理的证明正是用 arithmetization（算术化）完成的——而 algebrization（代数化）障碍不封堵 PCP（PCP 是关于 $NP$ 的刻画，不是 $P$ vs $NP$ 的分离）。
 
 同一把刀在一个问题上成功、在另一个问题上失效，这是障碍定理精确性的最好例证。
 
@@ -515,7 +515,7 @@ P \ \subseteq\ NP \ \subseteq\ EXP\ \subseteq\ R
 - $EXP \subsetneq R$：已证，时间谱系定理。
 - $P \subsetneq EXP$：已证，同一条时间谱系定理的推论。
 
-**唯一未证的是 $P$ vs $NP$ 与 $NP$ vs $EXP$ 两处（这条链跳过了 PSPACE；$P$ vs $PSPACE$ 同样未知）。** 这个对比本身就是 $P$ vs $NP$ 特殊性的来源：在它上面和下面都有严格包含被证明了，只有中间这一处卡住。
+**唯一未证的是 $P$ vs $NP$ 与 $NP$ vs $EXP$ 两处（这条链跳过了 PSPACE（多项式空间）；$P$ vs $PSPACE$ 同样未知）。** 这个对比本身就是 $P$ vs $NP$ 特殊性的来源：在它上面和下面都有严格包含被证明了，只有中间这一处卡住。
 
 
 ### 7.2 已知的「受限模型分离」
