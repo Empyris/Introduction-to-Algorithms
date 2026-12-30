@@ -61,7 +61,7 @@
 
 排序绝不是人们为其开发过算法的唯一计算问题。（看到这本书的厚度，你大概也早已猜到了。）算法的实际应用无处不在，下面是一些例子：
 
-- **Human Genome Project**（人类基因组计划）已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
+- **人类基因组计划（Human Genome Project）** 已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 历史与算法的分工在这里最清楚：Human Genome Project（人类基因组计划）提供了问题规模，algorithm（算法）决定了这个问题在给定算力下是否可解。
 >
@@ -83,7 +83,7 @@
 >
 > 这类“数字随研究推进而变”的现象在算法书里很常见：input size（输入规模）的定义跟着对问题的理解走，而 complexity（复杂度）结论只依赖结构。所以被推翻的总是估计值，不是增长阶。
 
-- **Internet**（互联网）使全世界的人们能够快速访问和检索大量信息。借助巧妙的算法，互联网上的站点得以管理和操纵如此庞大的数据量。基本离不开算法的典型问题包括：为数据寻找良好的传输路由（解决此类问题的技术出现在第 24 章），以及利用搜索引擎快速找到承载特定信息的页面（相关技术在第 11 章和第 32 章）。
+- **互联网（Internet）** 使全世界的人们能够快速访问和检索大量信息。借助巧妙的算法，互联网上的站点得以管理和操纵如此庞大的数据量。基本离不开算法的典型问题包括：为数据寻找良好的传输路由（解决此类问题的技术出现在第 24 章），以及利用搜索引擎快速找到承载特定信息的页面（相关技术在第 11 章和第 32 章）。
 
 ---
 
@@ -95,7 +95,7 @@
 
 ### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
-- **electronic commerce**（电子商务）使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
+- **电子商务（electronic commerce）** 使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
 
 - **制造业及其他商业企业**常常需要以最有利的方式来分配稀缺资源。石油公司可能想知道把油井布置在何处才能使其 expected profit（期望利润）最大化；政治候选人可能想知道把钱花在哪里购买竞选广告，才能使赢得选举的机会最大化；航空公司可能想以尽可能低的成本为航班安排机组人员，同时确保每个航班都有人覆盖并符合政府对机组排班的法规；互联网服务提供商可能想知道在哪里部署额外资源，才能更有效地服务其客户。所有这些都是可以用 linear programming（线性规划）解决的问题的例子，我们将在第 29 章中学习线性规划。
 
@@ -199,7 +199,8 @@
 >
 > **最小形式**：P、NP 与 NP-complete（NP 完全）
 >
-> P：存在 polynomial-time（多项式时间）deterministic（确定性）algorithm（算法），对每个输入停机并答对。
+> P：存在 polynomial-time（多项式时间）deterministic（确定性）algorithm（算法），对每个输入停机并答对的判定问题。
+>
 > NP：存在 polynomial-time（多项式时间）verifier（验证器）$V$ 与常数 $c$，$x\in L \iff \exists y,\ |y|=O(|x|^{c}),\ V(x,y)=1$。
 > NP-complete（NP 完全）：属于 NP，且每个 NP 问题都能在 polynomial-time（多项式时间）内 reduction（归约）到它。
 >
@@ -217,21 +218,23 @@
 >
 > 参考第 34 章 NP-Completeness（NP 完全性）与第 35 章 approximation algorithm（近似算法）；下一个拿：reduction（归约）方向 $X\le_p Y$。
 >
-> **延伸·数独的量级**：给一张填好的数独，验证合法性只要扫一遍棋盘，$9	imes9$ 个格子每格常数检查，总共约 729 次比较；面对空盘找一个填法，合法终盘总数约 $6.7	imes10^{21}$ 个，靠回溯搜索在最坏情况下要在这片空间里走很远。
+> 延伸·数独的量级：给一张填好的数独，验证合法性只要扫一遍棋盘，$9\times9$ 个格子每格常数检查，总共约 729 次比较；面对空盘找一个填法，合法终盘总数约 $6.7\times10^{21}$ 个，靠回溯搜索在最坏情况下要在这片空间里走很远。
 >
-> **延伸·史实坐标**：NP 完全性的概念由 Stephen Cook 在 1971 年明确定义，并证明 propositional satisfiability（命题可满足性）是 NP-complete（NP 完全）的；Richard Karp 在 1972 年把这套方法扩展到一批组合问题；2000 年 Clay Mathematics Institute（克雷数学研究所）把“P 是否等于 NP”列入七个 Millennium Prize Problems（千禧年大奖难题），悬赏一百万美元。至今未决。
+> 延伸·规模的重量：$n=50$ 时 $2^{50}\approx1.1\times10^{15}$，按每秒 $10^{9}$ 次运算要 $1.1\times10^{6}$ 秒，约 13 天。
 >
-> **延伸·“一荣俱荣”**：NP-complete（NP 完全）的含义更强：它们属于 NP，而且任何 NP 问题都能在 polynomial-time（多项式时间）内 reduction（归约）到它们。于是其中任何一个有了 polynomial-time（多项式时间）algorithm（算法），全体 NP 问题就都有了。
+> 延伸·史实坐标：NP 完全性的概念由 Stephen Cook 在 1971 年明确定义，并证明 propositional satisfiability（命题可满足性）是 NP-complete（NP 完全）的；Richard Karp 在 1972 年把这套方法扩展到一批组合问题；2000 年 Clay Mathematics Institute（克雷数学研究所）把“P 是否等于 NP”列入七个 Millennium Prize Problems（千禧年大奖难题），悬赏一百万美元。至今未决。
 >
-> **延伸·TSP 的阶乘**：traveling-salesman problem（旅行商问题）是这条界线的样板：$n$ 个城市的巡回路线有 $(n-1)!/2$ 条，$n=15$ 时约 $4.4	imes10^{10}$，$n=20$ 时约 $6.1	imes10^{16}$。第 35 章的 approximation algorithm（近似算法）不争最优，而是保证“解不超过最优值的某个固定倍数”——把不可算，换成可算加可证的误差。
+> 延伸·“一荣俱荣”：NP-complete（NP 完全）的含义更强：它们属于 NP，而且任何 NP 问题都能在 polynomial-time（多项式时间）内 reduction（归约）到它们。于是其中任何一个有了 polynomial-time（多项式时间）algorithm（算法），全体 NP 问题就都有了。
 >
-> **延伸·三条出路**：问题有可证明的近似比，走 approximation algorithm（近似算法）；输入分布已知或可采样，走 heuristic（启发式）与 randomization（随机化）；真实输入带额外结构（城市都沿一条公路），就挖结构把问题拉回可算区。识别出它是 NP-complete（NP 完全）本身就是成果——它替你省下的是几个月，而不是几个常数。
+> 延伸·TSP 的阶乘：traveling-salesman problem（旅行商问题）是这条界线的样板：$n$ 个城市的巡回路线有 $(n-1)!/2$ 条，$n=15$ 时约 $4.4\times10^{10}$，$n=20$ 时约 $6.1\times10^{16}$。第 35 章的 approximation algorithm（近似算法）不争最优，而是保证“解不超过最优值的某个固定倍数”——把不可算，换成可算加可证的误差。
 >
-> **延伸·收束**：把问题分成“结构上可算”与“结构上大概不可算”，你的设计精力应当按这个分类分配，而不是按题目是否眼熟分配。
+> 延伸·三条出路：问题有可证明的近似比，走 approximation algorithm（近似算法）；输入分布已知或可采样，走 heuristic（启发式）与 randomization（随机化）；真实输入带额外结构（城市都沿一条公路），就挖结构把问题拉回可算区。识别出它是 NP-complete（NP 完全）本身就是成果——它替你省下的是几个月，而不是几个常数。
 >
-> **延伸·代价**：若 P 等于 NP，公钥密码学的安全性基础会被整体改写——这也是这个问题对工程界而不只对数学界重要的原因。
+> 延伸·收束：把问题分成“结构上可算”与“结构上大概不可算”，你的设计精力应当按这个分类分配，而不是按题目是否眼熟分配。
 >
-> **延伸·reduction 的方向**：$X\le_p Y$ 表示把已知难问题 $X$ 的每个实例在 polynomial-time（多项式时间）内改写成 $Y$ 的一个实例，于是“$Y$ 有解则 $X$ 有解”。所以只要 $Y$ 拿到 polynomial-time（多项式时间）algorithm（算法），$X$ 也就有了；反过来不成立。等号右边是更容易的一端，所以把 $X$ reduction（归约）到 $Y$ 表示 $Y$ 不比 $X$ 易。
+> 延伸·代价：若 P 等于 NP，公钥密码学的安全性基础会被整体改写——这也是这个问题对工程界而不只对数学界重要的原因。
+>
+> 延伸·reduction 的方向：$X\le_p Y$ 表示把已知难问题 $X$ 的每个实例在 polynomial-time（多项式时间）内改写成 $Y$ 的一个实例，于是“$Y$ 有解则 $X$ 有解”。所以只要 $Y$ 拿到 polynomial-time（多项式时间）algorithm（算法），$X$ 也就有了；反过来不成立。不等号右边是更难的一端，所以把 $X$ reduction（归约）到 $Y$ 表示 $Y$ 不比 $X$ 易。
 
 为什么 NP 完全问题有趣？首先，虽然人们从未找到过任何一个 NP 完全问题的高效算法，但也从未有人证明过……
 
@@ -1640,7 +1643,7 @@ T(n) =
 **2.3-6**
 原文：Observe that the while loop of lines 5–7 of the INSERTION-SORT procedure in Section 2.1 uses a linear search to scan (backward) through the sorted subarray $A[1..j-1]$. Can we use a binary search (see Exercise 2.3-5) instead to improve the overall worst-case running time of insertion sort to $\Theta(n\lg n)$?
 
-**2.3-7** ?
+**2.3-7** ★
 原文：Describe a $\Theta(n\lg n)$-time algorithm that, given a set $S$ of $n$ integers and another integer $x$, determines whether or not there exist two elements in $S$ whose sum is exactly $x$.
 
 ### Problems <span style="color:#2471a3;font-weight:bold;">[problem]</span>
@@ -1729,7 +1732,7 @@ P(x) = \sum_{k=0}^{n} a_k x^k = a_0 + x\left(a_1 + x\left(a_2 + \cdots + x\left(
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 这段代码在中国数学史上有更早的出处：Qin Jiushao（秦九韶）在 1247 年成书的 Shushu Jiuzhang（《数书九章》）里，已系统使用同样的嵌套乘法求多项式的值。
 >
-> **史实坐标**：Cook 1971 → Karp 1972 → 千禧年大奖
+> **史实坐标**：Qin Jiushao 1247 → Horner 1819
 >
 > 史实部分（已查一手线索）：Qin Jiushao（约 1202–1261）是南宋数学家，1247 年成书 Shushu Jiuzhang（《数书九章》）。William George Horner 的同名方法发表于 1819 年 Philosophical Transactions 第 109 卷 308–335 页，标题为 A new method of solving numerical equations of all orders, by continuous approximation；Horner 本人把优先权归给 Lagrange，而更早的波斯与阿拉伯数学家在 11 至 12 世纪已有类似做法。
 >
