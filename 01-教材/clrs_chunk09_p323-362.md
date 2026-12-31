@@ -1367,9 +1367,9 @@ rod-cutting problem（钢条切割问题）是这样的：给定一根长度为 
 
 **Figure 15.1（图 15.1）**：*A sample price table for rods. Each rod of length i inches earns the company $p_i$ dollars of revenue.*（翻译：钢条的样例价格表。每根长度为 $i$ 英寸的钢条为公司赚得 $p_i$ 美元的收益。）
 
-| 长度 $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| 长度 `i` | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 价格 $p_i$ | 1 | 5 | 8 | 9 | 10 | 17 | 17 | 20 | 24 | 30 |
+| 价格 `p_i` | 1 | 5 | 8 | 9 | 10 | 17 | 17 | 20 | 24 | 30 |
 <!-- page 382: 书页 361, §15.1 Rod cutting（钢条切割） -->
 > <span style="color:#7f8c8d;"> p 361 ｜ §15.1 Rod cutting（钢条切割）</span>
 

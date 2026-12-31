@@ -251,10 +251,10 @@ PRINT-CUT-ROD-SOLUTION(p, n)
 
 在我们的 rod-cutting（钢条切割）例子中，调用 EXTENDED-BOTTOM-UP-CUT-ROD(p, 10) 会返回下面这些 array（数组）：
 
-| $i$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| `i` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| $r[i]$ | 0 | 1 | 5 | 8 | 10 | 13 | 17 | 18 | 22 | 25 | 30 |
-| $s[i]$ | 0 | 1 | 2 | 3 | 2 | 2 | 6 | 1 | 2 | 3 | 10 |
+| `r[i]` | 0 | 1 | 5 | 8 | 10 | 13 | 17 | 18 | 22 | 25 | 30 |
+| `s[i]` | 0 | 1 | 2 | 3 | 2 | 2 | 6 | 1 | 2 | 3 | 10 |
 
 以 $n = 10$ 调用 PRINT-CUT-ROD-SOLUTION(p, 10) 只会打印出 10；而以 $n = 7$ 调用，则会打印出切割 1 与 6，对应前面给出的 $r_7$ 的第一个 optimal solution（最优解）。
 
@@ -912,7 +912,7 @@ Imagine that you wish to exchange one currency for another. You realize that ins
 
 在 LCS（最长公共子序列）问题里，overlapping-subproblems property（重叠子问题性质）一眼可见。为求 $X$ 与 $Y$ 的一条 LCS（最长公共子序列），我们可能需要求 $X$ 与 $Y_{n-1}$ 的 LCS（最长公共子序列）、以及 $X_{m-1}$ 与 $Y$ 的 LCS（最长公共子序列）；但这两个 subproblem（子问题）各自都含有「求 $X_{m-1}$ 与 $Y_{n-1}$ 的一条 LCS（最长公共子序列）」这个 subsubproblem（子子问题）。许多其他 subproblem（子问题）也共享 subsubproblem（子子问题）。
 
-与 matrix-chain multiplication（矩阵链乘法）问题一样，我们对 LCS（最长公共子序列）问题的 recursive solution（递归解法）也要为最优解（optimal solution）的值建立一个 recurrence（递推式）。定义 $c[i, j]$ 为 sequence（序列）$X_i$ 与 $Y_j$ 的一条 LCS（最长公共子序列）的长度。若 $i = 0$ 或 $j = 0$，两条 sequence（序列）中有一条长度为 0，于是 LCS（最长公共子序列）的长度为 0。LCS（最长公共子序列）问题的 optimal substructure（最优子结构）给出递归公式
+与 matrix-chain multiplication（矩阵链乘法）问题一样，我们对 LCS（最长公共子序列）问题的 recursive solution（递归解法）也要为 optimal solution（最优解）的值建立一个 recurrence（递推式）。定义 $c[i, j]$ 为 sequence（序列）$X_i$ 与 $Y_j$ 的一条 LCS（最长公共子序列）的长度。若 $i = 0$ 或 $j = 0$，两条 sequence（序列）中有一条长度为 0，于是 LCS（最长公共子序列）的长度为 0。LCS（最长公共子序列）问题的 optimal substructure（最优子结构）给出递归公式
 
 ```math
 c[i, j] =
@@ -925,7 +925,7 @@ c[i-1, j-1] + 1 & \text{if } i, j > 0 \text{ and } x_i = y_j, \\
 
 （15.9）
 
-注意，在这个递归形式（recursive formulation）里，问题本身的一个条件限制了我们能考虑哪些 subproblem（子问题）。当 $x_i = y_j$ 时，我们可以、而且应当考察「求 $X_{i-1}$ 与 $Y_{j-1}$ 的一条 LCS（最长公共子序列）」这个 subproblem（子问题）；否则，我们改为考察两个 subproblem（子问题）：求 $X_i$ 与 $Y_{j-1}$ 的 LCS（最长公共子序列），以及求 $X_{i-1}$ 与 $Y_j$ 的 LCS（最长公共子序列）。
+注意，在这个 recursive formulation（递归形式）里，问题本身的一个条件限制了我们能考虑哪些 subproblem（子问题）。当 $x_i = y_j$ 时，我们可以、而且应当考察「求 $X_{i-1}$ 与 $Y_{j-1}$ 的一条 LCS（最长公共子序列）」这个 subproblem（子问题）；否则，我们改为考察两个 subproblem（子问题）：求 $X_i$ 与 $Y_{j-1}$ 的 LCS（最长公共子序列），以及求 $X_{i-1}$ 与 $Y_j$ 的 LCS（最长公共子序列）。
 
 在我们前面考察过的 dynamic-programming algorithm（动态规划算法）——rod cutting（钢条切割）与 matrix-chain multiplication（矩阵链乘法）——里，没有哪个 subproblem（子问题）是因为问题里的条件而被排除的。求 LCS（最长公共子序列）并不是唯一会因为问题里的条件排除 subproblem（子问题）的 dynamic-programming algorithm（动态规划算法）。例如 edit-distance problem（编辑距离问题，见 Problem 15-5）就有这个特点。
 
@@ -938,9 +938,9 @@ c[i-1, j-1] + 1 & \text{if } i, j > 0 \text{ and } x_i = y_j, \\
 <!-- page 415: 书页 394, §15.4 Longest common subsequence（最长公共子序列） -->
 > <span style="color:#7f8c8d;"> p 394 ｜ §15.4 Longest common subsequence（最长公共子序列）</span>
 
-一共只含 $\Theta(mn)$ 个不同的 subproblem（子问题），所以我们可以用 dynamic programming（动态规划）自底向上（bottom-up）地算这些解。
+一共只含 $\Theta(mn)$ 个不同的 subproblem（子问题），所以我们可以用 dynamic programming（动态规划）bottom-up（自底向上）地算这些解。
 
-过程（procedure）LCS-LENGTH 以两条 sequence（序列）$X = \langle x_1, x_2, \ldots, x_m \rangle$ 与 $Y = \langle y_1, y_2, \ldots, y_n \rangle$ 为输入。它把 $c[i, j]$ 的值存放在 table（表）$c[0\,..\,m, 0\,..\,n]$ 里，并按 row-major order（行主序）计算各 entry（表项）。（也就是说，过程先从左到右填 $c$ 的第一行，再填第二行，依此类推。）该过程还维护 table（表）$b[1\,..\,m, 1\,..\,n]$，用来帮助我们构造一个最优解（optimal solution）。直观地说，$b[i, j]$ 指向计算 $c[i, j]$ 时选中的那个最优 subproblem solution（子问题解）所对应的 table entry（表项）。过程返回 $b$ 与 $c$ 两张 table（表）；$c[m, n]$ 里装的正是 $X$ 与 $Y$ 的一条 LCS（最长公共子序列）的长度。
+过程（procedure）LCS-LENGTH 以两条 sequence（序列）$X = \langle x_1, x_2, \ldots, x_m \rangle$ 与 $Y = \langle y_1, y_2, \ldots, y_n \rangle$ 为输入。它把 $c[i, j]$ 的值存放在 table（表）$c[0\,..\,m, 0\,..\,n]$ 里，并按 row-major order（行主序）计算各 entry（表项）。（也就是说，过程先从左到右填 $c$ 的第一行，再填第二行，依此类推。）该过程还维护 table（表）$b[1\,..\,m, 1\,..\,n]$，用来帮助我们构造一个 optimal solution（最优解）。直观地说，$b[i, j]$ 指向计算 $c[i, j]$ 时选中的那个最优 subproblem solution（子问题解）所对应的 table entry（表项）。过程返回 $b$ 与 $c$ 两张 table（表）；$c[m, n]$ 里装的正是 $X$ 与 $Y$ 的一条 LCS（最长公共子序列）的长度。
 
 ```
 LCS-LENGTH(X, Y)
@@ -1052,7 +1052,7 @@ PRINT-LCS(b, X, i, j)
 >
 > 跨课程连接一：6.006 的 L15–L16 Dynamic Programming 把 memoization（记忆化）讲成「递归 + 查表」，与本节的 subproblem graph（子问题图）是同一件事的两种画法。那里强调先画 subproblem（子问题）的依赖 DAG，再按 topological order（拓扑序）填；本节那两个 `for` 循环就是这张 DAG 的一个现成拓扑序（按 $i$、$j$ 的字典序）。换成列主序不会错，只是访存差一点：内层沿 $j$ 连续读，正好是 row-major（行主序）存储下的连续地址，所以 CLRS 选它。
 >
-> 跨课程连接二：`diff` 与 `git diff` 的行对齐。UNIX `diff` 输出的是「最短编辑脚本」，Myers 1986 的 $O(ND)$ 算法把「最少的增删行数」化成编辑图上的最短路径；而 LCS（最长公共子序列）长度与只允许插入、删除的编辑距离满足 $d = m + n - 2\cdot \mathrm{LCS}(X, Y)$，所以同一张 $c$ table（表）既算 LCS（最长公共子序列）长度，又算行对齐的代价。git 的 diff 引擎（xdiff）用的是 Myers 加启发式截断，本质仍是这张表的近似。把 $X$ 当作旧文件的行序列、$Y$ 当作新文件的行序列，表里的 “↖” 就是「保留这一行」，“↑” 或 “←” 就是「删一行」或「加一行」。
+> 跨课程连接二：`diff` 与 `git diff` 的行对齐。UNIX `diff` 输出的是「最短编辑脚本」，Myers 1986 的 $O(ND)$ 算法把「最少的增删行数」化成编辑图上的最短路径；而 LCS（最长公共子序列）长度与只允许插入、删除的编辑距离满足 $d = m + n - 2\cdot \mathrm{LCS}(X, Y)$，所以同一张 $c$ table（表）既算 LCS（最长公共子序列）长度，又算行对齐的代价。git 的 diff 使用 xdiff（引擎），它用的是 Myers 加启发式截断，本质仍是这张表的近似。把 $X$ 当作旧文件的行序列、$Y$ 当作新文件的行序列，表里的 “↖” 就是「保留这一行」，“↑” 或 “←” 就是「删一行」或「加一行」。
 >
 > 跨课程连接三：生物信息学的 Needleman–Wunsch 算法（1970）是全局 sequence alignment（序列比对）的 DP，把「匹配加分、错配与 gap 各罚分」写进 $3 \times 3$ 的转移表，矩阵 $F[i, j]$ 依然只依赖 $(i-1, j-1)$、$(i-1, j)$、$(i, j-1)$ 三格，填法与 LCS-LENGTH 逐行相同；Smith–Waterman（1981）把 $\max$ 的下界截到 0，得到局部比对。本节 p391 那段 DNA（脱氧核糖核酸）例子正是这条线的起点：LCS（最长公共子序列）是「不给 gap 罚分、只数匹配」的那个特例。
 
@@ -1109,10 +1109,10 @@ $d_0,d_1,d_2,\dots,d_n$，用来表示不在 $K$ 中的那些值。具体地说�
 > <span style="color:#7f8c8d;">原书 Figure 15.9，书页 398；裁切自 PDF 矢量页（340 dpi），图形未改动</span>
 **Figure 15.9（图 15.9）**：*Two binary search trees for a set of $n = 5$ keys with the following probabilities:*（翻译：两棵针对 $n=5$ 个 key（键）的 binary search tree（二叉搜索树），各 key（键）与各 dummy key（哑键）的 probability（概率）如下：）
 
-| $i$ | 0 | 1 | 2 | 3 | 4 | 5 |
+| `i` | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| $p_i$ | | 0.15 | 0.10 | 0.05 | 0.10 | 0.20 |
-| $q_i$ | 0.05 | 0.10 | 0.05 | 0.05 | 0.05 | 0.10 |
+| `p_i` | | 0.15 | 0.10 | 0.05 | 0.10 | 0.20 |
+| `q_i` | 0.05 | 0.10 | 0.05 | 0.05 | 0.05 | 0.10 |
 
 *(a) A binary search tree with expected search cost 2.80. (b) A binary search tree with expected search cost 2.75. This tree is optimal.*（翻译：(a) 一棵 expected search cost（期望搜索代价）为 2.80 的 binary search tree（二叉搜索树）。(b) 一棵 expected search cost（期望搜索代价）为 2.75 的 binary search tree（二叉搜索树）；这棵树是 optimal（最优的）。）
 
@@ -1138,17 +1138,17 @@ $d_0,d_1,d_2,\dots,d_n$，用来表示不在 $K$ 中的那些值。具体地说�
 
 | node（结点） | depth（深度） | probability（概率） | contribution（贡献） |
 |---|---|---|---|
-| $k_1$ | 1 | 0.15 | 0.30 |
-| $k_2$ | 0 | 0.10 | 0.10 |
-| $k_3$ | 2 | 0.05 | 0.15 |
-| $k_4$ | 1 | 0.10 | 0.20 |
-| $k_5$ | 2 | 0.20 | 0.60 |
-| $d_0$ | 2 | 0.05 | 0.15 |
-| $d_1$ | 2 | 0.10 | 0.30 |
-| $d_2$ | 3 | 0.05 | 0.20 |
-| $d_3$ | 3 | 0.05 | 0.20 |
-| $d_4$ | 3 | 0.05 | 0.20 |
-| $d_5$ | 3 | 0.10 | 0.40 |
+| `k_1` | 1 | 0.15 | 0.30 |
+| `k_2` | 0 | 0.10 | 0.10 |
+| `k_3` | 2 | 0.05 | 0.15 |
+| `k_4` | 1 | 0.10 | 0.20 |
+| `k_5` | 2 | 0.20 | 0.60 |
+| `d_0` | 2 | 0.05 | 0.15 |
+| `d_1` | 2 | 0.10 | 0.30 |
+| `d_2` | 3 | 0.05 | 0.20 |
+| `d_3` | 3 | 0.05 | 0.20 |
+| `d_4` | 3 | 0.05 | 0.20 |
+| `d_5` | 3 | 0.10 | 0.40 |
 | Total（合计） | | | 2.80 |
 
 对一组给定的 probability（概率），我们想构造一棵 expected search cost（期望搜索代价）最小的 binary search tree（二叉搜索树）。这样的树我们称为 optimal binary search tree（最优二叉搜索树）。Figure 15.9(b)（图 15.9(b)）给出了针对该图图注中那组 probability（概率）的一棵 optimal binary search tree（最优二叉搜索树），它的 expected cost（期望代价）为 2.75。这个例子说明：optimal binary search tree（最优二叉搜索树）不必是 overall height（总高度）最小的那棵树。我们也不一定能靠「总是把 probability（概率）最大的 key（键）放在 root（根）上」来构造出 optimal binary search tree（最优二叉搜索树）。在这里，key（键）$k_5$ 拥有所有 key（键）中最大的 search probability（查找概率），然而图中这棵 optimal binary search tree（最优二叉搜索树）的 root（根）是 $k_2$。（把所有以 $k_5$ 为 root（根）的 binary search tree（二叉搜索树）都算一遍，最低的 expected cost（期望代价）是 2.85。）

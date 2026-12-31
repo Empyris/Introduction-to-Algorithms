@@ -2,8 +2,8 @@
 
 ## <span style="color:#2471a3;font-weight:bold;">[lecture]</span> <span style="color:#c0392b">Lecture 20: Course Review（课程总复习）</span>
 
-Massachusetts Institute of Technology
-Instructors: Erik Demaine, Jason Ku, and Justin Solomon
+麻省理工学院（Massachusetts Institute of Technology）
+讲师（Instructors）：Erik Demaine、Jason Ku 与 Justin Solomon
 
 > <span style="color:#7f8c8d;">MIT 6.006 Spring 2020, Lecture 20 译注（对应视频：Course Review）</span>
 
@@ -15,7 +15,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 6.006 这门课要解决三件事，并且要能「对人或对计算机」都表达清楚：
 
-1. **Solve hard computational problems（求解困难的（hard）计算问题）**——输入规模不是常数（non-constant-sized inputs），会随问题变大。
+1. **Solve hard computational problems（求解困难的计算问题）**——non-constant-sized inputs（输入规模不是常数），会随问题变大。
 2. **Argue an algorithm is correct（论证算法正确）**——手段是 **Induction（归纳法）** 与 **Recursion（递归）**。
 3. **Argue an algorithm is “good”（论证算法「好」）**——手段是 **Asymptotics（渐近分析）** 与 **Model of Computation（计算模型）**。
 
@@ -30,7 +30,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
   - **Polynomial（多项式）**：指「在**size of input**（输入规模）上是多项式的」。
   - **Pseudopolynomial（伪多项式）**：指「在输入规模**和输入中数值的大小**上都是多项式的」——比 polynomial 更强，因为数值的大小可以是输入位长的指数级。
   - **NP（Nondeterministic Polynomial time，非确定性多项式时间）**：解**可被多项式时间检验**的问题类，即给定一个 certificate（证书/解），能在多项式时间内判定它是否合法。
-  - **NP-hard（NP 困难）**：这样一类问题——**任何** NP 中的问题都能在多项式时间内归约（reduce）到它；它是「至少和 NP 一样难」的问题集合。
+  - **NP-hard（NP 困难）**：这样一类问题——**任何** NP 中的问题都能在多项式时间内 reduce（归约）到它；它是「至少和 NP 一样难」的问题集合。
   - **NP-complete（NP 完全）**：**NP-hard 与 NP 的交集**，即「既是 NP 又 NP-hard」的问题集合，是 NP 中最难的那批。
 
 > 一句话串起来：**polynomial** 看的是「输入位长」上的多项式；**pseudopolynomial（伪多项式）** 额外要求「数值大小」上也是多项式；**NP** 是「证书可快速验证」；**NP-hard** 是「能解所有 NP 问题」；**NP-complete** 是两者的交集。
@@ -43,14 +43,14 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ### 路线一：Reduce to a problem you know how to solve（归约到已知会解的问题）
 
-把新问题**reduce（归约）**到已经掌握的标准问题上去。这门课覆盖的标准问题分两大块：
+把新问题**reduce**（归约）到已经掌握的标准问题上去。这门课覆盖的标准问题分两大块：
 
 **1. Search / Sort（查找与排序，对应 Problem Set Q1）**
 
-- **Search（查找）**分两类数据结构：
-  - **Extrinsic（外部的，指基于「序列」的查找）**：在**Sequence（序列）**上做查找，关心的是元素的位置顺序。
+- **Search**（查找）分两类数据结构：
+  - **Extrinsic（外部的，指基于「序列」的查找）**：在 **Sequence**（序列）上做查找，关心的是元素的位置顺序。
   - **Intrinsic（内在的，指基于「集合」的查找）**：在 **Set（集合）** 上做查找，只关心「是否在集合里」，不关心顺序。
-- **Sort（排序）**涉及三个概念：
+- **Sort**（排序）涉及三个概念：
   - **Comparison Model（比较模型）**：仅靠两两比较（compare）来排序的模型，下界为 $\Omega(n\log n)$ 次比较。
   - **Stability（稳定性）**：排序后，键值相等的元素仍保持它们原来的相对次序。
   - **In-place（原地）**：排序只用 $O(1)$ 额外空间。
@@ -61,13 +61,13 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 - **Connected Components（连通分量）**：无向图中互相可达的顶点构成的极大集合。
 - **Cycle Detection（环检测）**：判断图中是否存在环。
 - **Topological Sort（拓扑排序）**：对DAG（有向无环图）给顶点排一个线性序，使所有边都从较前的顶点指向较后的顶点。
-- **Shortest Paths（最短路径）**两个变体：
+- **Shortest Paths**（最短路径）两个变体：
   - **Single-Source Shortest Paths（单源最短路径，SSSP）**：从一个源点 $s$ 到所有其他顶点的最短路径。
   - **All-Pairs Shortest Paths（全源最短路径，APSP）**：所有顶点对之间的最短路径。
 
 ### 路线二：Design a new recursive algorithm（设计新的递归算法）
 
-当无法直接归约时，自己设计算法，用到的设计范式（paradigm）：
+当无法直接归约时，自己设计算法，用到的 paradigm（设计范式）：
 
 - **Brute Force（暴力枚举）**：穷举所有候选解。
 - **Divide & Conquer（分治）**：把问题递归地拆成几个子问题，分别解后合并。
@@ -80,7 +80,7 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ### (U) 6.046: Design & Analysis of Algorithms（算法设计与分析，本科）
 
-6.046 是 6.006 的直接延伸（extension）：
+6.046 是 6.006 的 extension（直接延伸）：
 
 - **Data Structures（数据结构）**：Union-Find（并查集）、Amortization via potential analysis（势能法摊还分析）
 - **Graphs（图）**：Minimum Spanning Trees（最小生成树，MST）、Network Flows / Cuts（网络流 / 割）
@@ -148,4 +148,4 @@ Instructors: Erik Demaine, Jason Ku, and Justin Solomon
 
 ### 参考
 
-MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 — https://ocw.mit.edu/terms
+来源：MIT OpenCourseWare, 6.006 Introduction to Algorithms, Spring 2020 — https://ocw.mit.edu/terms
