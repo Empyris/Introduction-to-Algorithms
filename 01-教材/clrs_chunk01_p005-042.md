@@ -61,7 +61,7 @@
 
 排序绝不是人们为其开发过算法的唯一计算问题。（看到这本书的厚度，你大概也早已猜到了。）算法的实际应用无处不在，下面是一些例子：
 
-- **人类基因组计划（Human Genome Project）** 已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
+**人类基因组计划（Human Genome Project）** 已在下列目标上取得巨大进展：识别人类 DNA 中全部 100,000 个基因，确定组成人类 DNA 的 30 亿个 base pairs（化学碱基对）的序列，将这些信息存储在数据库中，并开发数据分析工具。其中每一步都需要复杂的算法。虽然这些问题的解法超出了本书的范围，但许多解决这些生物学问题的方法都借助了本书若干章节中的思想，从而使科学家能够在高效利用资源的同时完成任务。节省下来的既有人的时间也有机器的时间，还有金钱，因为从实验技术中可以提取出更多的信息。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 历史与算法的分工在这里最清楚：Human Genome Project（人类基因组计划）提供了问题规模，algorithm（算法）决定了这个问题在给定算力下是否可解。
 >
@@ -83,7 +83,7 @@
 >
 > 这类“数字随研究推进而变”的现象在算法书里很常见：input size（输入规模）的定义跟着对问题的理解走，而 complexity（复杂度）结论只依赖结构。所以被推翻的总是估计值，不是增长阶。
 
-- **互联网（Internet）** 使全世界的人们能够快速访问和检索大量信息。借助巧妙的算法，互联网上的站点得以管理和操纵如此庞大的数据量。基本离不开算法的典型问题包括：为数据寻找良好的传输路由（解决此类问题的技术出现在第 24 章），以及利用搜索引擎快速找到承载特定信息的页面（相关技术在第 11 章和第 32 章）。
+**互联网（Internet）** 使全世界的人们能够快速访问和检索大量信息。借助巧妙的算法，互联网上的站点得以管理和操纵如此庞大的数据量。基本离不开算法的典型问题包括：为数据寻找良好的传输路由（解决此类问题的技术出现在第 24 章），以及利用搜索引擎快速找到承载特定信息的页面（相关技术在第 11 章和第 32 章）。
 
 ---
 
@@ -95,13 +95,13 @@
 
 ### Section 1.1 · Algorithms（算法） <span style="color:#2471a3;font-weight:bold;">[section]</span>
 
-- **电子商务（electronic commerce）** 使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
+**电子商务（electronic commerce）** 使商品和服务得以通过电子方式进行磋商与交换，它依赖于信用卡号、密码、银行对账单等个人信息的私密性。电子商务所采用的核心技术包括 public-key cryptography（公钥密码学）和 digital signatures（数字签名）（见第 31 章），它们建立在数值算法和 number theory（数论）的基础之上。
 
-- **制造业及其他商业企业**常常需要以最有利的方式来分配稀缺资源。石油公司可能想知道把油井布置在何处才能使其 expected profit（期望利润）最大化；政治候选人可能想知道把钱花在哪里购买竞选广告，才能使赢得选举的机会最大化；航空公司可能想以尽可能低的成本为航班安排机组人员，同时确保每个航班都有人覆盖并符合政府对机组排班的法规；互联网服务提供商可能想知道在哪里部署额外资源，才能更有效地服务其客户。所有这些都是可以用 linear programming（线性规划）解决的问题的例子，我们将在第 29 章中学习线性规划。
+**制造业及其他商业企业**常常需要以最有利的方式来分配稀缺资源。石油公司可能想知道把油井布置在何处才能使其 expected profit（期望利润）最大化；政治候选人可能想知道把钱花在哪里购买竞选广告，才能使赢得选举的机会最大化；航空公司可能想以尽可能低的成本为航班安排机组人员，同时确保每个航班都有人覆盖并符合政府对机组排班的法规；互联网服务提供商可能想知道在哪里部署额外资源，才能更有效地服务其客户。所有这些都是可以用 linear programming（线性规划）解决的问题的例子，我们将在第 29 章中学习线性规划。
 
 虽然这些例子中的某些细节超出了本书的范围，但我们确实给出了适用于这些问题及问题领域的基础技术。我们还将展示如何解决许多具体的问题，包括下面这些：
 
-- 给定一张道路图，图上标出了每对相邻交叉路口之间的距离，我们希望确定从一个交叉路口到另一个交叉路口的最短路线。即使不允许路线自我交叉，可能的路线的数目也可能极其庞大。我们怎样才能在所有可能的路线中选出最短的那条？这里，我们把道路图（它本身就是对实际道路的一种建模）抽象为一个 graph（图）（我们将在第六部分和附录 B 中遇到图），并希望在图中找到从一个顶点到另一个顶点的 shortest path（最短路径）。我们将在第 24 章看到如何高效地解决这个问题。
+给定一张道路图，图上标出了每对相邻交叉路口之间的距离，我们希望确定从一个交叉路口到另一个交叉路口的最短路线。即使不允许路线自我交叉，可能的路线的数目也可能极其庞大。我们怎样才能在所有可能的路线中选出最短的那条？这里，我们把道路图（它本身就是对实际道路的一种建模）抽象为一个 graph（图）（我们将在第六部分和附录 B 中遇到图），并希望在图中找到从一个顶点到另一个顶点的 shortest path（最短路径）。我们将在第 24 章看到如何高效地解决这个问题。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 跨课程连接：把道路网抽象成 graph（图）$G=(V,E)$，这一步的信息损失正是建模的本质——留下“顶点 + 连接”，丢掉城市名与路面宽度。
 >
@@ -121,7 +121,7 @@
 >
 > 与这组数字对应的工程量级：$V=400$ 的网格上，$O(V^{2})$ 是 $1.6\times10^{5}$ 次操作，$O((V+E)\log V)$ 约 $7\times10^{3}$ 次，差二十倍——说明“同一个 algorithm（算法）、不同的 data structure（数据结构）”本身就是一个常数级战场，而 CSAPP 第 6 章的 cache（缓存）局部性决定这两者谁真正跑得快。
 
-- 给定两个有序符号序列 $X = \langle x_1, x_2, \ldots, x_m \rangle$ 和 $Y = \langle y_1, y_2, \ldots, y_n \rangle$，我们希望找出 $X$ 和 $Y$ 的一个 longest common subsequence（最长公共子序列）。$X$ 的子序列就是把 $X$ 中的某些元素（也可能是全部或没有）删去后所得的结果。例如，$\langle A, B, C, D, E, F, G \rangle$ 的一个子序列可以是 $\langle B, C, E, G \rangle$。$X$ 和 $Y$ 的最长公共子序列的长度给出了这两个序列相似程度的一种度量。例如，如果这两个序列是 DNA 链上的碱基对，那么当它们有一个很长的公共子序列时，我们就可以认为它们是相似的。如果 $X$ 有 $m$ 个符号而 $Y$ 有 $n$ 个符号，那么 $X$ 和 $Y$ 分别有 $2^m$ 和 $2^n$ 个可能的子序列；除非 $m$ 和 $n$ 都非常小，否则选出 $X$ 和 $Y$ 的所有可能子序列并逐一匹配，可能要耗费长得无法接受的时间。我们将在第 15 章看到，如何用一种称为 dynamic programming（动态规划）的通用技术来高效地解决这个问题。
+给定两个有序符号序列 $X = \langle x_1, x_2, \ldots, x_m \rangle$ 和 $Y = \langle y_1, y_2, \ldots, y_n \rangle$，我们希望找出 $X$ 和 $Y$ 的一个 longest common subsequence（最长公共子序列）。$X$ 的子序列就是把 $X$ 中的某些元素（也可能是全部或没有）删去后所得的结果。例如，$\langle A, B, C, D, E, F, G \rangle$ 的一个子序列可以是 $\langle B, C, E, G \rangle$。$X$ 和 $Y$ 的最长公共子序列的长度给出了这两个序列相似程度的一种度量。例如，如果这两个序列是 DNA 链上的碱基对，那么当它们有一个很长的公共子序列时，我们就可以认为它们是相似的。如果 $X$ 有 $m$ 个符号而 $Y$ 有 $n$ 个符号，那么 $X$ 和 $Y$ 分别有 $2^m$ 和 $2^n$ 个可能的子序列；除非 $m$ 和 $n$ 都非常小，否则选出 $X$ 和 $Y$ 的所有可能子序列并逐一匹配，可能要耗费长得无法接受的时间。我们将在第 15 章看到，如何用一种称为 dynamic programming（动态规划）的通用技术来高效地解决这个问题。
 
 ---
 
@@ -135,7 +135,7 @@
 
 > <span style="color:#7f8c8d;font-weight:bold;">[note]</span> 本页开头的 longest common subsequence（最长公共子序列）示例收尾两句（"respectively. Selecting all possible subsequences…"）已并入第 7 页对应段落，此处直接接续下一示例。
 
-- 给定一个用零件库表示的机械设计，其中每个零件可能包含其他零件的实例，我们需要按顺序列出这些零件，使得每个零件都出现在使用它的任何零件之前。如果设计包含 $n$ 个零件，那么可能有 $n!$ 种顺序，其中 $n!$ 表示 factorial function（阶乘函数）。由于阶乘函数的增长速度甚至比指数函数还快，我们不可能（除非零件很少）逐一生成每种可能的顺序，再验证在该顺序中每个零件是否出现在使用它的零件之前。这个问题是 topological sorting（拓扑排序）的一个实例，我们将在第 22 章看到如何高效地解决它。
+给定一个用零件库表示的机械设计，其中每个零件可能包含其他零件的实例，我们需要按顺序列出这些零件，使得每个零件都出现在使用它的任何零件之前。如果设计包含 $n$ 个零件，那么可能有 $n!$ 种顺序，其中 $n!$ 表示 factorial function（阶乘函数）。由于阶乘函数的增长速度甚至比指数函数还快，我们不可能（除非零件很少）逐一生成每种可能的顺序，再验证在该顺序中每个零件是否出现在使用它的零件之前。这个问题是 topological sorting（拓扑排序）的一个实例，我们将在第 22 章看到如何高效地解决它。
 
 > <span style="color:#1e8449;font-weight:bold;">[note] Note（译者注）:</span> 跨课程连接：这个“零件必须排在使用它的零件之前”的约束，就是 6.042J 里 partial order（偏序）的工程化身；topological sorting（拓扑排序）要做的，是给它一个 linear extension（线性扩张）。
 >
@@ -155,7 +155,7 @@
 >
 > 工程侧的推论：既然合法序不唯一，build system（构建系统，例如 make 与包管理器）通常只保证“存在一条被选中的 linear extension（线性扩张）”，不保证它最短。想要更短的构建时间，就得在 partial order（偏序）之外再引入代价模型，那已经变成 scheduling（调度）问题；而 scheduling（调度）一旦带上资源约束，常常掉进 NP-complete（NP 完全）那一类。
 
-- 给定平面上的 $n$ 个点，我们希望找出这些点的 convex hull（凸包）。凸包是包含这些点的最小的 convex polygon（凸多边形）。直观上，我们可以把每个点想象成钉在木板上的一个钉子，凸包则由一根紧紧环绕所有这些钉子的橡皮筋来表示。橡皮筋在其上转弯的每个钉子都是凸包的一个顶点。（例子见图 33.6，第 1029 页。）这 $n$ 个点的 $2^n$ 个子集中的任何一个都有可能成为凸包的顶点集。即使知道哪些点是凸包的顶点也还不够，因为我们还需要知道它们出现的顺序。因此，凸包的顶点有非常多的可能选择。第 33 章给出了寻找凸包的两种好方法。
+给定平面上的 $n$ 个点，我们希望找出这些点的 convex hull（凸包）。凸包是包含这些点的最小的 convex polygon（凸多边形）。直观上，我们可以把每个点想象成钉在木板上的一个钉子，凸包则由一根紧紧环绕所有这些钉子的橡皮筋来表示。橡皮筋在其上转弯的每个钉子都是凸包的一个顶点。（例子见图 33.6，第 1029 页。）这 $n$ 个点的 $2^n$ 个子集中的任何一个都有可能成为凸包的顶点集。即使知道哪些点是凸包的顶点也还不够，因为我们还需要知道它们出现的顺序。因此，凸包的顶点有非常多的可能选择。第 33 章给出了寻找凸包的两种好方法。
 
 上面这些清单远非详尽（看到这本书的分量，你大概也又猜到了），但它们表现出许多有趣的算法问题所共有的两个特征：
 
@@ -490,16 +490,16 @@
 >
 > 关于 $n\lg n$ 这一行再补一个实用刻度：62746 这个数在真实系统里很有名，它大约就是“一秒钟能排序的元素数”的量级，很多工程直觉都围绕它建立。记住这一个数，比记住七列全部数字更有用。
 
-| $f(n)$ | 1 second | 1 minute | 1 hour | 1 day | 1 month | 1 year | 1 century |
+| f(n) | 1 second | 1 minute | 1 hour | 1 day | 1 month | 1 year | 1 century |
 |--------|----------|----------|--------|-------|---------|--------|-----------|
-| $\lg n$ | | | | | | | |
-| $\sqrt{n}$ | | | | | | | |
-| $n$ | | | | | | | |
-| $n \lg n$ | | | | | | | |
-| $n^2$ | | | | | | | |
-| $n^3$ | | | | | | | |
-| $2^n$ | | | | | | | |
-| $n!$ | | | | | | | |
+| lg n | | | | | | | |
+| sqrt(n) | | | | | | | |
+| n | | | | | | | |
+| n lg n | | | | | | | |
+| n^2 | | | | | | | |
+| n^3 | | | | | | | |
+| 2^n | | | | | | | |
+| n! | | | | | | | |
 
 ### Notes for Chapter 1 <span style="color:#2471a3;font-weight:bold;">[reference]</span>
 
@@ -754,9 +754,9 @@ INSERTION-SORT(A)
 
 我们在 pseudocode（伪代码）中使用以下 conventions（约定）。
 
-- **Indentation（缩进）表示 block structure（块结构）。** 例如，从第 1 行开始的 for loop 的 body（循环体）由第 2–8 行组成，而从第 5 行开始的 while loop 的 body 包含第 6–7 行，但不包含第 8 行。我们的 indentation 风格同样适用于 if-else statements [2]。使用 indentation 而非 begin 和 end statements 等常规的 block structure 指示符，能大大减少杂乱，同时保持甚至增强 clarity（清晰度）[3]。
+**Indentation（缩进）表示 block structure（块结构）。** 例如，从第 1 行开始的 for loop 的 body（循环体）由第 2–8 行组成，而从第 5 行开始的 while loop 的 body 包含第 6–7 行，但不包含第 8 行。我们的 indentation 风格同样适用于 if-else statements [2]。使用 indentation 而非 begin 和 end statements 等常规的 block structure 指示符，能大大减少杂乱，同时保持甚至增强 clarity（清晰度）[3]。
 
-- **while、for 和 repeat-until 等 looping constructs（循环结构），以及 if-else conditional construct（条件结构），其含义与 C、C++、Java、Python 和 Pascal 中的相应结构类似 [4]。** 在本书中，loop counter（循环计数器）在退出 loop 后仍保留其 value（值），这与 C++、Java 和 Pascal 中出现的某些情形不同。因此，在 for loop 刚结束后，loop counter 的 value 就是第一个超过 for loop bound（循环边界）的 value。我们在对 insertion sort（插入排序）的 correctness argument（正确性论证）中就用到了这个 property。第 1 行的 for loop header（循环头）是 `for j = 2 to A.length`，所以当该 loop 终止时，$j = A.length + 1$（等价地，$j = n + 1$，因为 $n = A.length$）。当 for loop 在每次 iteration 中递增其 loop counter 时，我们使用 keyword（关键字）`to`；
+**while、for 和 repeat-until 等 looping constructs（循环结构），以及 if-else conditional construct（条件结构），其含义与 C、C++、Java、Python 和 Pascal 中的相应结构类似 [4]。** 在本书中，loop counter（循环计数器）在退出 loop 后仍保留其 value（值），这与 C++、Java 和 Pascal 中出现的某些情形不同。因此，在 for loop 刚结束后，loop counter 的 value 就是第一个超过 for loop bound（循环边界）的 value。我们在对 insertion sort（插入排序）的 correctness argument（正确性论证）中就用到了这个 property。第 1 行的 for loop header（循环头）是 `for j = 2 to A.length`，所以当该 loop 终止时，$j = A.length + 1$（等价地，$j = n + 1$，因为 $n = A.length$）。当 for loop 在每次 iteration 中递增其 loop counter 时，我们使用 keyword（关键字）`to`；
 
 > <span style="color:#7f8c8d;font-weight:bold;">[2]</span> 在 if-else statement 中，我们把 `else` 缩进到与它所匹配的 `if` 相同的层级。尽管我们省略了 keyword（关键字）`then`，但偶尔会把当 `if` 之后的 test 为真时所执行的那部分称为 then clause（then 子句）。对于 multiway tests（多路测试），在第一个 test 之后我们用 `elseif` 来表示其余 test。
 
@@ -773,15 +773,15 @@ INSERTION-SORT(A)
 
 （接上页 for loop 的 loop counter 讨论）当 for loop 递减其 loop counter（循环计数器）时，我们使用 keyword（关键字）`downto`。当 loop counter 的变化量大于 1 时，变化量跟在 optional（可选的）keyword `by` 之后。
 
-- 符号 `//` 表示该行剩余部分是 comment（注释）。
+符号 `//` 表示该行剩余部分是 comment（注释）。
 
-- 形如 $i = j = e$ 的 multiple assignment（多重赋值）会把 expression（表达式）$e$ 的 value（值）同时赋给 variables（变量）$i$ 和 $j$；它应被视为等同于先执行 assignment（赋值）$j = e$、再执行 assignment $i = j$。
+形如 $i = j = e$ 的 multiple assignment（多重赋值）会把 expression（表达式）$e$ 的 value（值）同时赋给 variables（变量）$i$ 和 $j$；它应被视为等同于先执行 assignment（赋值）$j = e$、再执行 assignment $i = j$。
 
-- variables（变量）（如 $i$、$j$ 和 key）是给定 procedure（过程）的 local（局部）variables。除非明确说明，否则我们不会使用 global variables（全局变量）。
+variables（变量）（如 $i$、$j$ 和 key）是给定 procedure（过程）的 local（局部）variables。除非明确说明，否则我们不会使用 global variables（全局变量）。
 
-- 我们通过给出 array name（数组名）后跟 square brackets（方括号）中的 index（下标）来访问 array elements（数组元素）。例如，$A[i]$ 表示 array（数组）$A$ 的第 $i$ 个 element（元素）。notation（记号）`..` 用来表示 array 内的一段 values 取值范围。因此，$A[1..j]$ 表示 $A$ 的 subarray（子数组），它由 $j$ 个 elements $A[1], A[2], \ldots, A[j]$ 组成。
+我们通过给出 array name（数组名）后跟 square brackets（方括号）中的 index（下标）来访问 array elements（数组元素）。例如，$A[i]$ 表示 array（数组）$A$ 的第 $i$ 个 element（元素）。notation（记号）`..` 用来表示 array 内的一段 values 取值范围。因此，$A[1..j]$ 表示 $A$ 的 subarray（子数组），它由 $j$ 个 elements $A[1], A[2], \ldots, A[j]$ 组成。
 
-- 我们通常把 compound data（复合数据）组织成 objects（对象），objects 由 attributes（属性）组成。我们使用许多 object-oriented programming languages（面向对象编程语言）中常见的 syntax（语法）来访问某个特定 attribute：object name（对象名），后跟一个 dot（点），再后跟 attribute name（属性名）。例如，我们把 array 视为一个 object，其 attribute length 表示它包含多少个 elements。要指定 array $A$ 中的 elements 个数，我们写作 $A.length$。
+我们通常把 compound data（复合数据）组织成 objects（对象），objects 由 attributes（属性）组成。我们使用许多 object-oriented programming languages（面向对象编程语言）中常见的 syntax（语法）来访问某个特定 attribute：object name（对象名），后跟一个 dot（点），再后跟 attribute name（属性名）。例如，我们把 array 视为一个 object，其 attribute length 表示它包含多少个 elements。要指定 array $A$ 中的 elements 个数，我们写作 $A.length$。
 
 我们把表示 array 或 object 的 variable 视为指向该 array 或 object 所对应 data（数据）的一个 pointer（指针）。对于 object $x$ 的所有 attributes $f$，执行 assignment $y = x$ 会使得 $y.f$ 等于 $x.f$。此外，如果我们现在设置 $x.f = 3$，那么之后不仅 $x.f$ 等于 3，$y.f$ 也等于 3。换句话说，在执行 assignment $y = x$ 之后，$x$ 和 $y$ 指向同一个 object。
 
@@ -789,7 +789,7 @@ INSERTION-SORT(A)
 
 有时候，pointer 可能不指向任何 object。在这种情况下，我们给它一个 special value（特殊值）NIL。
 
-- 我们按 by value（按值传递）方式把 parameters（参数）传递给 procedure：被调用的 procedure（called procedure）收到的是 parameters 自身的一份 copy（副本），如果它给某个 parameter 赋值，这个更改不会被调用它的 procedure（calling procedure）看到。当传递 objects 时，指向该 object 所对应 data 的 pointer 会被复制，但 object 的 attributes 不会被复制。例如，如果 $x$ 是被调用 procedure 的一个 parameter，那么在被调用 procedure 内部执行的 assignment $x = y$ 对 calling procedure 是不可见的。然而，assignment $x.f = 3$ 却是可见的。类似地，arrays 是按 pointer（指针）传递的，因此
+我们按 by value（按值传递）方式把 parameters（参数）传递给 procedure：被调用的 procedure（called procedure）收到的是 parameters 自身的一份 copy（副本），如果它给某个 parameter 赋值，这个更改不会被调用它的 procedure（calling procedure）看到。当传递 objects 时，指向该 object 所对应 data 的 pointer 会被复制，但 object 的 attributes 不会被复制。例如，如果 $x$ 是被调用 procedure 的一个 parameter，那么在被调用 procedure 内部执行的 assignment $x = y$ 对 calling procedure 是不可见的。然而，assignment $x.f = 3$ 却是可见的。类似地，arrays 是按 pointer（指针）传递的，因此
 
 ---
 
@@ -956,14 +956,14 @@ INSERTION-SORT 过程所花费的时间取决于输入：排序一千个数比�
 
 | 行 | INSERTION-SORT(A) | cost（代价） | times（次数） |
 |----|-------------------|------|-------|
-| 1 | `for j = 2 to A.length` | $c_1$ | $n$ |
-| 2 | `key = A[j]` | $c_2$ | $n - 1$ |
-| 3 | `// Insert A[j] into the sorted sequence A[1..j-1].` | 0 | $n - 1$ |
-| 4 | `i = j - 1` | $c_4$ | $n - 1$ |
-| 5 | `while i > 0 and A[i] > key` | $c_5$ | $\sum_{j=2}^{n} t_j$ |
-| 6 | `A[i + 1] = A[i]` | $c_6$ | $\sum_{j=2}^{n} (t_j - 1)$ |
-| 7 | `i = i - 1` | $c_7$ | $\sum_{j=2}^{n} (t_j - 1)$ |
-| 8 | `A[i + 1] = key` | $c_8$ | $n - 1$ |
+| 1 | `for j = 2 to A.length` | c_1 | n |
+| 2 | `key = A[j]` | c_2 | n - 1 |
+| 3 | `// Insert A[j] into the sorted sequence A[1..j-1].` | 0 | n - 1 |
+| 4 | `i = j - 1` | c_4 | n - 1 |
+| 5 | `while i > 0 and A[i] > key` | c_5 | sum_{j=2}^{n} t_j |
+| 6 | `A[i + 1] = A[i]` | c_6 | sum_{j=2}^{n} (t_j - 1) |
+| 7 | `i = i - 1` | c_7 | sum_{j=2}^{n} (t_j - 1) |
+| 8 | `A[i + 1] = key` | c_8 | n - 1 |
 
 算法的运行时间是各条已执行语句的运行时间之和；一条以 $c_i$ 步执行并执行 $n$ 次的语句，将对总运行时间贡献 $c_i n$。为了计算 $T(n)$，即 INSERTION-SORT 在包含 $n$ 个值的输入上的运行时间，我们将代价列与次数列相乘后求和，得到：
 
@@ -1045,8 +1045,9 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 
 在我们对插入排序的分析中，我们既考察了最好情况——输入数组已排序，也考察了最坏情况——输入数组为逆序排序。不过，在本书其余部分，我们通常只专注于求出 worst-case running time（最坏情况运行时间），即规模为 $n$ 的任何输入中最长的运行时间。我们给出这样做的三个理由。
 
-- 算法的最坏情况运行时间给出了它对任何输入的运行时间的 upper bound（上界）。知道这一点就提供了一种保证：算法绝不会花费更长的时间。我们无需对运行时间作某种有根据的猜测，然后期望它不会糟糕太多。
-- 对某些算法而言，最坏情况出现得相当频繁。例如，在数据库中搜索某条特定信息时，当该信息不在数据库中时，搜索算法的最坏情况常常出现。在某些应用中，对不存在信息的搜索可能相当频繁。
+算法的最坏情况运行时间给出了它对任何输入的运行时间的 upper bound（上界）。知道这一点就提供了一种保证：算法绝不会花费更长的时间。我们无需对运行时间作某种有根据的猜测，然后期望它不会糟糕太多。
+
+对某些算法而言，最坏情况出现得相当频繁。例如，在数据库中搜索某条特定信息时，当该信息不在数据库中时，搜索算法的最坏情况常常出现。在某些应用中，对不存在信息的搜索可能相当频繁。
 
 ---
 
@@ -1055,7 +1056,7 @@ T(n) &= c_1 n + c_2(n-1) + c_4(n-1) + c_5\left(\frac{n(n+1)}{2} - 1\right) + c_6
 <!-- page 049: 书页 28, §2.2 Analyzing algorithms（分析算法） -->
 > <span style="color:#7f8c8d;"> p 28 ｜ §2.2 Analyzing algorithms（分析算法）</span>
 
-- average case（“平均情况”）往往与最坏情况差不多糟糕。假设我们随机选择 $n$ 个数并应用插入排序。要确定把元素 $A[j]$ 插入子数组 $A[1..j-1]$ 中的什么位置需要多长时间？平均而言，$A[1..j-1]$ 中一半的元素小于 $A[j]$，一半的元素大于它。因此平均而言，我们检查子数组 $A[1..j-1]$ 的一半，于是 $t_j$ 约为 $j/2$。结果表明，average-case running time（平均情况运行时间）是输入规模的二次函数，正如最坏情况运行时间一样。
+average case（“平均情况”）往往与最坏情况差不多糟糕。假设我们随机选择 $n$ 个数并应用插入排序。要确定把元素 $A[j]$ 插入子数组 $A[1..j-1]$ 中的什么位置需要多长时间？平均而言，$A[1..j-1]$ 中一半的元素小于 $A[j]$，一半的元素大于它。因此平均而言，我们检查子数组 $A[1..j-1]$ 的一半，于是 $t_j$ 约为 $j/2$。结果表明，average-case running time（平均情况运行时间）是输入规模的二次函数，正如最坏情况运行时间一样。
 
 在某些特定情形下，我们会关注算法的平均情况运行时间；在本书中我们将看到 probabilistic analysis（概率分析）技术应用于各种算法。平均情况分析的范围是有限的，因为对某个特定问题而言，“平均”输入究竟是什么可能并不明显。通常我们会假设给定规模的所有输入 equally likely（等可能）。在实践中，这一假设可能被违反，但有时我们可以使用 randomized algorithm（随机化算法），它做出随机选择，从而允许进行概率分析并给出 expected running time（期望运行时间）。我们将在第 5 章以及随后的若干章节中更深入地探讨随机化算法。
 
@@ -1288,16 +1289,16 @@ MERGE(A, p, q, r)
 >
 > 还有一个对照：CSAPP 第 3 章讲循环展开时，关心的正是这种“每次迭代做固定几件事”的循环体。表里每行只写一格、比较一次、推进一个游标，正好三件固定工作；循环展开一次写两格，就是把两行合并成一行。看清这一点，你就知道这段代码在编译器优化后为什么能跑到接近内存带宽——它每读一次内存就写一次结果，没有冗余访问。
 
-| 步骤 | $k$ | $i$ | $j$ | $L[i]$ | $R[j]$ | 动作 |
+| 步骤 | k | i | j | L[i] | R[j] | 动作 |
 |------|-----|-----|-----|--------|--------|------|
-| (a) | 9 | 1 | 1 | 2 | 1 | $A[9] \leftarrow 1$（取自 $R$），$j \leftarrow 2$ |
-| (b) | 10 | 1 | 2 | 2 | 2 | $A[10] \leftarrow 2$（取自 $L$），$i \leftarrow 2$ |
-| (c) | 11 | 2 | 2 | 4 | 2 | $A[11] \leftarrow 2$（取自 $R$），$j \leftarrow 3$ |
-| (d) | 12 | 2 | 3 | 4 | 3 | $A[12] \leftarrow 3$（取自 $R$），$j \leftarrow 4$ |
-| (e) | 13 | 2 | 4 | 4 | 6 | $A[13] \leftarrow 4$（取自 $L$），$i \leftarrow 3$ |
-| (f) | 14 | 3 | 4 | 5 | 6 | $A[14] \leftarrow 5$（取自 $L$），$i \leftarrow 4$ |
-| (g) | 15 | 4 | 4 | 7 | 6 | $A[15] \leftarrow 6$（取自 $R$），$j \leftarrow 5$ |
-| (h) | 16 | 4 | 5 | 7 | $\infty$ | $A[16] \leftarrow 7$（取自 $L$），$i \leftarrow 5$ |
+| (a) | 9 | 1 | 1 | 2 | 1 | A[9] ← 1（取自 R），j ← 2 |
+| (b) | 10 | 1 | 2 | 2 | 2 | A[10] ← 2（取自 L），i ← 2 |
+| (c) | 11 | 2 | 2 | 4 | 2 | A[11] ← 2（取自 R），j ← 3 |
+| (d) | 12 | 2 | 3 | 4 | 3 | A[12] ← 3（取自 R），j ← 4 |
+| (e) | 13 | 2 | 4 | 4 | 6 | A[13] ← 4（取自 L），i ← 3 |
+| (f) | 14 | 3 | 4 | 5 | 6 | A[14] ← 5（取自 L），i ← 4 |
+| (g) | 15 | 4 | 4 | 7 | 6 | A[15] ← 6（取自 R），j ← 5 |
+| (h) | 16 | 4 | 5 | 7 | ∞ | A[16] ← 7（取自 L），i ← 5 |
 
 ……即第 10–17 行执行 $r - p + 1$ 个基本步骤，同时维持下面的 loop invariant（循环不变式）：
 

@@ -10,7 +10,8 @@ frames = []
 ns = list(range(5, 56, 2))
 for n in ns:
     p = 'frames/f%02d.png' % n
-    mf.render(n, p, figsize=(12.8, 5.6), dpi=100, footer=False)
+    # dpi=125：figsize 12.8x5.6 -> 1600x700（铁律 43 要求成图宽 >=1600 px），布局等比放大 1.25x
+    mf.render(n, p, figsize=(12.8, 5.6), dpi=125, footer=False)
     im = Image.open(p).convert('RGB')
     im = im.convert('P', palette=Image.ADAPTIVE, colors=160)
     frames.append(im)
