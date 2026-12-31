@@ -15,7 +15,7 @@
 
 6.006 这门课要解决三件事，并且要能「对人或对计算机」都表达清楚：
 
-1. **Solve hard computational problems（求解困难的计算问题）**——non-constant-sized inputs（输入规模不是常数），会随问题变大。
+1. **Solve hard computational problems（求解困难的计算问题）**——non-constant-sized inputs（输入规模不是常数）会随问题变大。
 2. **Argue an algorithm is correct（论证算法正确）**——手段是 **Induction（归纳法）** 与 **Recursion（递归）**。
 3. **Argue an algorithm is “good”（论证算法「好」）**——手段是 **Asymptotics（渐近分析）** 与 **Model of Computation（计算模型）**。
 
@@ -28,12 +28,12 @@
 - **Most problems are not solvable efficiently（大多数问题不能高效求解）**，但我们关心的很多问题其实可以！
 - 复杂度术语的准确定义（这组是本节的核心，逐一定义）：
   - **Polynomial（多项式）**：指「在**size of input**（输入规模）上是多项式的」。
-  - **Pseudopolynomial（伪多项式）**：指「在输入规模**和输入中数值的大小**上都是多项式的」——比 polynomial 更强，因为数值的大小可以是输入位长的指数级。
+  - **Pseudopolynomial（伪多项式）**：指运行时间关于**输入中数值的大小**（而不是输入位长）是多项式的——比 polynomial（多项式）更弱：只要求对数值大小是多项式（数值可以是输入位长的指数级）。
   - **NP（Nondeterministic Polynomial time，非确定性多项式时间）**：解**可被多项式时间检验**的问题类，即给定一个 certificate（证书/解），能在多项式时间内判定它是否合法。
-  - **NP-hard（NP 困难）**：这样一类问题——**任何** NP 中的问题都能在多项式时间内 reduce（归约）到它；它是「至少和 NP 一样难」的问题集合。
-  - **NP-complete（NP 完全）**：**NP-hard 与 NP 的交集**，即「既是 NP 又 NP-hard」的问题集合，是 NP 中最难的那批。
+  - **NP-hard（NP 困难）**：是这样一类问题：**任何** NP 中的问题都能在多项式时间内 reduce（归约）到它；它是「至少和 NP 一样难」的问题集合。
+  - **NP-complete（NP 完全）**：**NP-hard 与 NP 的交集**，即「既是 NP 又 NP-hard」的问题集合，也就是 NP 中所有问题都能 polynomial-time reduce（归约）到它的那些。
 
-> 一句话串起来：**polynomial** 看的是「输入位长」上的多项式；**pseudopolynomial（伪多项式）** 额外要求「数值大小」上也是多项式；**NP** 是「证书可快速验证」；**NP-hard** 是「能解所有 NP 问题」；**NP-complete** 是两者的交集。
+> 一句话串起来：**polynomial（多项式）** 看的是「输入位长」上的多项式；**pseudopolynomial（伪多项式）** 把输入规模从位长换成数值；**NP（非确定性多项式时间）** 是「证书可快速验证」；**NP-hard（NP 困难）** 是「所有 NP 问题都能在多项式时间内 reduce（归约）到它」；**NP-complete（NP 完全）** 是两者的交集。
 
 ---
 
@@ -60,7 +60,7 @@
 - **Reachability（可达性）**：从一个顶点能否到达另一个顶点。
 - **Connected Components（连通分量）**：无向图中互相可达的顶点构成的极大集合。
 - **Cycle Detection（环检测）**：判断图中是否存在环。
-- **Topological Sort（拓扑排序）**：对DAG（有向无环图）给顶点排一个线性序，使所有边都从较前的顶点指向较后的顶点。
+- **Topological Sort（拓扑排序）**：对 DAG（有向无环图）给顶点排一个线性序，使所有边都从较前的顶点指向较后的顶点。
 - **Shortest Paths**（最短路径）两个变体：
   - **Single-Source Shortest Paths（单源最短路径，SSSP）**：从一个源点 $s$ 到所有其他顶点的最短路径。
   - **All-Pairs Shortest Paths（全源最短路径，APSP）**：所有顶点对之间的最短路径。
@@ -80,6 +80,8 @@
 
 ### (U) 6.046: Design & Analysis of Algorithms（算法设计与分析，本科）
 
+> 课程编号前的 (U)=undergraduate（本科），(G)=graduate（研究生）。
+
 6.046 是 6.006 的 extension（直接延伸）：
 
 - **Data Structures（数据结构）**：Union-Find（并查集）、Amortization via potential analysis（势能法摊还分析）
@@ -87,22 +89,21 @@
 - **Algorithm Design Paradigms（算法设计范式）**：Divide & Conquer、Dynamic Programming、Greedy
 - **Complexity（复杂性）**：Reductions（归约）
 
-<!-- 并自 LNotes_20（v1 紧凑版） -->
-- (G) 6.851: Advanced Data Structures。
-- (G) 6.854: Advanced Algorithms。
+- (G) 6.851: Advanced Data Structures（高级数据结构）。
+- (G) 6.854: Advanced Algorithms（高级算法）。
 
 ### Relax the Problem（放松问题定义）
 
 换一种方式看待「正确 / 高效」，就能得到更多算法：
 
 - **Randomized Algorithms（随机化算法）**：
-  - 6.006 基本都是 **deterministic（确定性的）** 算法（hashing 除外，哈希本身依赖随机化）。
-  - **Las Vegas（拉斯维加斯算法）**：**总是正确**，但运行时间**可能较慢**（以概率保证快，如 hashing）。
+  - 6.006 基本都是 **deterministic（确定性的）** 算法（hashing（哈希）除外，它本身依赖随机化）。
+  - **Las Vegas（拉斯维加斯算法）**：**总是正确**，但运行时间**可能较慢**（以高概率很快，如 hashing（哈希））。
   - **Monte Carlo（蒙特卡洛算法）**：**总是快**，但结果**可能不正确**（以概率保证正确）。
   - 在结构化数据上，随机化通常能得到更快的算法。
 - **Numerical Algorithms / Continuous Optimization（数值算法 / 连续优化）**：
   - 6.006 只处理**整数**。
-  - 数值算法要**近似实数**：用时间换精度（pay time for precision）。
+  - 数值算法要**近似实数**：pay time for precision（用时间换精度）。
 - **Approximation Algorithms（近似算法）**：
   - 输入是一个**优化问题**（在带权输出上求 min/max）。
   - 许多优化问题都是 NP-hard，求不到最优解。
@@ -112,7 +113,7 @@
 
 换掉「RAM 模型」这个默认假设：
 
-- **Cache Models（缓存模型）**：考虑memory hierarchy（内存层级）的代价模型。
+- **Cache Models（缓存模型）**：考虑 memory hierarchy（内存层级）的代价模型。
 - **Quantum Computer（量子计算机）**：利用量子特性来加速。
 - **Parallel Processors（并行处理器）**：用多个 CPU 而不是一个：
   - **Multicore（多核）**：大共享内存。

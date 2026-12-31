@@ -131,7 +131,7 @@ BOTTOM-UP-CUT-ROD(p, n)
 8  return r[n]
 ```
 
-对 bottom-up（自底向上）dynamic programming（动态规划）方法，BOTTOM-UP-CUT-ROD 采用 subproblem（子问题）的自然次序：规模为 $i$ 的 subproblem（子问题）比规模为 $j$ 的 subproblem（子问题）「小」，若 $i < j$。于是过程按 $j = 0, 1, \ldots, n$ 的次序，解规模为 $j$ 的 subproblem（子问题）。
+对 bottom-up（自底向上）dynamic programming（动态规划）方法，BOTTOM-UP-CUT-ROD 采用 subproblem（子问题）的自然次序：若 $i<j$，则规模为 $i$ 的 subproblem（子问题）比规模为 $j$ 的「小」。于是过程按 $j = 0, 1, \ldots, n$ 的次序，解规模为 $j$ 的 subproblem（子问题）。
 
 过程 BOTTOM-UP-CUT-ROD 的第 1 行创建一个新的 array（数组）$r[0..n]$，用来保存各 subproblem（子问题）的结果；第 2 行把 $r[0]$ 初始化为 0，因为长度为 0 的 rod（钢条）不挣任何 revenue（收益）。第 3–6 行按规模递增的次序，对 $j = 1, 2, \ldots, n$ 解每个规模为 $j$ 的 subproblem（子问题）。解某个特定规模 $j$ 的问题所用的办法与 CUT-ROD 相同，只是第 6 行现在
 
@@ -208,7 +208,7 @@ $n=30$ 时朴素递归做 $2^{30}\approx1.07\times10^{9}$ 次调用（叶结点 
 
 > <span style="color:#7f8c8d;">CLRS §15.1 Rod cutting（钢条切割）, p.368</span>
 
-至于 dynamic programming（动态规划）的 bottom-up（自底向上）方法，它考察 subproblem graph（子问题图）的 vertex（顶点）时所取的次序是这样的：在解 subproblem（子问题）$x$ 之前，先解与 $x$ 相邻的每一个 subproblem（子问题）$y$。（回忆 B.4 节：adjacency（邻接）关系不一定对称。）用第 22 章的术语说，在 bottom-up（自底向上）的 dynamic-programming（动态规划）算法里，我们按 subproblem graph（子问题图）的一个「reverse topological sort（逆拓扑排序）」、或者说「拓扑排序 of the transpose（转置图的拓扑排序）」所给出的次序来考察 vertex（顶点）（见 22.4 节）。换句话说，在所有它所依赖的 subproblem（子问题）都被解出之前，不会去考察任何一个 subproblem（子问题）。类似地，用同一章的概念，我们可以把 dynamic programming（动态规划）的 top-down（自顶向下）方法（带 memoization（记忆化））看成对 subproblem graph（子问题图）做的一次 depth-first search（深度优先搜索）（见 22.3 节）。
+至于 dynamic programming（动态规划）的 bottom-up（自底向上）方法，它考察 subproblem graph（子问题图）的 vertex（顶点）时所取的次序是这样的：在解 subproblem（子问题）$x$ 之前，先解与 $x$ 相邻的每一个 subproblem（子问题）$y$。（回忆 B.4 节：adjacency（邻接）关系不一定对称。）用第 22 章的术语说，在 bottom-up（自底向上）的 dynamic-programming（动态规划）算法里，我们按 subproblem graph（子问题图）的一个「reverse topological sort（逆拓扑排序）」、或者说「transpose（转置图）的 topological sort（拓扑排序）」所给出的次序来考察 vertex（顶点）（见 22.4 节）。换句话说，在所有它所依赖的 subproblem（子问题）都被解出之前，不会去考察任何一个 subproblem（子问题）。类似地，用同一章的概念，我们可以把 dynamic programming（动态规划）的 top-down（自顶向下）方法（带 memoization（记忆化））看成对 subproblem graph（子问题图）做的一次 depth-first search（深度优先搜索）（见 22.3 节）。
 
 一个 subproblem graph（子问题图）$G = (V, E)$ 的规模可以帮助我们确定 dynamic programming（动态规划）算法的 running time（运行时间）。既然每个 subproblem（子问题）只解一次，running time（运行时间）就是解每个 subproblem（子问题）所需时间之和。通常，算出一个 subproblem（子问题）的解所需的时间与 subproblem graph（子问题图）中相应 vertex（顶点）的 degree（出度）成正比，而 subproblem（子问题）的个数等于 subproblem graph（子问题图）中 vertex（顶点）的个数。在这个常见情形下，dynamic programming（动态规划）的 running time（运行时间）关于 vertex（顶点）数目与 edge（边）数目是线性的。
 
@@ -356,7 +356,7 @@ P(n) =
 
 **主张（可反驳）**：§15.2 讲解图：$n=6$ 的矩阵链有 Catalan(5) = 42 种加括号方式，最优 15125、最差 58000（3.83 倍）；方案数按 Catalan 增长，动态规划只有 $\Theta(n^{3})$。
 
-$p=\langle30,35,15,5,10,20,25\rangle$ 的 42 种加括号里，最便宜 15125、最贵 58000；$n=100$ 时 Catalan$(99)\approx2.3\times10^{56}$，而 $\Theta(n^{3})$ 只要 $3.3\times10^{5}$ 次乘法 —— 差 51 个数量级，穷举在 $n=100$ 上永远跑不完。
+$p=\langle30,35,15,5,10,20,25\rangle$ 的 42 种加括号里，最便宜 15125、最贵 58000；$n=100$ 时 Catalan$(99)\approx2.3\times10^{56}$，而 $\Theta(n^{3})$ 只要 166650 次乘法（$(n^3-n)/6 = \binom{101}{3}$） —— 差 51 个数量级，穷举在 $n=100$ 上永远跑不完。
 
 
 **Applying dynamic programming（应用动态规划）**
@@ -484,7 +484,7 @@ MATRIX-CHAIN-ORDER(p)
 >
 > 另一条必须记住的量级：穷举一样不行，且差距随 $n$ 爆炸。$n=6$ 时 Catalan(5) $= 42$ 种 parenthesization（加括号方式），还能手算穷举（E1 枚举全部 42 种，最小 15125、最大 58000，差 3.835 倍，42 种里只有 39 个互不相同的代价值）。$n=10$ 时 Catalan(9) $= 4862$，而 MATRIX-CHAIN-ORDER 的内层迭代只有 $(10^3 - 10)/6 = 165$ 次；交叉点就在 $n=6$：Catalan 反超 $(n^3-n)/6$（42 > 35）。到 $n=100$，Catalan(99) $\approx 2.275 \times 10^{56}$（$\log_{10} = 56.36$），DP 只要 166650 次（$\log_{10} = 5.22$），相差 51 个数量级。
 >
-> 跨课程连接三条。其一，MIT 6.006 的 L19「Dynamic Programming I」把 matrix-chain multiplication（矩阵链乘法）的 subproblem（子问题）直接定义成区间 $(i,j)$，并强调「子问题之间的依赖是一张 DAG，按拓扑序求值就是 bottom-up（自底向上）」；把那幅 DAG 按链长分层，就是本节 5–13 行那个 $l$ 循环 —— 层号即拓扑序。其二，BLAS 的 blocked GEMM 靠分块把子矩阵塞进 cache，它本身不做链序优化；链序优化的现实版本是 `numpy.einsum(optimize='optimal')`，它把「先收缩哪一对下标」当成加括号问题，用与本节同一套 DP 找最优收缩顺序，而 `optimize='greedy'` 是贪心版，两者之差正是上面那 1.851 倍的来源。其三，编译器把整数矩阵乘法重排是合法的（结合律），浮点却不合法（舍入不可结合），这条限制决定了张量编译器为什么要把「收缩顺序」单独做成一个调度模块。
+> 跨课程连接三条。其一，MIT 6.006 的 L17「Dynamic Programming, Part 3 — APSP, Parenthesization, Piano」把 matrix-chain multiplication（矩阵链乘法）的 subproblem（子问题）直接定义成区间 $(i,j)$，并强调「子问题之间的依赖是一张 DAG，按拓扑序求值就是 bottom-up（自底向上）」；把那幅 DAG 按链长分层，就是本节 5–13 行那个 $l$ 循环 —— 层号即拓扑序。其二，BLAS 的 blocked GEMM 靠分块把子矩阵塞进 cache，它本身不做链序优化；链序优化的现实版本是 `numpy.einsum(optimize='optimal')`，它把「先收缩哪一对下标」当成加括号问题，用与本节同一套 DP 找最优收缩顺序，而 `optimize='greedy'` 是贪心版，两者之差正是上面那 1.851 倍的来源。其三，编译器把整数矩阵乘法重排是合法的（结合律），浮点却不合法（舍入不可结合），这条限制决定了张量编译器为什么要把「收缩顺序」单独做成一个调度模块。
 
 ---
 
@@ -810,7 +810,7 @@ LOOKUP-CHAIN(m, p, i, j)
 >
 > 这张表里藏着三条可验证的结论。其一，朴素 recursive procedure（递归过程）的调用次数逐项等于 $3^{n-1}$：每多一个矩阵就乘 3，因为它把每个 subproblem（子问题）在每个分裂点处重新展开一遍。其二，memoized（记忆化的）总调用 $21,41,71,113,169,241,331$ 恰等于自底向上 MATRIX-CHAIN-ORDER 的表项引用数 $(n^3-n)/3$ 加一 —— 也就是说，memoization（记忆化）并没有比 bottom-up（自底向上）少做「DAG 上每条 edge（边）」的工作，它省的只是**重复**。其三，$3^{n-1}$ 与 Catalan 数 $C_{n-1}$ 并不是同一个量：Catalan 数 $5,14,42,132,429,1430,4862$ 数的是**不同形状的完全括号化**，而 $3^{n-1}$ 数的是「每层都把每个 subproblem（子问题）重新展开」的调用次数；两者比值从 $5.400$ 走到 $4.048$，差值正是 memoization（记忆化）吃掉的那部分。若按 Catalan 数枚举加括号方式再逐个算乘法（习题 15.3-1 的朴素对照），代价是 $\Theta(C_{n-1})$，同样指数。
 >
-> 跨课程连接有三条，都能落到具体坐标。第一条是 CLRS §22.3 Depth-First Search（深度优先搜索）与 §22.4 Topological Sort（拓扑排序）：本节正文自己把 bottom-up（自底向上）说成对 subproblem graph（子问题图）做 reverse topological sort（逆拓扑排序），把 memoization（记忆化）说成 DFS（深度优先搜索）——subproblem graph（子问题图）是有向无环图，任何 topological order（拓扑序）给出一个合法的填表顺序，而 DFS 的递归栈就是 top-down（自顶向下）访问的自然顺序，两种写法只是同一张 DAG 的两种遍历。第二条是 MIT 6.006 的 L15 Dynamic Programming 与 L19：那门课把 memoization（记忆化）讲成「递归 + 查表」，并把 recursion tree（递归树）的指数个 node（结点）按 $(i,j)$ 合并成 DAG 的多项式个 node（结点），这正是本节 subproblem graph（子问题图）的另一种画法。第三条是 CLRS §17.1 Aggregate Analysis（聚集分析）：$O(n^3)$ 的界不是逐个调用累加出来的，而是按「$\Theta(n^2)$ 个 subproblem（子问题）各被填一次、每次填看 $O(n)$ 个 candidate（候选者）」记账，这与聚集分析把 $n$ 次操作的代价摊到每个元素上同一手法。
+> 跨课程连接有三条，都能落到具体坐标。第一条是 CLRS §22.3 Depth-First Search（深度优先搜索）与 §22.4 Topological Sort（拓扑排序）：本节正文自己把 bottom-up（自底向上）说成对 subproblem graph（子问题图）做 reverse topological sort（逆拓扑排序），把 memoization（记忆化）说成 DFS（深度优先搜索）——subproblem graph（子问题图）是有向无环图，任何 topological order（拓扑序）给出一个合法的填表顺序，而 DFS 的递归栈就是 top-down（自顶向下）访问的自然顺序，两种写法只是同一张 DAG 的两种遍历。第二条是 MIT 6.006 的 L15–L17 Dynamic Programming 三讲：那门课把 memoization（记忆化）讲成「递归 + 查表」，并把 recursion tree（递归树）的指数个 node（结点）按 $(i,j)$ 合并成 DAG 的多项式个 node（结点），这正是本节 subproblem graph（子问题图）的另一种画法。第三条是 CLRS §17.1 Aggregate Analysis（聚集分析）：$O(n^3)$ 的界不是逐个调用累加出来的，而是按「$\Theta(n^2)$ 个 subproblem（子问题）各被填一次、每次填看 $O(n)$ 个 candidate（候选者）」记账，这与聚集分析把 $n$ 次操作的代价摊到每个元素上同一手法。
 >
 > 回到「用空间换时间」这个说法：它的确切含义不是「多开一个数组」，而是**把 recursion tree（递归树）里重复的 node（结点）合并成 DAG 的 node（结点）**。空间是 $\Theta(n^2)$ 个 table entry（表项），换来的是时间从 $3^{n-1}$ 降到 $\Theta(n^3)$。反过来说，若一个问题的 subproblem（子问题）天然共享 resource（资源），你就没有这张 DAG 可合并 —— longest simple path（最长简单路径）之所以是 NP-complete（NP 完全），根子就在这里。
 
@@ -862,7 +862,7 @@ Imagine that you wish to exchange one currency for another. You realize that ins
 
 例如，$Z = \langle B, C, D, B \rangle$ 是 $X = \langle A, B, C, B, D, A, B \rangle$ 的 subsequence（子序列），对应的 index sequence（下标序列）是 $\langle 2, 3, 5, 7 \rangle$。
 
-给定两条 sequence（序列）$X$ 与 $Y$，我们说 sequence $Z$ 是 $X$ 与 $Y$ 的 common subsequence（公共子序列），如果 $Z$ 同时是 $X$ 与 $Y$ 的 subsequence（子序列）。例如，若 $X = \langle A, B, C, B, D, A, B \rangle$、$Y = \langle B, D, C, A, B, A \rangle$，则 sequence $\langle B, C, A \rangle$ 是 $X$ 与 $Y$ 的 common subsequence（公共子序列）。
+给定两条 sequence（序列）$X$ 与 $Y$，若 $Z$ 同时是 $X$ 与 $Y$ 的 subsequence（子序列），则称 $Z$ 是 $X$ 与 $Y$ 的 common subsequence（公共子序列）。例如，若 $X = \langle A, B, C, B, D, A, B \rangle$、$Y = \langle B, D, C, A, B, A \rangle$，则 sequence $\langle B, C, A \rangle$ 是 $X$ 与 $Y$ 的 common subsequence（公共子序列）。
 
 但 sequence $\langle B, C, A \rangle$ 并不是 $X$ 与 $Y$ 的 longest common subsequence（最长公共子序列，LCS）：它长度只有 3，而 sequence $\langle B, C, B, A \rangle$ 同样是两者的 common subsequence（公共子序列），长度是 4。sequence $\langle B, C, B, A \rangle$ 是 $X$ 与 $Y$ 的一条 LCS（最长公共子序列），$\langle B, D, A, B \rangle$ 也是，因为 $X$ 与 $Y$ 没有长度为 5 或更长的 common subsequence（公共子序列）。
 
@@ -1274,7 +1274,7 @@ OPTIMAL-BST(p, q, n)
 
 **主张（可反驳）**：§15.5 讲解图：书上 5 键例子最优 2.75、按位置中位数建树 2.95；12 个键时频率越偏斜，最优代价掉得越快，而平衡树几乎不动。
 
-频率按 $e^{-\lambda i}$ 偏斜时，最优 BST 的期望代价从 3.25 掉到 1.54，按位置中位数建的平衡树从 3.25 只到 3.22 —— $\lambda=3$ 时贪心贵 2.09 倍；此时熵 $H=1.11$，而 $\lg 12=3.58$ 高估了近 3 倍。
+频率按 $p_i\propto e^{-\lambda(i-1)}$ 偏斜时（$n=12$；全部 key 合计 0.9，13 个 dummy key（哑键）均分 0.1），最优 BST 的期望代价从 3.25 掉到 1.54，按位置中位数建的平衡树从 3.25 只到 3.22 —— $\lambda=3$ 时贪心贵 2.09 倍；此时熵 $H=1.11$，而 $\lg 12=3.58$ 是它的 3.2 倍。这组数出自讲解图源码 `figs/fig15_5_fig.py` 的 stdout（`lam0 opt/greedy/H 3.252 3.252 4.066`；`lam3 opt/greedy/H 1.538 3.217 1.109 ratio 2.092`；`lg12 3.585`）；它与下面译者注里那组（$p_i\propto0.2^{\,i-1}$，$\lambda\approx1.61$，dummy key（哑键）合计 0.05）参数不同，两组数值不可混用。
 
 
 Figure 15.10（图 15.10）给出了过程 OPTIMAL-BST 针对 Figure 15.9（图 15.9）所示那组 key（键）分布算出的 table（表）$e[i,j]$、$w[i,j]$ 与 $root[i,j]$。正如 Figure 15.5（图 15.5）中 matrix-chain multiplication（矩阵链乘法）的例子那样，这些 table（表）被旋转，使得
@@ -1293,11 +1293,11 @@ Figure 15.10（图 15.10）给出了过程 OPTIMAL-BST 针对 Figure 15.9（图 
 > \mathrm{E}^* \;\ge\; \frac{H}{\log_2 3}, \qquad H = -\sum_i p_i\log_2 p_i - \sum_i q_i\log_2 q_i ,
 > ```
 >
-> 而不是教科书式的 $\mathrm{E}^*\ge H$（那个式子对应 binary（二叉）前缀码，对应 §16.3 的 Huffman codes）。$1/\log_2 3\approx 0.631$，所以「以比特计的 $H$，乘 0.63 以上」才是这条下界。反方向上，把 BST 看成 $\{L,=,R\}$ 上的前缀码、用 Shannon–Fano 的论证可以拿回 $\mathrm{E}^*\le H/\log_2 3 + 1$。两条合起来才是完整的判据：$\mathrm{E}^*=\Theta(H)$。
+> 而不是教科书式的 $\mathrm{E}^*\ge H$（那个式子对应 binary（二叉）前缀码，对应 §16.3 的 Huffman codes）。$1/\log_2 3\approx 0.631$，所以「以比特计的 $H$，乘 0.63 以上」才是这条下界。这条下界只有下界这一侧是普适的：反方向并没有 $\mathrm{E}^*\le H/\log_2 3+1$ 这样的普适上界——$n=2$、$p=\langle0.02,0.02\rangle$、$q=\langle0.96,0,0\rangle$ 时 $\mathrm{E}^*=1.98$，而 $H=0.2823$、$H/\log_2 3+1=1.178$，$1.98>1.178$，直接证伪。
 >
-> 这条夹逼我用书上的例子验过。$p=\langle0.15,0.10,0.05,0.10,0.20\rangle$、$q=\langle0.05,0.10,0.05,0.05,0.05,0.10\rangle$ 跑 OPTIMAL-BST，`e[1,5] = 2.75`，与我独立按式（15.11）逐 node（结点）求值得到的 `2.75` 一致；同一次运行里 $H=3.2842$ 比特，$H/\log_2 3=2.072$，于是 $2.072\le 2.75\le 3.072$，落在夹逼带里。root 表也对得上原书：第 1 行的 `root[1,j]` 依次是 `1 1 2 2 2`，$root[1,5]=2$ 说明 root（根）是 $k_2$，正是 Figure 15.9(b)（图 15.9(b)）。
+> 这条下界我用书上的例子验过。$p=\langle0.15,0.10,0.05,0.10,0.20\rangle$、$q=\langle0.05,0.10,0.05,0.05,0.05,0.10\rangle$ 跑 OPTIMAL-BST，`e[1,5] = 2.75`，与我独立按式（15.11）逐 node（结点）求值得到的 `2.75` 一致；同一次运行里 $H=3.2842$ 比特，$H/\log_2 3=2.072$，于是 $2.072\le 2.75$，下界成立（$2.75\le 3.072$ 只是这个 $n=5$ 例子的数值巧合，不是普适上界）。root 表也对得上原书：第 1 行的 `root[1,j]` 依次是 `1 1 2 2 2`，$root[1,5]=2$ 说明 root（根）是 $k_2$，正是 Figure 15.9(b)（图 15.9(b)）。
 >
-> 再看偏斜分布这一头。取 $p_i\propto 0.2^{\,i-1}$、$n=12$，dummy key（哑键）合计只占 $0.05$，脚本 `note_exp.py` 的真实输出是
+> 再看偏斜分布这一头。取 $p_i\propto 0.2^{\,i-1}$、$n=12$（即 $e^{-\lambda i}$ 里 $\lambda=-\ln 0.2\approx1.61$，与上面讲解图的 $\lambda=3$ 那组（$p_i\propto e^{-\lambda(i-1)}$、key 合计 0.9、dummy key（哑键）均分 0.1）不是同一组参数），dummy key（哑键）合计只占 $0.05$，脚本 `note_exp.py` 的真实输出是
 >
 > ```
 > E*(optimal) = 1.5173   E(median-greedy) = 3.2108   ratio = 2.116
