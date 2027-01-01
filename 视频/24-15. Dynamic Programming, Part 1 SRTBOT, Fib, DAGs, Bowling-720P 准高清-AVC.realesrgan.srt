@@ -1,4748 +1,5264 @@
-﻿1
-00:00:00,000 --> 00:00:14,540
-All right, welcome back to 006.
+1
+00:00:00,000 --> 00:00:04,383
+[SQUEAKING]
+[RUSTLING] [CLICKING]
 
 2
-00:00:14,980 --> 00:00:18,420
-Today we start a totally new section of the class.
+00:00:12,970 --> 00:00:15,190
+ERIK DEMAINE: All right,
+welcome back to 006.
 
 3
-00:00:18,740 --> 00:00:23,600
-Up till now, we've mostly been showing you really cool and powerful algorithms,
+00:00:15,190 --> 00:00:18,790
+Today we start a totally
+new section of the class.
 
 4
-00:00:24,240 --> 00:00:28,200
-sorting algorithms, graph algorithms, data structures, trees,
+00:00:18,790 --> 00:00:21,340
+Up till now, we've
+mostly been showing
 
 5
-00:00:28,200 --> 00:00:31,960
-lots of good stuff that you can apply to solve tons of algorithmic problems,
+00:00:21,340 --> 00:00:25,990
+you really cool and powerful
+algorithms, sorting algorithms,
 
 6
-00:00:32,119 --> 00:00:36,879
-either by reducing to the things, data structures that we showed you,
+00:00:25,990 --> 00:00:28,750
+graph algorithms, data
+structures, trees, lots
 
 7
-00:00:36,960 --> 00:00:39,180
-or reducing to graph problems that we showed you,
+00:00:28,750 --> 00:00:30,970
+of good stuff that you
+can apply to solve tons
 
 8
-00:00:39,340 --> 00:00:41,540
-or by modifying those algorithms a bit.
+00:00:30,970 --> 00:00:34,540
+of algorithmic problems,
+either by reducing to the data
 
 9
-00:00:41,920 --> 00:00:45,200
-Today we're going to start a new section on algorithmic design,
+00:00:34,540 --> 00:00:38,320
+structures that we showed you,
+or reducing to graph problems
 
 10
-00:00:45,720 --> 00:00:50,300
-how to from scratch come up with a polynomial time algorithm to solve a problem.
+00:00:38,320 --> 00:00:40,600
+that we showed you,
+or by modifying
 
 11
-00:00:51,180 --> 00:00:54,840
-So this is a, and in particular we're going to talk about
+00:00:40,600 --> 00:00:41,950
+those algorithms a bit.
 
 12
-00:00:54,840 --> 00:00:57,840
-an algorithmic design paradigm called dynamic programming,
+00:00:41,950 --> 00:00:45,850
+Today we're going to start a new
+section on algorithmic design--
 
 13
-00:00:58,200 --> 00:01:00,120
-which is extremely powerful.
+00:00:45,850 --> 00:00:49,120
+how to, from scratch, come
+up with a polynomial time
 
 14
-00:01:00,260 --> 00:01:02,800
-It's probably the most powerful algorithmic design paradigm,
+00:00:49,120 --> 00:00:50,350
+algorithm to solve a problem.
 
 15
-00:01:02,920 --> 00:01:04,940
-very general, can solve lots of problems.
+00:00:52,697 --> 00:00:54,280
+And in particular,
+we're going to talk
 
 16
-00:01:06,100 --> 00:01:10,440
-It's a particular type of recursive algorithm design.
+00:00:54,280 --> 00:00:57,340
+about a algorithmic
+design paradigm called
 
 17
-00:01:11,100 --> 00:01:15,040
-And in general, this class, all of algorithms,
+00:00:57,340 --> 00:01:00,190
+dynamic programming, which
+is extremely powerful.
 
 18
-00:01:15,320 --> 00:01:18,000
-is about recursive algorithm design at some level
+00:01:00,190 --> 00:01:02,860
+It's probably the most powerful
+algorithmic design paradigm.
 
 19
-00:01:18,000 --> 00:01:21,700
-because we want to write constant size pieces of code
+00:01:02,860 --> 00:01:03,730
+Very general.
 
 20
-00:01:21,700 --> 00:01:23,860
-that solve problems of arbitrary size.
+00:01:03,730 --> 00:01:06,340
+Can solve lots of problems.
 
 21
-00:01:23,960 --> 00:01:25,120
-We have some problem size n,
+00:01:06,340 --> 00:01:10,900
+It's a particular type of
+recursive algorithm design.
 
 22
-00:01:25,120 --> 00:01:28,160
-and we're trying to write 100 lines of code or whatever
+00:01:10,900 --> 00:01:14,200
+And in general, this class--
 
 23
-00:01:28,160 --> 00:01:30,520
-some constant amount that doesn't depend on the problem size.
+00:01:14,200 --> 00:01:17,290
+all of algorithms-- is about
+recursive algorithm design
 
 24
-00:01:30,700 --> 00:01:34,560
-We have one algorithm that solves all instances of the problem.
+00:01:17,290 --> 00:01:19,900
+at some level, because
+we want to write
 
 25
-00:01:34,940 --> 00:01:39,340
-And so we have to write code that is recursive or uses loops
+00:01:19,900 --> 00:01:22,360
+constant-sized pieces
+of code that solve
 
 26
-00:01:39,340 --> 00:01:42,000
-or somehow reuses the instructions that we give the computer.
+00:01:22,360 --> 00:01:23,890
+problems of arbitrary size.
 
 27
-00:01:43,200 --> 00:01:46,580
-And you may know you can convert any algorithm based on loops
+00:01:23,890 --> 00:01:25,690
+We have some problem
+size n and we're
 
 28
-00:01:46,580 --> 00:01:48,440
-into an algorithm using recursion.
+00:01:25,690 --> 00:01:27,928
+trying to write 100 lines
+of code or whatever,
 
 29
-00:01:48,640 --> 00:01:51,940
-And we're going to take the recursive view today in particular
+00:01:27,928 --> 00:01:30,220
+some constant amount that
+doesn't depend on the problem
 
 30
-00:01:51,940 --> 00:01:55,640
-because it fits very well with our proof by induction technique,
+00:01:30,220 --> 00:01:30,720
+size.
 
 31
-00:01:55,640 --> 00:01:57,140
-which we've used throughout this class.
+00:01:30,720 --> 00:01:32,260
+We have one
+algorithm that solves
 
 32
-00:01:58,160 --> 00:02:01,280
-But also because it gives us some structure
+00:01:32,260 --> 00:01:34,970
+all instances of the problem.
 
 33
-00:02:01,280 --> 00:02:03,479
-on how different subproblems relate
+00:01:34,970 --> 00:01:39,400
+And so we have to write code
+that is recursive or uses loops
 
 34
-00:02:03,479 --> 00:02:05,840
-in something called a subproblem graph
+00:01:39,400 --> 00:01:41,110
+or somehow reuses
+the instructions
 
 35
-00:02:05,840 --> 00:02:06,940
-that we'll be talking about today.
+00:01:41,110 --> 00:01:43,360
+that we give the computer.
 
 36
-00:02:08,440 --> 00:02:10,660
-And so we're going to start out with, in general,
+00:01:43,360 --> 00:01:46,180
+And you may know you can
+convert any algorithm based
 
 37
-00:02:10,800 --> 00:02:12,820
-how do we design recursive algorithms?
+00:01:46,180 --> 00:01:48,760
+on loops into an
+algorithm using recursion.
 
 38
-00:02:13,380 --> 00:02:16,120
-That's sort of the overall encompassing everything.
+00:01:48,760 --> 00:01:51,310
+And we're going to take
+the recursive view today,
 
 39
-00:02:16,359 --> 00:02:19,840
-We have thought very hard to come up with a cool acronym
+00:01:51,310 --> 00:01:53,020
+in particular
+because it fits very
 
 40
-00:02:19,840 --> 00:02:22,920
-for this paradigm, which we invented, called SortBot.
+00:01:53,020 --> 00:01:56,080
+well with our proof-by-induction
+technique, which we've
 
 41
-00:02:23,519 --> 00:02:24,120
-Thanks, Jason.
+00:01:56,080 --> 00:02:00,430
+used throughout this class,
+but also because it gives us
 
 42
-00:02:25,460 --> 00:02:26,480
-And so we'll talk about...
+00:02:00,430 --> 00:02:04,270
+some structure on how different
+subproblems relate in something
 
 43
-00:02:26,480 --> 00:02:27,700
-It's not actually for sorting.
+00:02:04,270 --> 00:02:08,690
+called a subproblem graph, that
+we'll be talking about today.
 
 44
-00:02:27,700 --> 00:02:28,140
-It's just...
+00:02:08,690 --> 00:02:11,470
+And so we're going to start
+out with, in general, how do we
 
 45
-00:02:28,160 --> 00:02:33,299
-It's just an acronym for subproblems, relations,
+00:02:11,470 --> 00:02:13,450
+design recursive algorithms?
 
 46
-00:02:33,700 --> 00:02:38,359
-topological order, base case, original problem, and time.
+00:02:13,450 --> 00:02:16,270
+That's sort of the overall,
+encompassing everything.
 
 47
-00:02:39,019 --> 00:02:44,140
-But it's an acronym that will help you remember all the steps you need
+00:02:16,270 --> 00:02:18,970
+We have thought
+very hard to come up
 
 48
-00:02:44,140 --> 00:02:45,720
-in order to specify a recursive algorithm.
+00:02:18,970 --> 00:02:21,910
+with a cool acronym for this
+paradigm which we invented
 
 49
-00:02:46,300 --> 00:02:49,400
-And dynamic programming is going to build on this template
+00:02:21,910 --> 00:02:23,440
+called SRTBOT--
 
 50
-00:02:49,400 --> 00:02:53,060
-by adding one new idea called memoization,
+00:02:23,440 --> 00:02:25,330
+thanks, Jason.
 
 51
-00:02:53,340 --> 00:02:55,960
-which is just the idea of reusing work that you've done before.
+00:02:25,330 --> 00:02:27,940
+And so we'll talk-- it's
+not actually for sorting.
 
 52
-00:02:56,740 --> 00:02:58,140
-And that's going to let us solve the problem.
+00:02:27,940 --> 00:02:33,580
+It's just an acronym for
+sub-problems, relations,
 
 53
-00:02:58,160 --> 00:02:59,240
-And that's going to let us solve tons of problems.
+00:02:33,580 --> 00:02:39,160
+topological order, base case,
+original problem, and time.
 
 54
-00:03:00,660 --> 00:03:01,140
-And...
+00:02:39,160 --> 00:02:42,975
+But it's an acronym that
+will help you remember
 
 55
-00:03:01,140 --> 00:03:02,380
-Let's see.
+00:02:42,975 --> 00:02:44,725
+all the steps you need
+in order to specify
 
 56
-00:03:02,520 --> 00:03:03,160
-I don't...
+00:02:44,725 --> 00:02:46,090
+a recursive algorithm.
 
 57
-00:03:03,160 --> 00:03:04,820
-Let's get into it.
+00:02:46,090 --> 00:02:47,950
+And dynamic programming
+is going to build
 
 58
-00:03:05,300 --> 00:03:08,160
-So we'll start out today with SortBot.
+00:02:47,950 --> 00:02:52,330
+on this template by
+adding one new idea called
 
 59
-00:03:08,840 --> 00:03:13,000
-So here is SortBot down the column here.
+00:02:52,330 --> 00:02:55,120
+memoization, which is just
+the idea of reusing work
 
 60
-00:03:13,280 --> 00:03:15,579
-This is a recursive algorithm design paradigm.
+00:02:55,120 --> 00:02:57,110
+that you've done before.
 
 61
-00:03:16,280 --> 00:03:19,079
-And in general, what we're going to do is take the problem
+00:02:57,110 --> 00:03:00,250
+And that's going to let
+us solve tons of problems.
 
 62
-00:03:19,079 --> 00:03:20,359
-that we actually want to solve
+00:03:00,250 --> 00:03:02,410
+And let's see.
 
 63
-00:03:20,359 --> 00:03:24,079
-and split it up into lots of possible subproblems.
+00:03:02,410 --> 00:03:05,540
+I don't-- let's get into it.
 
 64
-00:03:24,380 --> 00:03:26,079
-And so the first part is to define
+00:03:05,540 --> 00:03:08,770
+So we'll start out
+today with SRTBOT.
 
 65
-00:03:26,079 --> 00:03:27,160
-what the heck are the subproblems.
+00:03:08,770 --> 00:03:13,330
+So here is SRTBOT
+down the column here.
 
 66
-00:03:27,160 --> 00:03:27,780
-Subproblems.
+00:03:13,330 --> 00:03:16,577
+This is a recursive
+algorithm design paradigm.
 
 67
-00:03:28,160 --> 00:03:30,660
-And in general, we'll want some polynomial number of them.
+00:03:16,577 --> 00:03:18,160
+And in general, what
+we're going to do
 
 68
-00:03:30,660 --> 00:03:34,220
-But it's pretty open-ended what these look like.
+00:03:18,160 --> 00:03:20,560
+is take the problem that
+we actually want to solve
 
 69
-00:03:34,220 --> 00:03:38,620
-And the hardest part, usually, in defining a recursive algorithm
+00:03:20,560 --> 00:03:24,280
+and split it up into lots
+of possible sub problems.
 
 70
-00:03:38,620 --> 00:03:40,660
-is figuring out what the subproblems should be.
+00:03:24,280 --> 00:03:26,530
+And so the first part
+is to define what
 
 71
-00:03:40,660 --> 00:03:42,980
-Usually, they're related to the problem you want to solve.
+00:03:26,530 --> 00:03:27,760
+the heck are the subproblems.
 
 72
-00:03:42,980 --> 00:03:45,180
-Often, the problem you want to solve,
+00:03:27,760 --> 00:03:30,580
+In general, we'll want some
+polynomial number of them.
 
 73
-00:03:45,180 --> 00:03:47,180
-this is actually near the last step,
+00:03:30,580 --> 00:03:34,150
+But it's pretty open-ended
+what these look like.
 
 74
-00:03:47,180 --> 00:03:48,760
-the original problem you're trying to solve
+00:03:34,150 --> 00:03:37,588
+And the hardest part,
+usually, in defining
 
 75
-00:03:48,760 --> 00:03:51,519
-is often one of these subproblems.
+00:03:37,588 --> 00:03:39,130
+a recursive algorithm
+is figuring out
 
 76
-00:03:51,519 --> 00:03:53,260
-And then you use the smaller subproblems
+00:03:39,130 --> 00:03:40,600
+what the sub problems should be.
 
 77
-00:03:53,260 --> 00:03:56,660
-in order to build up the final original problem.
+00:03:40,600 --> 00:03:42,975
+Usually they're related to
+the problem you want to solve.
 
 78
-00:03:56,660 --> 00:03:57,700
-But sometimes, at the end, you need to figure out, oh, well,
+00:03:42,975 --> 00:03:45,100
+Often the problem
+you want to solve--
 
 79
-00:03:57,700 --> 00:03:58,540
-I'm going to do this.
+00:03:45,100 --> 00:03:46,908
+this is actually
+near the last step--
 
 80
-00:03:58,540 --> 00:04:00,040
-And then you need to take a bunch of subproblems
+00:03:46,908 --> 00:03:48,700
+the original problem
+you're trying to solve
 
 81
-00:04:00,040 --> 00:04:02,079
-and combine it into your original problem.
+00:03:48,700 --> 00:03:51,430
+is often one of
+these sub problems.
 
 82
-00:04:02,079 --> 00:04:04,420
-You can think, one analogy you can think of here
+00:03:51,430 --> 00:03:53,200
+And then you use the
+smaller sub problems
 
 83
-00:04:04,420 --> 00:04:06,700
-is divide and conquer algorithms, which
+00:03:53,200 --> 00:03:56,590
+in order to build up the
+final, original problem.
 
 84
-00:04:06,700 --> 00:04:09,100
-also had this kind of style.
+00:03:56,590 --> 00:03:58,180
+But sometimes at
+the end, you need
 
 85
-00:04:09,100 --> 00:04:12,280
-But more generally, we're going to relate different subproblem
+00:03:58,180 --> 00:04:00,520
+to take a bunch of
+subproblems and combine them
 
 86
-00:04:12,280 --> 00:04:16,260
-solutions with some recursive structure,
+00:04:00,520 --> 00:04:01,900
+into your original problem.
 
 87
-00:04:16,260 --> 00:04:19,339
-some recurrence relation.
+00:04:01,900 --> 00:04:04,330
+You can think-- one analogy
+you can think of here
 
 88
-00:04:19,339 --> 00:04:21,579
-This is just a recursive algorithm
+00:04:04,330 --> 00:04:06,160
+is divide and
+conquer algorithms,
 
 89
-00:04:21,579 --> 00:04:24,740
-that defines how to solve one problem in terms
+00:04:06,160 --> 00:04:09,010
+which also had
+this kind of style.
 
 90
-00:04:24,740 --> 00:04:27,700
-of smaller subproblems for some notion of subproblems.
+00:04:09,010 --> 00:04:12,220
+But more generally, we're going
+to relate different sub problem
 
 91
-00:04:27,700 --> 00:04:29,940
-And so you can take these subproblems,
+00:04:12,220 --> 00:04:17,440
+solutions with some recursive
+structure-- some recurrence
 
 92
-00:04:29,940 --> 00:04:31,180
-and you can sort them out.
+00:04:17,440 --> 00:04:19,209
+relation.
 
 93
-00:04:31,180 --> 00:04:33,580
-And you can also divide them into subproblems.
+00:04:19,209 --> 00:04:21,459
+This is just a
+recursive algorithm
 
 94
-00:04:33,580 --> 00:04:35,380
-And you can look at the topological order
+00:04:21,459 --> 00:04:24,640
+that defines how to solve
+one problem in terms
 
 95
-00:04:35,380 --> 00:04:36,460
-of the subproblems.
+00:04:24,640 --> 00:04:28,480
+of smaller sub-problems
+for some notion of smaller.
 
 96
-00:04:36,460 --> 00:04:38,320
-And you can see that the topological order
+00:04:28,480 --> 00:04:31,280
+And this is given by
+the topological order.
 
 97
-00:04:38,320 --> 00:04:40,099
-is a little bit smaller.
+00:04:31,280 --> 00:04:34,150
+So if we think of the
+subproblems as a graph
 
 98
-00:04:40,099 --> 00:04:43,060
-And this is given by the topological order.
+00:04:34,150 --> 00:04:37,500
+and we draw an edge between--
 
 99
-00:04:43,060 --> 00:04:45,760
-So if we think of the subproblems as a graph,
+00:04:37,500 --> 00:04:40,360
+so the vertices of the
+graph are sub problems.
 
 100
-00:04:45,760 --> 00:04:49,620
-and we draw an edge between.
+00:04:40,360 --> 00:04:42,790
+The edges are the dependencies
+between those subproblems.
 
 101
-00:04:49,620 --> 00:04:52,159
-So the vertices of the graph are subproblems.
+00:04:42,790 --> 00:04:45,580
+Then what we'd like is
+the topological ordering,
 
 102
-00:04:52,159 --> 00:04:54,539
-The edges are the dependencies between those subproblems.
+00:04:45,580 --> 00:04:48,250
+the topological sort problem
+we talked about in the context
 
 103
-00:04:54,539 --> 00:04:57,219
-Then what we'd like is the topological ordering,
+00:04:48,250 --> 00:04:51,880
+of DFS or DAG shortest paths.
 
 104
-00:04:57,220 --> 00:05:00,420
-and the topological order is the topological order.
+00:04:51,880 --> 00:04:56,260
+What we would like is that the
+subproblems and the calls--
 
 105
-00:05:00,420 --> 00:05:02,320
-And these are the dependencies between them
+00:04:56,260 --> 00:04:59,110
+the recursive calls between them
+in this recursive relation--
 
 106
-00:05:02,320 --> 00:05:04,960
-in this recursive relation forms a DAG.
+00:04:59,110 --> 00:05:00,220
+forms a DAG.
 
 107
-00:05:04,960 --> 00:05:06,440
-We want it to be acyclic.
+00:05:00,220 --> 00:05:02,560
+We want it to be
+acyclic, otherwise
 
 108
-00:05:06,440 --> 00:05:09,640
-Otherwise, you have an infinite loop in your recursive calls.
+00:05:02,560 --> 00:05:05,170
+you have an infinite loop
+in your recursive calls.
 
 109
-00:05:09,640 --> 00:05:13,440
-If you have a cycle, you'll never terminate.
+00:05:05,170 --> 00:05:09,220
+If you have a cycle,
+you'll never terminate.
 
 110
-00:05:13,440 --> 00:05:16,600
-And so to make sure that these dependencies
+00:05:09,220 --> 00:05:12,900
+And so to make sure
+that these dependencies
 
 111
-00:05:16,600 --> 00:05:19,480
-between subproblems given by this recurrence relation
+00:05:12,900 --> 00:05:15,540
+between subproblems given
+by this recurrence relation
 
 112
-00:05:19,480 --> 00:05:21,900
-is acyclic, one way to do that is
+00:05:15,540 --> 00:05:18,060
+is acyclic, one
+way to do that is
 
 113
-00:05:21,900 --> 00:05:24,420
+00:05:18,060 --> 00:05:20,798
 to specify a topological order.
 
 114
-00:05:24,420 --> 00:05:26,020
-Or you could prove it some other way.
+00:05:20,798 --> 00:05:22,340
+Or you could prove
+it some other way.
 
 115
-00:05:26,020 --> 00:05:26,540
-But often it's just a for loop.
+00:05:22,340 --> 00:05:25,790
+But often it's just a for
+loop to say, just do it
 
 116
-00:05:26,540 --> 00:05:27,120
-Just do it in this order.
+00:05:25,790 --> 00:05:27,290
+in this order.
 
 117
-00:05:27,120 --> 00:05:27,220
-OK.
+00:05:27,290 --> 00:05:31,020
+Then of course any recursive
+structure needs base cases.
 
 118
-00:05:27,220 --> 00:05:30,980
-Then, of course, any recursive structure needs base cases.
+00:05:31,020 --> 00:05:33,752
+So that's a useful
+step not to forget.
 
 119
-00:05:30,980 --> 00:05:33,860
-So that's a useful step not to forget.
+00:05:33,752 --> 00:05:35,960
+We want to solve the original
+problem using these sub
 
 120
-00:05:33,860 --> 00:05:35,440
-We want to solve the original problem
+00:05:35,960 --> 00:05:36,460
+problems.
 
 121
-00:05:35,440 --> 00:05:36,440
-using these subproblems.
+00:05:36,460 --> 00:05:38,810
+And then we analyze a
+running time at the end.
 
 122
-00:05:36,440 --> 00:05:38,900
-And then we analyze our running time at the end.
-
-123
-00:05:38,900 --> 00:05:42,040
+00:05:38,810 --> 00:05:42,000
 So six easy steps.
 
-124
-00:05:42,040 --> 00:05:44,020
-Actually, the hardest ones are these two,
+123
+00:05:42,000 --> 00:05:43,980
+Actually, the hardest
+ones are these two,
 
-125
-00:05:44,020 --> 00:05:45,520
+124
+00:05:43,980 --> 00:05:45,450
 which are interrelated.
 
+125
+00:05:45,450 --> 00:05:49,073
+And what we're going to see
+over the next four lectures--
+
 126
-00:05:45,520 --> 00:05:49,140
-And what we're going to see over the next four lectures,
+00:05:49,073 --> 00:05:50,490
+this is the first
+of four lectures
 
 127
-00:05:49,140 --> 00:05:51,700
-this is the first of four lectures on dynamic programming,
+00:05:50,490 --> 00:05:53,370
+on dynamic programming-- is
+lots of examples of applying
 
 128
-00:05:51,700 --> 00:05:55,180
-is lots of examples of applying this paradigm over and over
+00:05:53,370 --> 00:05:56,820
+this paradigm over and over
+together with the memoization
 
 129
-00:05:55,180 --> 00:05:57,160
-together with the memoization idea,
+00:05:56,820 --> 00:05:58,990
+idea, which we'll get to soon.
 
 130
-00:05:57,160 --> 00:05:58,960
-which we'll get to soon.
+00:05:58,990 --> 00:06:03,010
+Let's see an example first of
+an algorithm we've already seen,
 
 131
-00:05:58,960 --> 00:06:03,080
-Let's see an example first of an algorithm we've already seen,
+00:06:03,010 --> 00:06:05,700
+which is merge sort, so a
+divide and conquer algorithm,
 
 132
-00:06:03,080 --> 00:06:07,480
-which is merge sort, so a divide and conquer algorithm phrased
+00:06:05,700 --> 00:06:09,120
+phrased with this
+structure of SRTBOT.
 
 133
-00:06:07,480 --> 00:06:09,200
-with this structure of sort bot.
+00:06:09,120 --> 00:06:11,460
+So for the sub problems--
 
 134
-00:06:09,200 --> 00:06:12,640
-So for the subproblems, so our original problem
+00:06:11,460 --> 00:06:14,670
+so our original problem is
+to sort the elements of A.
 
 135
-00:06:12,640 --> 00:06:16,000
-is to sort the elements of A. And some subproblems
+00:06:14,670 --> 00:06:18,120
+And some sub-problems that we
+solve along the way are sorting
 
 136
-00:06:16,000 --> 00:06:18,200
-that we solve along the way are sorting
+00:06:18,120 --> 00:06:21,390
+different sub-arrays
+of A. So for every--
 
 137
-00:06:18,200 --> 00:06:21,760
-different subarrays of A. So for every, well,
+00:06:21,390 --> 00:06:24,360
+well, not for every i and
+j, but for some i and js,
 
 138
-00:06:21,760 --> 00:06:24,460
-not for every i and j, but for some i and j's,
+00:06:24,360 --> 00:06:28,660
+we sort the items from
+i up to j minus 1.
 
 139
-00:06:24,460 --> 00:06:27,160
-we sort the items from i.
+00:06:28,660 --> 00:06:32,170
+So I'm going to define that
+subproblem to be s of ij.
 
 140
-00:06:27,160 --> 00:06:28,740
-Up to j minus 1.
+00:06:32,170 --> 00:06:34,650
+So this is something that
+I might want to solve.
 
 141
-00:06:28,740 --> 00:06:32,160
-So I'm going to define that subproblem to be s of ij.
+00:06:34,650 --> 00:06:37,080
+The original problem
+that I want to solve
 
 142
-00:06:32,160 --> 00:06:34,760
-So this is something that I might want to solve.
+00:06:37,080 --> 00:06:40,480
+is s of 0 comma n, where n
+is the length of the array.
 
 143
-00:06:34,760 --> 00:06:37,160
-The original problem that I want to solve
+00:06:40,480 --> 00:06:42,960
+So that's what I actually
+care about in the end.
 
 144
-00:06:37,160 --> 00:06:40,560
-is s of 0 comma n, where n is the length of the array.
+00:06:42,960 --> 00:06:45,750
+But we're going to solve that
+by writing it recursively
 
 145
-00:06:40,560 --> 00:06:43,060
-So that's what I actually care about in the end.
+00:06:45,750 --> 00:06:49,780
+in terms of sorting different
+sub-arrays as follows.
 
 146
-00:06:43,060 --> 00:06:45,840
-But we're going to solve that by writing it recursively
-
-147
-00:06:45,840 --> 00:06:49,960
-in terms of sorting different subarrays as follows.
-
-148
-00:06:49,960 --> 00:06:51,840
+00:06:49,780 --> 00:06:51,825
 This is the recurrence relation.
 
+147
+00:06:51,825 --> 00:06:53,200
+I've written it
+very simply here.
+
+148
+00:06:53,200 --> 00:06:55,180
+Of course, there's
+a merge algorithm,
+
 149
-00:06:51,840 --> 00:06:53,180
-I've written it very simply here.
+00:06:55,180 --> 00:06:57,150
+which is somewhat complicated.
 
 150
-00:06:53,180 --> 00:06:55,500
-Of course, there's a merge algorithm, which
+00:06:57,150 --> 00:07:00,690
+But as we saw the two finger
+linear time merge algorithm,
 
 151
-00:06:55,500 --> 00:06:56,960
-is somewhat complicated.
+00:07:00,690 --> 00:07:04,170
+given two sorted arrays--
 
 152
-00:06:57,160 --> 00:07:00,720
-But we saw the two-finger linear time merge algorithm
+00:07:04,170 --> 00:07:06,600
+so this is supposed
+to be the sorted array
 
 153
-00:07:00,720 --> 00:07:04,220
-given two sorted arrays.
+00:07:06,600 --> 00:07:09,210
+version of the
+items i through m. m
 
 154
-00:07:04,220 --> 00:07:07,180
-So this is supposed to be the sorted array version
+00:07:09,210 --> 00:07:11,610
+is the middle element
+between i and j
 
 155
-00:07:07,180 --> 00:07:08,940
-of the items i through m.
+00:07:11,610 --> 00:07:15,810
+and the sorted array of
+the items from m up to j.
 
 156
-00:07:08,940 --> 00:07:11,660
-m is the middle element between i and j.
+00:07:15,810 --> 00:07:18,960
+If we merge those, that
+gives us the sorted array
 
 157
-00:07:11,660 --> 00:07:15,860
-And the sorted array of the items from m up to j.
-
-158
-00:07:15,860 --> 00:07:19,000
-If we merge those, that gives us the sorted array
-
-159
-00:07:19,000 --> 00:07:21,760
+00:07:18,960 --> 00:07:21,700
 from i up to j.
 
+158
+00:07:21,700 --> 00:07:24,250
+And that's exactly
+what merge sort does.
+
+159
+00:07:24,250 --> 00:07:28,210
+So in general, this
+relation is just
+
 160
-00:07:21,760 --> 00:07:24,320
-And that's exactly what merge sort does.
+00:07:28,210 --> 00:07:33,460
+some algorithm for if
+you're given the solutions
 
 161
-00:07:24,320 --> 00:07:26,760
-So this is, in general, this relation,
+00:07:33,460 --> 00:07:38,560
+to some smaller subproblems,
+how do I solve the subproblem
 
 162
-00:07:26,760 --> 00:07:29,800
-which is the result of a simple algorithm.
+00:07:38,560 --> 00:07:41,820
+that I want to solve?
 
 163
-00:07:29,800 --> 00:07:32,099
-And this is the result of a simple algorithm.
+00:07:41,820 --> 00:07:46,550
+And so we need to make sure
+that this problem is bigger
 
 164
-00:07:32,099 --> 00:07:33,860
-And the result of a simple algorithm
+00:07:46,550 --> 00:07:48,590
+than the ones that we
+recursively call on
 
 165
-00:07:33,860 --> 00:07:37,920
-is just some algorithm for, if you're
+00:07:48,590 --> 00:07:51,050
+and that we don't get
+an infinite cyclic loop
 
 166
-00:07:37,920 --> 00:07:40,700
-given the solutions to some smaller subproblems,
+00:07:51,050 --> 00:07:51,980
+of recursions.
 
 167
-00:07:40,700 --> 00:07:47,140
-how do I solve the subproblem that I want to solve?
+00:07:51,980 --> 00:07:53,870
+And here our valid
+topological order
 
 168
-00:07:47,140 --> 00:07:51,640
-And so we need to make sure that this problem is bigger
+00:07:53,870 --> 00:07:57,470
+is to say, solve these
+problems in order
 
 169
-00:07:51,640 --> 00:07:53,640
-than the ones that we recursively call on
+00:07:57,470 --> 00:08:02,090
+where j minus i-- the length of
+the sub-array-- is increasing.
 
 170
-00:07:53,640 --> 00:07:56,159
-and that we don't get an infinite cyclic loop of
+00:08:02,090 --> 00:08:05,600
+And then you can check because
+m is strictly between i and j.
 
 171
-00:07:56,160 --> 00:07:56,820
-the array.
+00:08:05,600 --> 00:08:11,660
+As long as we're not in a base
+case, then we know we can--
 
 172
-00:07:56,820 --> 00:07:58,240
-And that's the way we can solve it.
+00:08:11,660 --> 00:08:14,168
+these subarrays will be
+smaller than this one.
 
 173
-00:07:58,240 --> 00:08:00,520
-So for example, if I want to solve the subproblem
+00:08:14,168 --> 00:08:15,710
+And so this increasing
+order gives us
 
 174
-00:08:00,520 --> 00:08:03,080
-that I want to solve, I'm going to have to do a little bit
+00:08:15,710 --> 00:08:19,820
+a valid topological order
+on all of the problems, all
 
 175
-00:08:03,080 --> 00:08:20,620
-of a
+00:08:19,820 --> 00:08:20,870
+the subproblems.
 
 176
-00:08:20,620 --> 00:08:24,040
-We have a base case, which is if we don't want to sort anything,
+00:08:20,870 --> 00:08:22,700
+We have a base
+case, which is if we
 
 177
-00:08:24,040 --> 00:08:25,080
-that's the empty array.
+00:08:22,700 --> 00:08:25,880
+don't want to sort anything,
+that's the empty array,
 
 178
-00:08:25,080 --> 00:08:26,000
-And we have a subproblem.
+00:08:25,880 --> 00:08:27,380
+or at least in the
+original problem.
 
 179
-00:08:26,000 --> 00:08:26,100
-And we have a base case.
+00:08:27,380 --> 00:08:29,420
+And then running time is--
 
 180
-00:08:26,100 --> 00:08:26,120
-And we have a base case.
+00:08:29,420 --> 00:08:32,780
+I mean, there's no better way
+to solve it than the recurrence
 
 181
-00:08:26,120 --> 00:08:26,140
-And we have a base case.
+00:08:32,780 --> 00:08:34,451
+that we already
+saw how to solve.
 
 182
-00:08:26,140 --> 00:08:27,560
-I already said the original problem.
+00:08:34,451 --> 00:08:36,409
+So this is just another
+way to think of n log n
 
 183
-00:08:27,560 --> 00:08:29,800
-And then running time is, I mean,
+00:08:36,409 --> 00:08:41,179
+merge sort in this labeled
+framework of SRTBOT.
 
 184
-00:08:29,800 --> 00:08:32,860
-there's no better way to solve it than the recurrence
+00:08:41,179 --> 00:08:44,330
+Let's get to
+another problem that
 
 185
-00:08:32,860 --> 00:08:34,520
-that we already saw how to solve.
+00:08:44,330 --> 00:08:48,380
+does not fit recursion so well.
 
 186
-00:08:34,520 --> 00:08:36,819
-So this is just another way to think of n log n merge
+00:08:48,380 --> 00:08:51,480
+But we can make it better.
 
 187
-00:08:36,819 --> 00:08:41,260
-sort in this labeled framework of SortBot.
+00:08:51,480 --> 00:08:53,000
+So this is-- we're
+going to start
 
 188
-00:08:41,260 --> 00:08:45,520
-Let's get to another problem that does not
+00:08:53,000 --> 00:08:54,620
+with a very simple
+problem, which
 
 189
-00:08:45,520 --> 00:08:51,560
-fit recursion so well, but we can make it better.
+00:08:54,620 --> 00:08:59,060
+is computing Fibonacci numbers.
 
 190
-00:08:51,560 --> 00:08:54,700
-So we're going to start with a very simple problem, which
+00:08:59,060 --> 00:09:02,900
+It's really just a toy problem
+to illustrate a very powerful
 
 191
-00:08:54,700 --> 00:08:56,100
-is computing Fibonacci.
+00:09:02,900 --> 00:09:06,290
+idea, which is memoization.
 
 192
-00:08:56,100 --> 00:08:59,240
-And we're going to use Fibonacci numbers.
+00:09:06,290 --> 00:09:08,450
+So the problem I'm
+interested in is I'm
 
 193
-00:08:59,240 --> 00:09:02,100
-It's really just a toy problem to illustrate
+00:09:08,450 --> 00:09:10,910
+given a particular number, n.
 
 194
-00:09:02,100 --> 00:09:06,360
-a very powerful idea, which is memorization.
+00:09:10,910 --> 00:09:14,730
+And I want to compute
+the nth Fibonacci number.
 
 195
-00:09:06,360 --> 00:09:08,540
-So the problem I'm interested in is I'm
+00:09:14,730 --> 00:09:17,390
+And in case you forgot,
+the nth Fibonacci number
 
 196
-00:09:08,540 --> 00:09:10,980
-given a particular number n.
+00:09:17,390 --> 00:09:22,190
+is given by this recurrence. fn
+is fn minus 1 plus fn minus 2
 
 197
-00:09:10,980 --> 00:09:14,820
-And I want to compute the nth Fibonacci number.
+00:09:22,190 --> 00:09:26,570
+with base case, let's say,
+f1 equals f2 equals 1.
 
 198
-00:09:14,820 --> 00:09:17,460
-And in case you forgot, the nth Fibonacci number
+00:09:29,270 --> 00:09:30,950
+And so we'd like
+to compute this.
 
 199
-00:09:17,460 --> 00:09:18,980
-is given by this recurrence.
+00:09:30,950 --> 00:09:33,320
+This seems-- this
+is a recurrence.
 
 200
-00:09:18,980 --> 00:09:24,340
-Fn is Fn minus 1 plus Fn minus 2 with base case, let's say,
+00:09:33,320 --> 00:09:36,230
+So it seems very
+natural to write it
 
 201
-00:09:24,340 --> 00:09:26,060
-F1 equals F2 equals F3.
-
-202
-00:09:26,060 --> 00:09:26,719
-Fn equals 1.
-
-203
-00:09:29,339 --> 00:09:31,719
-And so we'd like to compute this.
-
-204
-00:09:31,719 --> 00:09:33,380
-This is a recurrence.
-
-205
-00:09:33,380 --> 00:09:36,260
-So it seems very natural to write it
-
-206
-00:09:36,260 --> 00:09:37,540
+00:09:36,230 --> 00:09:37,480
 as a recursive algorithm.
 
-207
-00:09:37,540 --> 00:09:38,719
+202
+00:09:37,480 --> 00:09:38,570
 So let's try to do it.
+
+203
+00:09:38,570 --> 00:09:41,570
+We start with what
+are the sub problems.
+
+204
+00:09:41,570 --> 00:09:45,380
+The obvious sub
+problems are just
+
+205
+00:09:45,380 --> 00:09:55,628
+the various Fibonacci numbers,
+f i for i between 1 and n.
+
+206
+00:09:55,628 --> 00:09:57,170
+So there are n of
+these sub problems.
+
+207
+00:10:00,560 --> 00:10:01,530
+Cool.
 
 208
-00:09:38,719 --> 00:09:41,619
-We start with what are the subproblems?
-
-209
-00:09:41,619 --> 00:09:47,719
-The obvious subproblems are just the various Fibonacci numbers.
-
-210
-00:09:47,719 --> 00:09:53,199
-Fi for i between 1 and n.
-
-211
-00:09:53,199 --> 00:09:53,800
-F1 equals 1.
-
-212
-00:09:53,800 --> 00:09:54,300
-Fn equals 1.
-
-213
-00:09:54,300 --> 00:09:54,800
-Fn equals 1.
-
-214
-00:09:54,800 --> 00:09:55,300
-Fn equals 1.
-
-215
-00:09:55,300 --> 00:09:55,800
-Fn equals 1.
-
-216
-00:09:55,800 --> 00:09:56,060
-Fn equals 1.
-
-217
-00:09:56,060 --> 00:09:57,599
-So there are n of these subproblems.
-
-218
-00:10:00,640 --> 00:10:01,640
-Cool.
-
-219
-00:10:01,640 --> 00:10:02,140
+00:10:01,530 --> 00:10:02,030
 Let's see.
 
-220
-00:10:02,140 --> 00:10:04,339
+209
+00:10:02,030 --> 00:10:04,250
 We want a relation between them.
 
-221
-00:10:07,699 --> 00:10:10,180
-Well, maybe I'll just to distinguish the problems
+210
+00:10:07,680 --> 00:10:10,850
+Well, maybe just to distinguish
+the problems from the Fibonacci
 
-222
-00:10:10,180 --> 00:10:13,780
-from the Fibonacci numbers, let me write f of i.
+211
+00:10:10,850 --> 00:10:13,670
+numbers, let me write f of i.
 
-223
-00:10:13,780 --> 00:10:16,599
-This is a function, an algorithm we're going to define.
+212
+00:10:13,670 --> 00:10:16,520
+This is a function, an
+algorithm we're going to define.
 
-224
-00:10:16,599 --> 00:10:20,619
-And it's defined to be the goal we're trying to get
+213
+00:10:16,520 --> 00:10:18,980
+And it's defined to be--
 
-225
-00:10:20,619 --> 00:10:24,079
-is the i Fibonacci number given i.
+214
+00:10:18,980 --> 00:10:22,250
+the goal we're trying to get
+is the ith Fibonacci number
 
-226
-00:10:24,079 --> 00:10:25,800
-And then we can write the recurrence.
+215
+00:10:22,250 --> 00:10:23,990
+given i.
 
-227
-00:10:25,800 --> 00:10:28,199
-Recurrence relation on these guys,
+216
+00:10:23,990 --> 00:10:26,540
+And then we can write
+the recurrence relation
 
-228
-00:10:28,199 --> 00:10:34,199
-just f of i equals f of i minus 1 plus f of i minus 2.
+217
+00:10:26,540 --> 00:10:31,940
+on these guys, just f of
+i equals f of i minus 1
 
-229
-00:10:34,199 --> 00:10:38,020
-So in other words, recursively compute those Fibonacci numbers,
+218
+00:10:31,940 --> 00:10:34,100
+plus f of i minus 2.
 
-230
-00:10:38,020 --> 00:10:38,979
+219
+00:10:34,100 --> 00:10:37,940
+So in other words, recursively
+compute those Fibonacci numbers
+
+220
+00:10:37,940 --> 00:10:39,000
 then add them together.
 
-231
-00:10:38,979 --> 00:10:41,099
+221
+00:10:39,000 --> 00:10:41,130
 That's an algorithm.
 
-232
-00:10:41,099 --> 00:10:44,400
+222
+00:10:41,130 --> 00:10:44,300
 Next is t for topological order.
 
+223
+00:10:48,530 --> 00:10:51,290
+Here, of course, we
+just want to compute
+
+224
+00:10:51,290 --> 00:10:57,920
+these in order of increasing
+i from the base case is up.
+
+225
+00:10:57,920 --> 00:11:01,880
+Another way I like to write
+this is as a for loop for i
+
+226
+00:11:01,880 --> 00:11:04,910
+equals 1 to n.
+
+227
+00:11:04,910 --> 00:11:06,740
+We will see why.
+
+228
+00:11:06,740 --> 00:11:10,805
+But this gives an explicit order
+to compute these sub problems.
+
+229
+00:11:13,460 --> 00:11:21,460
+And base case is just the
+same as the Fibonacci numbers,
+
+230
+00:11:21,460 --> 00:11:23,210
+but I guess I should
+write in parentheses.
+
+231
+00:11:25,960 --> 00:11:30,460
+The original problem we
+want to solve is f of n.
+
+232
+00:11:30,460 --> 00:11:32,890
+And the time-- all
+right, here's where
+
 233
-00:10:48,599 --> 00:10:51,979
-Here, of course, we just want to compute these in order
-
-234
-00:10:51,979 --> 00:10:53,020
-of increasing i.
-
-235
-00:10:54,380 --> 00:10:55,339
-From the basis.
-
-236
-00:10:55,340 --> 00:10:58,020
-From the base case is up.
-
-237
-00:10:58,020 --> 00:11:01,160
-Another way I like to write this is as a for loop.
-
-238
-00:11:01,160 --> 00:11:05,020
-For i equals 1 to n.
-
-239
-00:11:05,020 --> 00:11:06,840
-We'll see why.
-
-240
-00:11:06,840 --> 00:11:13,560
-But this gives an explicit order to compute these subproblems.
-
-241
-00:11:13,560 --> 00:11:21,720
-And base case is just the same as the Fibonacci numbers.
-
-242
-00:11:21,720 --> 00:11:23,340
-But I guess I should write parentheses.
-
-243
-00:11:25,340 --> 00:11:31,020
-So the original problem we want to solve is f of n.
-
-244
-00:11:31,020 --> 00:11:33,220
-And the time, all right, here's where
-
-245
-00:11:33,220 --> 00:11:35,020
+00:11:32,890 --> 00:11:35,870
 things get interesting or bad.
 
-246
-00:11:35,020 --> 00:11:39,720
-So what is the running time of this recursive algorithm?
+234
+00:11:35,870 --> 00:11:39,580
+So what is the running time
+of this recursive algorithm?
 
-247
-00:11:39,720 --> 00:11:42,580
-As I've stated it so far, the running time
+235
+00:11:39,580 --> 00:11:42,520
+As I've stated it so
+far, the running time
 
-248
-00:11:42,580 --> 00:11:46,020
+236
+00:11:42,520 --> 00:11:46,270
 is given by a recurrence.
 
-249
-00:11:46,020 --> 00:11:47,780
+237
+00:11:46,270 --> 00:11:47,650
 Let's write the recurrence.
 
-250
-00:11:47,780 --> 00:11:54,020
-So in order to compute f of n, I recursively compute f of i minus 1, or f of i minus 1.
+238
+00:11:47,650 --> 00:11:52,450
+So in order to compute
+f of n, I recursively
 
-251
-00:11:54,020 --> 00:11:55,060
-So I'm going to compute the recursive algorithm.
+239
+00:11:52,450 --> 00:11:58,580
+compute f of i minus 1
+or f of n minus 1 here.
 
-252
-00:11:55,060 --> 00:11:58,599
-So I'm going to compute the recursive algorithm for f of n minus 1 here.
+240
+00:11:58,580 --> 00:12:03,760
+And I recursively
+compute f of n minus 2.
 
-253
-00:11:58,599 --> 00:12:03,839
-And I recursively compute f of n minus 2.
+241
+00:12:03,760 --> 00:12:05,500
+So that will take
+t of n minus 2.
 
-254
-00:12:03,839 --> 00:12:05,579
-So that will take t of n minus 2.
+242
+00:12:05,500 --> 00:12:07,930
+This first step will
+take t of n minus 1.
 
-255
-00:12:05,579 --> 00:12:08,020
-This first step will take t of n minus 1.
+243
+00:12:07,930 --> 00:12:11,510
+And now I need to
+solve this recurrence.
 
-256
-00:12:08,020 --> 00:12:11,479
-And now I need to solve this recurrence.
+244
+00:12:11,510 --> 00:12:14,380
+This is not a recurrence that
+falls to the master method.
 
-257
-00:12:11,479 --> 00:12:14,459
-This is not a recurrence that falls to the master method.
-
-258
-00:12:14,459 --> 00:12:17,800
+245
+00:12:14,380 --> 00:12:17,710
 It doesn't have a divided by.
 
-259
-00:12:17,800 --> 00:12:19,640
-So we have to think about it a little bit.
+246
+00:12:17,710 --> 00:12:19,540
+So we have to think
+about it a little bit.
 
-260
-00:12:19,640 --> 00:12:21,439
-But we don't have to think about it too hard,
+247
+00:12:19,540 --> 00:12:20,998
+But we don't have
+to think about it
 
-261
-00:12:21,439 --> 00:12:24,339
-because this recurrence is the same as this recurrence.
+248
+00:12:20,998 --> 00:12:23,110
+too hard, because
+this recurrence is
 
-262
-00:12:24,339 --> 00:12:24,839
-Let's do it again.
+249
+00:12:23,110 --> 00:12:25,150
+the same as this
+recurrence, which
 
-263
-00:12:24,840 --> 00:12:26,500
-Which is the same as this recurrence.
+250
+00:12:25,150 --> 00:12:26,470
+is the same as this recurrence.
 
-264
-00:12:26,500 --> 00:12:27,900
+251
+00:12:26,470 --> 00:12:27,880
 I've written it three times now.
 
-265
-00:12:27,900 --> 00:12:32,460
-And so the solution to this is the nth Fibonacci number.
+252
+00:12:27,880 --> 00:12:32,400
+And so the solution to this
+is the nth Fibonacci number.
 
-266
-00:12:32,460 --> 00:12:33,340
+253
+00:12:32,400 --> 00:12:33,270
 Oh, sorry.
 
-267
-00:12:33,340 --> 00:12:35,820
-It's a little bit worse, because in addition
+254
+00:12:33,270 --> 00:12:35,790
+It's a little bit worse
+because in addition
 
-268
-00:12:35,820 --> 00:12:38,640
-to those recursions, I also spend constant time
+255
+00:12:35,790 --> 00:12:38,610
+to those recursions, I
+also spend constant time
 
-269
-00:12:38,640 --> 00:12:39,840
-to do the addition.
+256
+00:12:38,610 --> 00:12:40,920
+to do the addition, maybe
+more than constant time.
 
-270
-00:12:39,840 --> 00:12:41,080
-Maybe more than constant time.
+257
+00:12:40,920 --> 00:12:44,850
+But if we just count the
+number of additions we do,
 
-271
-00:12:41,080 --> 00:12:44,880
-But if we just count the number of additions we do,
-
-272
-00:12:44,880 --> 00:12:51,420
+258
+00:12:44,850 --> 00:12:51,360
 it will be plus 1 additions.
 
-273
-00:12:51,420 --> 00:12:51,920
+259
+00:12:53,620 --> 00:12:54,120
 OK.
 
-274
-00:12:51,920 --> 00:12:52,920
-But this is pretty simple.
+260
+00:12:54,120 --> 00:12:58,330
+But this is bigger than
+the nth Fibonacci number.
 
-275
-00:12:52,920 --> 00:12:54,120
-It's just a little bit easier.
+261
+00:12:58,330 --> 00:13:01,320
+And if you know anything
+about Fibonacci numbers,
 
-276
-00:12:54,120 --> 00:12:58,380
-But this is bigger than the nth Fibonacci number.
-
-277
-00:12:58,380 --> 00:13:01,440
-And if you know anything about Fibonacci numbers,
-
-278
-00:13:01,440 --> 00:13:03,940
+262
+00:13:01,320 --> 00:13:03,850
 they grow exponentially.
 
-279
-00:13:03,940 --> 00:13:06,280
-They're about golden ratio to the n.
+263
+00:13:03,850 --> 00:13:06,210
+They're about golden
+ratio to the end.
 
-280
-00:13:06,280 --> 00:13:09,580
-I'm wearing golden ratio in case you forgot the number.
+264
+00:13:06,210 --> 00:13:09,570
+I'm wearing golden ratio, in
+case you forgot the number.
 
-281
-00:13:09,580 --> 00:13:13,480
-So that's bad, because golden ratio is bigger than 1.
+265
+00:13:09,570 --> 00:13:13,410
+So that's bad, because golden
+ratio is bigger than 1.
 
-282
-00:13:13,480 --> 00:13:15,360
-So this is exponential growth.
+266
+00:13:13,410 --> 00:13:16,320
+So this is exponential
+growth, as we know, especially
 
-283
-00:13:15,360 --> 00:13:17,640
-As we know, especially in this time, exponential growth
+267
+00:13:16,320 --> 00:13:18,210
+in this time, exponential
+growth is bad.
 
-284
-00:13:17,640 --> 00:13:18,360
-is bad.
+268
+00:13:18,210 --> 00:13:19,740
+In algorithms,
+exponential growth
 
-285
-00:13:18,360 --> 00:13:19,780
-And algorithms' exponential growth
+269
+00:13:19,740 --> 00:13:22,590
+is bad, because we can only
+solve very small problems
 
-286
-00:13:19,780 --> 00:13:22,620
-is bad, because we can only solve very small problems
-
-287
-00:13:22,620 --> 00:13:23,880
+270
+00:13:22,590 --> 00:13:23,760
 with exponential growth.
 
-288
-00:13:23,880 --> 00:13:25,120
+271
+00:13:23,760 --> 00:13:25,020
 Very small n.
 
-289
-00:13:25,120 --> 00:13:28,600
-So this is a terrible way to compute the nth Fibonacci
+272
+00:13:25,020 --> 00:13:28,530
+So this is a terrible way
+to compute the nth Fibonacci
 
-290
-00:13:28,600 --> 00:13:29,560
-number.
+273
+00:13:28,530 --> 00:13:29,460
+number--
 
-291
-00:13:29,560 --> 00:13:30,060
-Exponential.
+274
+00:13:29,460 --> 00:13:40,260
+exponential bad.
 
-292
-00:13:37,200 --> 00:13:37,700
-Bad.
+275
+00:13:40,260 --> 00:13:43,440
+OK, so don't do this.
 
-293
-00:13:40,920 --> 00:13:43,540
-So don't do this.
+276
+00:13:43,440 --> 00:13:47,190
+But there's a very tiny
+tweak to this algorithm
 
-294
-00:13:43,540 --> 00:13:47,280
-But there's a very tiny tweak to this algorithm
+277
+00:13:47,190 --> 00:13:53,280
+that makes it really good,
+which is memoization.
 
-295
-00:13:47,280 --> 00:13:50,640
-that makes it really good, which is memoization.
+278
+00:13:53,280 --> 00:13:55,330
+And this is a big idea.
 
-296
-00:13:53,880 --> 00:13:56,560
-And it's not a big idea.
+279
+00:13:55,330 --> 00:13:59,884
+It is the big idea of
+dynamic programming.
 
-297
-00:13:56,560 --> 00:14:00,380
-It is the big idea of dynamic programming.
+280
+00:14:02,670 --> 00:14:07,710
+It's a funny word, probably
+made up by computer scientists.
 
-298
-00:14:04,380 --> 00:14:09,120
-It's a funny word, probably made up by computer scientists.
+281
+00:14:07,710 --> 00:14:11,940
+Instead of memorization,
+it's memoization,
 
-299
-00:14:09,120 --> 00:14:13,380
-Instead of memorization, it's memoization,
+282
+00:14:11,940 --> 00:14:14,775
+because we're going to write
+things down in a memo pad.
 
-300
-00:14:13,380 --> 00:14:16,560
-because we're going to write things down in a memo pad.
+283
+00:14:14,775 --> 00:14:16,530
+It's the idea.
 
-301
-00:14:16,560 --> 00:14:18,120
-That's the idea.
+284
+00:14:16,530 --> 00:14:18,000
+And it's a very
+simple idea, which
 
-302
-00:14:18,120 --> 00:14:22,080
-And it's a very simple idea, which is just remember,
+285
+00:14:18,000 --> 00:14:24,286
+is just remember and reuse
+solutions to sub-problems.
 
-303
-00:14:22,080 --> 00:14:23,120
-and reuse, solutions to subproblems.
+286
+00:14:35,710 --> 00:14:42,150
+So let's draw the recursion tree
+for this recursive algorithm
 
-304
-00:14:23,120 --> 00:14:42,240
-So let's draw the recursion tree for this recursive algorithm,
-
-305
-00:14:42,240 --> 00:14:43,800
+287
+00:14:42,150 --> 00:14:43,720
 as we've done it so far.
 
-306
-00:14:43,800 --> 00:14:47,800
-So at the top, we are calling F of n.
+288
+00:14:43,720 --> 00:14:48,960
+So at the top, we-- let me
+make a little bit of space.
 
-307
-00:14:47,800 --> 00:14:50,540
-So here, we're going to do the recursive algorithm.
+289
+00:14:48,960 --> 00:14:53,610
+At the top we are
+calling f of n.
 
-308
-00:14:50,540 --> 00:14:52,600
-So if we do that, we're going to get the recursive algorithm.
+290
+00:14:53,610 --> 00:14:59,100
+And then that calls f of n
+minus 1 and f of n minus 2.
 
-309
-00:14:52,600 --> 00:14:54,600
-And the one side does it right, and then F
+291
+00:14:59,100 --> 00:15:00,930
+And it does an addition up here.
 
-310
-00:14:54,600 --> 00:14:56,540
-and b will be the suggestive one.
+292
+00:15:00,930 --> 00:15:04,590
+And then this calls
+f of n minus 2.
 
-311
-00:14:56,540 --> 00:14:58,120
-And let's do the recursive algorithm
+293
+00:15:04,590 --> 00:15:08,280
+And this calls f of n minus 3.
 
-312
-00:14:58,120 --> 00:14:59,660
-again and do an addition.
+294
+00:15:08,280 --> 00:15:11,370
+This calls f of n minus 3.
 
-313
-00:15:00,320 --> 00:15:04,240
-And then the summation will be just the first statement.
+295
+00:15:11,370 --> 00:15:15,600
+And this calls f of n minus 4.
 
-314
-00:15:04,240 --> 00:15:07,140
-So we can do nothing but choose between function
+296
+00:15:15,600 --> 00:15:16,770
+OK.
 
-315
-00:15:07,140 --> 00:15:08,060
-and hers.
+297
+00:15:16,770 --> 00:15:23,710
+And we notice that
+this sub problem is
 
-316
-00:15:08,060 --> 00:15:10,420
-And this is going to use a very similar algorithm
+298
+00:15:23,710 --> 00:15:25,940
+the same as this sub problem.
 
-317
-00:15:10,420 --> 00:15:12,540
-to this公ом encontraple alternative
+299
+00:15:25,940 --> 00:15:28,600
+So to compute f of n minus
+1, I need f of minus 3.
 
-318
-00:15:12,540 --> 00:15:14,120
-where we're particularly good at running
+300
+00:15:28,600 --> 00:15:32,020
+And also to compute f of n
+minus 2 I need f of n minus 3.
 
-319
-00:15:14,120 --> 00:15:16,880
-a big polynomial about at the whole downadateful maximum
+301
+00:15:32,020 --> 00:15:33,700
+So why are we
+computing it twice?
 
-320
-00:15:16,880 --> 00:15:18,500
-and run it over with n minus 4.
-
-321
-00:15:18,500 --> 00:15:19,540
-And they're very similar.
-
-322
-00:15:19,540 --> 00:15:21,040
-And even though uniform is massive,
-
-323
-00:15:21,040 --> 00:15:22,280
-it's very smelly.
-
-324
-00:15:22,600 --> 00:15:25,900
-subproblem is the same as this subproblem.
-
-325
-00:15:25,900 --> 00:15:28,700
-So to compute f of n minus 1, I need f of n minus 3.
-
-326
-00:15:28,700 --> 00:15:32,080
-And also to compute f of n minus 2, I need f of n minus 3.
-
-327
-00:15:32,080 --> 00:15:33,780
-So why are we computing it twice?
-
-328
-00:15:33,780 --> 00:15:36,160
+302
+00:15:33,700 --> 00:15:36,100
 Let's just do it once.
 
-329
-00:15:36,160 --> 00:15:39,520
-When we solve it, let's write it in a table somewhere.
+303
+00:15:36,100 --> 00:15:39,460
+When we solve it, let's write
+it in a table somewhere.
 
-330
-00:15:39,520 --> 00:15:42,320
-And then when we need it again, we'll just reuse that value.
+304
+00:15:39,460 --> 00:15:42,250
+And then when we need it again,
+we'll just reuse that value.
 
-331
-00:15:42,320 --> 00:15:42,820
+305
+00:15:42,250 --> 00:15:42,953
 Question?
 
-332
-00:15:42,820 --> 00:15:44,720
-What about f of n minus 2?
+306
+00:15:42,953 --> 00:15:44,620
+AUDIENCE: What about
+the f of n minus 2?
 
-333
-00:15:44,720 --> 00:15:46,580
-F of n minus 2 is also shared.
+307
+00:15:44,620 --> 00:15:46,510
+ERIK DEMAINE: f of n
+minus 2 is also shared.
 
-334
-00:15:46,580 --> 00:15:49,540
-So let me use a different symbol.
+308
+00:15:46,510 --> 00:15:49,450
+So let me use a
+different symbol.
 
-335
-00:15:49,540 --> 00:15:53,260
-F of n minus 2 is already here.
+309
+00:15:49,450 --> 00:15:53,050
+f of n minus 2 is already here.
 
-336
-00:15:53,260 --> 00:15:55,240
-So this was at the same level, but we also
+310
+00:15:53,050 --> 00:15:54,640
+So this was at the same level.
 
-337
-00:15:55,240 --> 00:15:57,500
-get shared reuse between different levels.
+311
+00:15:54,640 --> 00:15:57,440
+But we also get shared reuse
+between different levels.
 
-338
-00:15:57,500 --> 00:15:59,800
-In fact, I wouldn't even call f of n minus 3
+312
+00:15:57,440 --> 00:15:59,740
+In fact, I wouldn't
+even call f of n minus 3
 
-339
-00:15:59,800 --> 00:16:02,360
-because this whole part doesn't need
+313
+00:15:59,740 --> 00:16:02,290
+because this whole
+part doesn't need
 
-340
-00:16:02,360 --> 00:16:03,660
+314
+00:16:02,290 --> 00:16:03,580
 to be computed a second time.
 
-341
-00:16:03,660 --> 00:16:05,620
-If I already computed it here, it
+315
+00:16:03,580 --> 00:16:05,458
+If I already
+computed it here, it
 
-342
-00:16:05,620 --> 00:16:07,160
-doesn't matter which one comes first.
+316
+00:16:05,458 --> 00:16:07,000
+doesn't matter which
+one comes first.
 
-343
-00:16:07,160 --> 00:16:08,560
+317
+00:16:07,000 --> 00:16:08,440
 Let's say this one comes first.
 
-344
-00:16:08,560 --> 00:16:11,920
-Once this is done, I can write it down and reuse it over here.
+318
+00:16:08,440 --> 00:16:11,830
+Once this is done, I can write
+it down and reuse it over here.
 
-345
-00:16:14,500 --> 00:16:18,079
-And then in here, we're going to call f of n minus 3.
+319
+00:16:14,430 --> 00:16:18,000
+And then in here, we're going
+to call f of n minus three.
 
-346
-00:16:18,079 --> 00:16:19,520
-So there's still a number.
+320
+00:16:18,000 --> 00:16:21,420
+So there's still another
+computation of f of n minus 3.
 
-347
-00:16:19,540 --> 00:16:21,579
-Another computation of f of n minus 3.
+321
+00:16:21,420 --> 00:16:25,770
+When that one's done, I won't
+need to do this recursively.
 
-348
-00:16:21,579 --> 00:16:26,120
-When that one's done, I won't need to do this recursively.
+322
+00:16:25,770 --> 00:16:28,350
+OK, so magically
+this is going to make
 
-349
-00:16:26,120 --> 00:16:29,500
-So magically, this is going to make this algorithm efficient
-
-350
-00:16:29,500 --> 00:16:32,140
+323
+00:16:28,350 --> 00:16:32,070
+this algorithm efficient
 with this very simple tweak.
 
-351
-00:16:32,140 --> 00:16:35,199
-Let me write down the tweak more explicitly.
+324
+00:16:32,070 --> 00:16:35,130
+Let me write down the
+tweak more explicitly.
 
-352
-00:16:35,199 --> 00:16:39,420
-I won't write code here, but just describe it
+325
+00:16:35,130 --> 00:16:36,510
+I won't write code here.
 
-353
-00:16:39,420 --> 00:16:41,980
+326
+00:16:36,510 --> 00:16:41,920
+But just describe it
 as a data structure.
 
-354
-00:16:41,980 --> 00:16:47,900
-So we're going to maintain our good friend, the dictionary,
+327
+00:16:41,920 --> 00:16:47,920
+So we're going to maintain our
+good friend, the dictionary,
 
-355
-00:16:47,900 --> 00:16:49,280
-which is absolutely necessary.
+328
+00:16:47,920 --> 00:16:52,320
+which is abstract data
+type or interface.
 
-356
-00:16:49,280 --> 00:16:52,339
-Abstract data type or interface.
+329
+00:16:52,320 --> 00:16:54,870
+We could use different
+data structures to do it.
 
-357
-00:16:52,339 --> 00:16:54,920
-We could use different data structures to do it.
+330
+00:16:54,870 --> 00:16:57,210
+But we're going to
+map some problems
 
-358
-00:16:54,920 --> 00:16:57,260
-But we're going to map subproblems
+331
+00:16:57,210 --> 00:17:01,830
+to their solutions, at least the
+ones that we've solved already.
 
-359
-00:16:57,260 --> 00:17:01,880
-to their solutions, at least the ones that we've solved already.
+332
+00:17:04,500 --> 00:17:07,470
+And usually we can do this
+with just a direct access
 
-360
-00:17:04,560 --> 00:17:08,040
-And usually, we can do this with just a direct access array.
+333
+00:17:07,470 --> 00:17:09,480
+array, though you
+could use a hash table.
 
-361
-00:17:08,040 --> 00:17:09,520
-But you could use a hash table.
+334
+00:17:09,480 --> 00:17:12,119
+Just get expected bounce.
 
-362
-00:17:09,520 --> 00:17:10,700
-Just get expected bounds.
+335
+00:17:12,119 --> 00:17:23,440
+So when we write the code
+for our recursive function--
 
-363
-00:17:19,280 --> 00:17:22,180
-And then we can do this with a recursive call.
+336
+00:17:23,440 --> 00:17:26,579
+so in general, once we have
+a sort bot description,
 
-364
-00:17:22,180 --> 00:17:22,879
-So let's see.
-
-365
-00:17:22,879 --> 00:17:25,300
-Write the code for our recursive function.
-
-366
-00:17:25,300 --> 00:17:28,639
-So in general, once we have a sort bot description,
-
-367
-00:17:28,639 --> 00:17:30,120
+337
+00:17:26,579 --> 00:17:28,109
 we can turn this into code.
 
-368
-00:17:30,120 --> 00:17:32,420
+338
+00:17:28,109 --> 00:17:30,630
 We define f of i.
 
-369
-00:17:32,420 --> 00:17:34,860
-And it says, am I in a base case?
+339
+00:17:30,630 --> 00:17:32,910
+And it says am I in a base case?
 
-370
-00:17:34,860 --> 00:17:36,180
+340
+00:17:32,910 --> 00:17:34,270
 If so, return this.
 
-371
-00:17:36,180 --> 00:17:38,840
-Otherwise, do this recursive call.
+341
+00:17:34,270 --> 00:17:36,780
+Otherwise, do this
+recursive call.
 
-372
-00:17:38,840 --> 00:17:40,240
+342
+00:17:36,780 --> 00:17:38,280
 That's our recursive algorithm.
 
-373
-00:17:40,240 --> 00:17:41,840
-But we're going to do a little more now.
+343
+00:17:38,280 --> 00:17:39,947
+But we're going to
+do a little more now.
 
-374
-00:17:41,840 --> 00:17:48,620
-First, we're going to check whether this subproblem that we're trying to solve has already been solved.
+344
+00:17:39,947 --> 00:17:44,940
+And first we're going to
+check whether this sub
 
-375
-00:17:49,280 --> 00:17:55,899
-And if so, we return that stored solution.
+345
+00:17:44,940 --> 00:17:49,570
+problem that we're trying to
+solve has already been solved.
 
-376
-00:17:55,899 --> 00:17:58,040
-That's the easy case.
+346
+00:17:49,570 --> 00:17:55,740
+And if so, we return
+that storage solution.
 
-377
-00:17:58,040 --> 00:17:59,300
-But it might not exist.
+347
+00:17:55,740 --> 00:17:59,205
+That's the easy case,
+but it might not exist.
 
-378
-00:18:11,040 --> 00:18:14,340
-And then we'll compute it in the usual way.
+348
+00:18:10,960 --> 00:18:14,290
+And then we'll compute
+it in the usual way.
 
-379
-00:18:14,340 --> 00:18:19,280
-So what the code then would look like to define f of i
+349
+00:18:14,290 --> 00:18:19,170
+So what the code then would
+look like to define f of i
 
-380
-00:18:19,280 --> 00:18:22,920
-is first we check is i in our data structure.
+350
+00:18:19,170 --> 00:18:22,960
+is first we check is i
+in our data structure.
 
-381
-00:18:22,920 --> 00:18:25,600
+351
+00:18:22,960 --> 00:18:25,500
 This is usually called the memo.
 
-382
-00:18:28,680 --> 00:18:33,340
-So we say, is this subproblem, is i, in my memo data structure?
+352
+00:18:28,570 --> 00:18:33,350
+So we say, is this sub-problem--
+is i in my memo data structure?
 
-383
-00:18:33,340 --> 00:18:35,080
-If so, just return memo of i.
+353
+00:18:33,350 --> 00:18:34,930
+If so just return memo of i.
 
-384
-00:18:35,080 --> 00:18:35,620
+354
+00:18:34,930 --> 00:18:35,540
 Done.
 
-385
-00:18:35,620 --> 00:18:36,980
+355
+00:18:35,540 --> 00:18:36,950
 No recursion necessary.
 
-386
-00:18:36,980 --> 00:18:39,399
-Otherwise, check if I'm a base case.
+356
+00:18:36,950 --> 00:18:39,220
+Otherwise, check
+if I'm a base case.
 
-387
-00:18:39,399 --> 00:18:40,760
+357
+00:18:39,220 --> 00:18:40,600
 If so, done.
 
-388
-00:18:40,760 --> 00:18:42,780
+358
+00:18:40,600 --> 00:18:42,640
 Otherwise, recurse.
 
-389
-00:18:42,780 --> 00:18:46,280
-So recursively call f of i minus 1 and f of i minus 2.
+359
+00:18:42,640 --> 00:18:46,120
+So recursively call f of i
+minus 1 and f of i minus 2.
 
-390
-00:18:46,280 --> 00:18:48,899
-And in this recursion, we can see that after we've
+360
+00:18:46,120 --> 00:18:48,070
+And in this
+recursion, we can see
 
-391
-00:18:48,900 --> 00:18:51,500
-called f of i minus 1, in fact, it will have already
+361
+00:18:48,070 --> 00:18:50,750
+that after we call f
+of i minus 1, in fact,
 
-392
-00:18:51,500 --> 00:18:52,840
+362
+00:18:50,750 --> 00:18:52,750
+it will have already
 computed f of i minus 2.
 
-393
-00:18:52,840 --> 00:18:55,120
-So while this call is recursive, this one
+363
+00:18:52,750 --> 00:18:55,030
+So while this call is
+recursive, this one
 
-394
-00:18:55,120 --> 00:18:58,180
-will immediately terminate because i minus 2 will already
+364
+00:18:55,030 --> 00:18:57,640
+will immediately terminate
+because i minus 2
 
-395
-00:18:58,180 --> 00:18:59,780
-be in the memo table.
+365
+00:18:57,640 --> 00:18:59,690
+will already be
+in the memo table.
 
-396
-00:18:59,780 --> 00:19:03,000
-And so if you think about what happens, in fact,
+366
+00:18:59,690 --> 00:19:03,020
+And so if you think about
+what happens, in fact,
 
-397
-00:19:03,000 --> 00:19:07,760
-we'll just have recursion down the left branch of this thing.
+367
+00:19:03,020 --> 00:19:07,643
+we'll just have recursion down
+the left branch of this thing.
 
-398
-00:19:07,760 --> 00:19:09,400
-And all the right branches will be free.
+368
+00:19:07,643 --> 00:19:09,310
+And all the right
+branches will be free.
 
-399
-00:19:09,400 --> 00:19:12,160
-We can just look things up in the memo table.
+369
+00:19:09,310 --> 00:19:12,080
+We can just look things
+up in the memo table.
 
-400
-00:19:12,160 --> 00:19:14,420
-So what is the overall running time?
+370
+00:19:12,080 --> 00:19:14,380
+So what is the
+overall running time?
 
-401
-00:19:14,420 --> 00:19:15,100
-For Fibonacci.
+371
+00:19:14,380 --> 00:19:25,460
+For Fibonacci, this
+should be order n.
 
-402
-00:19:18,900 --> 00:19:25,580
-This should be order n.
-
-403
-00:19:25,580 --> 00:19:27,640
+372
+00:19:25,460 --> 00:19:27,560
 Why is it order n?
 
-404
-00:19:27,640 --> 00:19:29,000
+373
+00:19:27,560 --> 00:19:28,880
 This is number of additions.
 
-405
-00:19:31,960 --> 00:19:33,180
+374
+00:19:31,850 --> 00:19:33,110
 Come back to that in a second.
 
-406
-00:19:36,340 --> 00:19:39,720
-In general, the way to analyze an algorithm like this
+375
+00:19:36,230 --> 00:19:39,320
+In general, the way to
+analyze an algorithm
 
-407
-00:19:39,720 --> 00:19:41,800
-that uses memoization is we just count
+376
+00:19:39,320 --> 00:19:41,150
+like this that uses
+memoization is we just
 
-408
-00:19:41,800 --> 00:19:43,840
-how many different subproblems are there.
+377
+00:19:41,150 --> 00:19:43,707
+count how many different
+sub-problems are there?
 
-409
-00:19:43,840 --> 00:19:45,380
-Because once we solve the subproblem,
+378
+00:19:43,707 --> 00:19:45,290
+Because once we solve
+the sub-problem,
 
-410
-00:19:45,380 --> 00:19:46,680
+379
+00:19:45,290 --> 00:19:46,610
 we will never solve it again.
 
-411
-00:19:46,680 --> 00:19:48,300
-That's the whole idea of a memo table.
+380
+00:19:46,610 --> 00:19:48,300
+That's the whole
+idea of a memo table.
 
-412
-00:19:48,300 --> 00:19:51,540
-So we will solve each subproblem at most once.
+381
+00:19:48,300 --> 00:19:51,570
+So we will solve each
+sub-problem at most once.
 
-413
-00:19:51,540 --> 00:19:53,659
-And so we just need to count how much time
+382
+00:19:51,570 --> 00:19:54,080
+And so we just need to count,
+how much time does it take
 
-414
-00:19:53,659 --> 00:19:56,040
-does it take to solve every subproblem.
+383
+00:19:54,080 --> 00:19:55,950
+to solve every sub-problem?
 
-415
-00:19:56,040 --> 00:19:59,080
-And here you can see it's constant.
+384
+00:19:55,950 --> 00:19:59,000
+And here you can
+see it's constant.
 
-416
-00:19:59,080 --> 00:20:01,600
-Either it's a base case and it takes constant time,
+385
+00:19:59,000 --> 00:20:01,520
+Either it's a base case
+and it takes constant time
 
-417
-00:20:01,600 --> 00:20:05,180
-or we recursively call these things.
+386
+00:20:01,520 --> 00:20:04,988
+or we recursively
+call these things.
 
-418
-00:20:05,180 --> 00:20:06,600
-But those are different subproblems,
+387
+00:20:04,988 --> 00:20:06,530
+But those are
+different sub-problems.
 
-419
-00:20:06,600 --> 00:20:08,320
-so we're going to count those later.
+388
+00:20:06,530 --> 00:20:08,350
+So we're going to
+count those later.
 
-420
-00:20:08,320 --> 00:20:10,700
-And then the work that's actually done by this recurrence
+389
+00:20:08,350 --> 00:20:09,725
+And then the work
+that's actually
 
-421
-00:20:10,700 --> 00:20:12,320
+390
+00:20:09,725 --> 00:20:12,140
+done by this recurrence
 is a single addition.
 
-422
-00:20:12,320 --> 00:20:14,540
+391
+00:20:12,140 --> 00:20:14,450
 So in fact, it's n additions.
 
-423
-00:20:14,540 --> 00:20:17,360
-To compute Fn will be exactly n additions.
+392
+00:20:14,450 --> 00:20:20,180
+To compute fn would be
+exactly n additions.
 
-424
-00:20:17,360 --> 00:20:17,860
+393
+00:20:20,180 --> 00:20:24,570
+So it turns out to be very
+nice closed form in this case.
+
+394
+00:20:24,570 --> 00:20:29,840
+It should be exactly n sub
+problems to compute f of n
+
+395
+00:20:29,840 --> 00:20:32,900
+because we started as dot at 1.
+
+396
+00:20:32,900 --> 00:20:35,940
+And each one has
+one additional--
+
+397
+00:20:35,940 --> 00:20:37,110
+I guess not the base case.
+
+398
+00:20:37,110 --> 00:20:39,910
+Maybe n minus 2.
+
+399
+00:20:39,910 --> 00:20:40,410
 OK.
 
-425
-00:20:17,860 --> 00:20:18,300
-OK.
-
-426
-00:20:18,300 --> 00:20:24,600
-So this turns out to be a very nice closed form in this case.
-
-427
-00:20:24,600 --> 00:20:29,919
-It should be exactly n subproblems to compute F of n
-
-428
-00:20:29,919 --> 00:20:32,980
-because we start at 1.
-
-429
-00:20:32,980 --> 00:20:36,040
-And each one has one addition involved.
-
-430
-00:20:36,040 --> 00:20:40,100
-I guess not the base case, so maybe n minus 2.
-
-431
-00:20:40,100 --> 00:20:40,600
-OK.
-
-432
-00:20:40,600 --> 00:20:43,139
+400
+00:20:40,410 --> 00:20:43,050
 Definitely order n.
 
-433
-00:20:43,139 --> 00:20:46,320
-Now there's this one subtlety, which
+401
+00:20:43,050 --> 00:20:46,145
+Now, there's this
+one subtlety which--
 
-434
-00:20:46,320 --> 00:20:47,860
-let's forget about dynamic programming for a moment.
+402
+00:20:46,145 --> 00:20:48,270
+let's forget about dynamic
+programming for a moment
 
-435
-00:20:47,860 --> 00:20:51,159
-And go back to good old lecture 1 and 2,
+403
+00:20:48,270 --> 00:20:51,090
+and go back to good old
+lecture one and two,
 
-436
-00:20:51,159 --> 00:20:55,120
-talking about the word RAM model of computation.
+404
+00:20:51,090 --> 00:20:55,020
+talking about the word
+ram model of computation.
 
-437
-00:20:55,120 --> 00:20:58,899
-A question here that usually doesn't matter in this class.
+405
+00:20:55,020 --> 00:20:58,800
+A question here that usually
+doesn't matter in this class.
 
-438
-00:20:58,899 --> 00:21:01,520
-Usually we assume additions take constant time.
+406
+00:20:58,800 --> 00:21:01,540
+Usually we assume additions
+take constant time.
 
-439
-00:21:01,520 --> 00:21:04,540
-And we usually do that because it's usually true.
+407
+00:21:01,540 --> 00:21:04,470
+And we usually do that
+because it's usually true.
 
-440
-00:21:04,540 --> 00:21:09,860
-And in general, our model is that w bit additions,
+408
+00:21:04,470 --> 00:21:09,750
+And in general, our model
+is the w bit additions--
 
-441
-00:21:09,860 --> 00:21:13,959
-where w is our machine word size, takes constant time.
+409
+00:21:09,750 --> 00:21:12,690
+where w is our
+machine word size--
 
-442
-00:21:17,860 --> 00:21:20,840
-And that's not the real problem.
+410
+00:21:12,690 --> 00:21:13,860
+takes constant time.
 
-443
-00:21:20,840 --> 00:21:24,120
-But for this problem and this problem only pretty much,
+411
+00:21:19,680 --> 00:21:22,050
+But for this problem
+and this problem only,
 
-444
-00:21:24,120 --> 00:21:27,179
-for Fibonacci numbers, I happen to know that the Fibonacci
+412
+00:21:22,050 --> 00:21:24,030
+pretty much, for
+Fibonacci numbers,
 
-445
-00:21:27,179 --> 00:21:28,540
+413
+00:21:24,030 --> 00:21:25,620
+I happen to know
+that the Fibonacci
+
+414
+00:21:25,620 --> 00:21:27,040
 numbers grow exponentially.
 
-446
-00:21:28,540 --> 00:21:34,879
-So to write them down actually requires theta n bits
+415
+00:21:27,040 --> 00:21:32,730
+So to write them down
+actually requires theta n bits
 
-447
-00:21:34,879 --> 00:21:37,860
-because they are some constant to the n power.
+416
+00:21:32,730 --> 00:21:35,580
+because they are some
+constant to the n power.
 
-448
-00:21:37,860 --> 00:21:40,399
-And so they're actually really big.
+417
+00:21:35,580 --> 00:21:38,610
+And so they're
+actually really big .
 
-449
-00:21:40,399 --> 00:21:42,820
+418
+00:21:38,610 --> 00:21:40,650
 n is probably bigger than w.
 
-450
-00:21:42,820 --> 00:21:44,600
-Usually you think of problems that
+419
+00:21:40,650 --> 00:21:44,570
+Usually you think of problems
+that are much bigger than 64
 
-451
-00:21:44,600 --> 00:21:47,399
-are much bigger than 64, or whatever your word size happens
+420
+00:21:44,570 --> 00:21:46,620
+or whatever your word
+size happens to be.
 
-452
-00:21:47,400 --> 00:21:49,000
-w is at least log n.
+421
+00:21:46,620 --> 00:21:48,900
+We do assume that w
+is at least log n.
 
-453
-00:21:49,000 --> 00:21:51,400
+422
+00:21:48,900 --> 00:21:51,010
 But n is probably bigger than w.
 
-454
-00:21:51,400 --> 00:21:52,700
+423
+00:21:51,010 --> 00:21:52,260
 It might be bigger or smaller.
 
-455
-00:21:52,700 --> 00:21:53,760
+424
+00:21:52,260 --> 00:21:53,670
 We don't know.
 
-456
-00:21:53,760 --> 00:21:57,660
-And in general, to do an n-bit addition,
+425
+00:21:53,670 --> 00:21:57,570
+And in general, to do
+an n bit addition--
 
-457
-00:21:57,660 --> 00:22:02,080
-these are n-bit additions, is going
+426
+00:21:57,570 --> 00:22:01,590
+these are n bit additions--
 
-458
-00:22:02,080 --> 00:22:07,280
-to take a ceiling of n over w time.
+427
+00:22:01,590 --> 00:22:07,080
+is going to take ceiling
+of n over w time.
 
-459
-00:22:07,280 --> 00:22:11,120
-So in the end, we will spend this times n,
+428
+00:22:07,080 --> 00:22:11,040
+So in the end, we will
+spend this times n,
 
-460
-00:22:11,120 --> 00:22:13,260
-because we have to do that many of them, which
+429
+00:22:11,040 --> 00:22:12,780
+because we have to do
+that, many of them,
 
-461
-00:22:13,260 --> 00:22:18,760
-is n plus n squared over w time.
+430
+00:22:12,780 --> 00:22:18,575
+which is n plus n
+squared over w time.
 
-462
-00:22:18,760 --> 00:22:22,160
-So a bit of a weird running time, but it's polynomial.
+431
+00:22:18,575 --> 00:22:19,950
+So a bit of a
+weird running time.
 
-463
-00:22:22,160 --> 00:22:26,040
-Whereas this original recursive algorithm was exponential,
+432
+00:22:19,950 --> 00:22:23,970
+But it's polynomial, whereas
+this original recursive
 
-464
-00:22:26,040 --> 00:22:28,860
-here using this one simple idea of just remembering
+433
+00:22:23,970 --> 00:22:26,880
+algorithm was exponential here.
 
-465
-00:22:28,860 --> 00:22:31,020
-the work we've done, suddenly this exponential time
+434
+00:22:26,880 --> 00:22:28,950
+Using this one simple
+idea of just remembering
 
-466
-00:22:31,020 --> 00:22:32,500
-algorithm becomes polynomial.
+435
+00:22:28,950 --> 00:22:31,492
+the work we've done, suddenly
+this exponential time algorithm
 
-467
-00:22:32,500 --> 00:22:33,120
+436
+00:22:31,492 --> 00:22:32,400
+becomes polynomial.
+
+437
+00:22:32,400 --> 00:22:33,030
 Why?
 
-468
-00:22:33,120 --> 00:22:35,820
-Because we have few subproblems.
+438
+00:22:33,030 --> 00:22:35,730
+Because we have
+few sub problems.
 
-469
-00:22:35,820 --> 00:22:39,879
-We had n subproblems.
+439
+00:22:35,730 --> 00:22:39,810
+We had n sub problems.
 
-470
-00:22:39,879 --> 00:22:42,760
-And for each subproblem, we could write a recurrence
+440
+00:22:39,810 --> 00:22:42,660
+And for each sub problem,
+we could write a recurrence
 
-471
-00:22:42,760 --> 00:22:43,260
-relation.
+441
+00:22:42,660 --> 00:22:46,320
+relation that if we already knew
+the solutions to smaller sub
 
-472
-00:22:43,260 --> 00:22:45,680
-But if we already knew the solutions
+442
+00:22:46,320 --> 00:22:48,900
+problems, we could
+compute this bigger
 
-473
-00:22:45,680 --> 00:22:49,760
-to smaller subproblems, we could compute this bigger problem
+443
+00:22:48,900 --> 00:22:50,640
+problem very efficiently.
 
-474
-00:22:49,760 --> 00:22:50,700
-very efficiently.
+444
+00:22:50,640 --> 00:22:56,250
+This happened to be constant
+time or constant additions.
 
-475
-00:22:50,700 --> 00:22:56,320
-This happened to be constant time or constant additions,
-
-476
-00:22:56,320 --> 00:22:57,980
+445
+00:22:56,250 --> 00:22:57,900
 n over w time.
 
-477
-00:22:57,980 --> 00:22:59,700
-But as long as this is polynomial
+446
+00:22:57,900 --> 00:22:59,610
+But as long as
+this is polynomial
 
-478
-00:22:59,700 --> 00:23:02,460
-and this is polynomial, we're happy,
+447
+00:22:59,610 --> 00:23:02,370
+and this is polynomial,
+we're happy,
 
-479
-00:23:02,460 --> 00:23:05,280
-because we have this nice formula
+448
+00:23:02,370 --> 00:23:07,500
+because we have this nice
+formula that the time it takes
 
-480
-00:23:05,280 --> 00:23:09,720
-that the time it takes is at most the sum over all
+449
+00:23:07,500 --> 00:23:15,040
+is, at most, the sum over all
+sub problems of the relation
 
-481
-00:23:09,720 --> 00:23:10,620
-subproblems.
+450
+00:23:15,040 --> 00:23:15,540
+time.
 
-482
-00:23:13,260 --> 00:23:16,879
-So this is the sum of the relation time.
+451
+00:23:18,970 --> 00:23:23,490
+So I'm referring to sub
+problems, like a number of them
 
-483
-00:23:16,879 --> 00:23:23,680
-So I'm referring to subproblems, the number of them,
+452
+00:23:23,490 --> 00:23:26,640
+and the time it takes
+to evaluate this,
 
-484
-00:23:23,680 --> 00:23:26,760
-and the time it takes to evaluate this,
-
-485
-00:23:26,760 --> 00:23:28,379
+453
+00:23:26,640 --> 00:23:28,272
 ignoring the recursive calls.
 
-486
-00:23:28,379 --> 00:23:29,100
+454
+00:23:28,272 --> 00:23:28,980
 That's important.
 
-487
-00:23:29,100 --> 00:23:33,640
-This is the non-recursive part.
+455
+00:23:28,980 --> 00:23:33,570
+This is the non recursive part.
 
-488
-00:23:33,640 --> 00:23:40,940
-In the notes, I call this non-recursive work.
+456
+00:23:38,140 --> 00:23:40,870
+In the notes, I call
+this non-recursive work.
 
-489
-00:23:40,940 --> 00:23:41,440
-OK.
+457
+00:23:45,700 --> 00:23:49,120
+So this formula gives
+us a way to bound
 
-490
-00:23:41,440 --> 00:23:41,980
-So we have n subproblems.
+458
+00:23:49,120 --> 00:23:52,240
+the running time of
+one of these algorithms
 
-491
-00:23:41,980 --> 00:23:42,379
-And we have n subproblems.
+459
+00:23:52,240 --> 00:23:54,100
+if we use memoization.
 
-492
-00:23:42,379 --> 00:23:42,879
-So we have n subproblems.
+460
+00:23:54,100 --> 00:23:55,750
+Without memoization,
+this is not true,
 
-493
-00:23:42,880 --> 00:23:50,760
-So this formula gives us a way to bound the running time
+461
+00:23:55,750 --> 00:23:57,730
+Fibonacci to exponential time.
 
-494
-00:23:50,760 --> 00:23:54,220
-of one of these algorithms if we use memoization.
+462
+00:23:57,730 --> 00:23:59,980
+But if we add memoization,
+we know that we only
 
-495
-00:23:54,220 --> 00:23:55,840
-Without memoization, this is not true.
+463
+00:23:59,980 --> 00:24:01,640
+solve each sub-problem once.
 
-496
-00:23:55,840 --> 00:23:57,820
-Fibonacci took exponential time.
+464
+00:24:01,640 --> 00:24:03,670
+And so we just need
+to see, for each one,
 
-497
-00:23:57,820 --> 00:23:59,600
-But if we add memoization, we know
+465
+00:24:03,670 --> 00:24:05,500
+how much did it cost
+me to compute it,
 
-498
-00:23:59,600 --> 00:24:01,640
-that we only solve each subproblem once.
+466
+00:24:05,500 --> 00:24:07,360
+assuming all the
+recursion work is free,
 
-499
-00:24:01,640 --> 00:24:03,740
-And so we just need to see, for each one,
+467
+00:24:07,360 --> 00:24:11,178
+because that's already taken
+into account by the summation.
 
-500
-00:24:03,740 --> 00:24:05,580
-how much did it cost me to compute it,
+468
+00:24:11,178 --> 00:24:12,970
+So in particular, this
+summation is at most
 
-501
-00:24:05,580 --> 00:24:07,440
-assuming all the recursion work is free,
+469
+00:24:12,970 --> 00:24:15,730
+the number of sub-problems
+times the time per sub-problem,
 
-502
-00:24:07,440 --> 00:24:11,080
-because that's already taken into account by the summation.
+470
+00:24:15,730 --> 00:24:17,500
+which in this case was order n.
 
-503
-00:24:11,080 --> 00:24:12,860
-So in particular, this summation is, at most,
+471
+00:24:17,500 --> 00:24:20,260
+We could try to apply that
+analysis to merge sort,
 
-504
-00:24:12,880 --> 00:24:16,000
-the number of subproblems times the time per subproblem, which
+472
+00:24:20,260 --> 00:24:23,830
+because after all, this is
+also a recursive algorithm.
 
-505
-00:24:16,000 --> 00:24:17,600
-in this case is order n.
+473
+00:24:23,830 --> 00:24:25,990
+It happens to not
+benefit from memoization.
 
-506
-00:24:17,600 --> 00:24:20,340
-We could try to apply that analysis to merge sort,
+474
+00:24:25,990 --> 00:24:27,520
+But we could throw
+in memoization.
 
-507
-00:24:20,340 --> 00:24:23,920
-because after all, this is also a recursive algorithm.
-
-508
-00:24:23,920 --> 00:24:26,080
-It happens to not benefit from memoization.
-
-509
-00:24:26,080 --> 00:24:27,620
-But we could throw in memoization.
-
-510
-00:24:27,620 --> 00:24:29,320
+475
+00:24:27,520 --> 00:24:29,230
 It wouldn't hurt us.
 
-511
-00:24:29,320 --> 00:24:35,140
-But if you think about the call graph here, which is like s
+476
+00:24:29,230 --> 00:24:31,940
+But if you think about
+the call graph here,
 
-512
-00:24:35,140 --> 00:24:42,720
-of 0 n, which calls s of 0 n over 2, and s of n over 2,
+477
+00:24:31,940 --> 00:24:38,500
+which is like s of 0
+m, which calls s of m--
 
-513
-00:24:42,880 --> 00:24:46,920
-n, and so on, it has the same picture.
+478
+00:24:38,500 --> 00:24:45,610
+0 n over 2 and o of
+n over 2n and so on.
 
-514
-00:24:46,920 --> 00:24:49,760
-But there's actually no common substructure here.
+479
+00:24:45,610 --> 00:24:47,890
+It has the same picture,
+but there's actually
 
-515
-00:24:49,760 --> 00:24:51,620
-You'll never see a repeated subproblem,
+480
+00:24:47,890 --> 00:24:49,660
+no common substructure here.
 
-516
-00:24:51,620 --> 00:24:55,600
-because this range is completely disjoint from this range.
+481
+00:24:49,660 --> 00:24:51,520
+You'll never see a
+repeated sub-problem,
 
-517
-00:24:55,600 --> 00:24:57,060
-But you could throw in memoization
+482
+00:24:51,520 --> 00:24:55,563
+because this range is completely
+disjoined from this range.
 
-518
-00:24:57,060 --> 00:24:59,140
-and try to analyze in the same way and say, well,
+483
+00:24:55,563 --> 00:24:56,980
+But you could throw
+in memoization
 
-519
-00:24:59,140 --> 00:25:01,420
-how many subproblems are there?
+484
+00:24:56,980 --> 00:24:58,397
+and try to analyze
+in the same way
 
-520
-00:25:01,420 --> 00:25:05,400
-Well, it looks like there's n choices for i,
+485
+00:24:58,397 --> 00:25:01,420
+and say, well, how many
+sub-problems are there?
 
-521
-00:25:05,400 --> 00:25:09,580
-and not quite n choices, but in general, it's
+486
+00:25:01,420 --> 00:25:07,570
+It looks like there's n choices
+for i and not quite n choices
 
-522
-00:25:09,580 --> 00:25:11,580
-at most n squared different choices.
+487
+00:25:07,570 --> 00:25:11,600
+but it's at most n
+squared different choices.
 
-523
-00:25:11,580 --> 00:25:12,720
-In fact, it's the triangular number.
+488
+00:25:11,600 --> 00:25:16,755
+In fact, it's the triangular
+number sum of i equals 1 to n
 
-524
-00:25:12,720 --> 00:25:19,260
-The sum of i equals 1 to n of i, different possible choices
+489
+00:25:16,755 --> 00:25:20,290
+of i, different possible
+choices for inj.
 
-525
-00:25:19,260 --> 00:25:20,380
-for i and j.
+490
+00:25:20,290 --> 00:25:24,780
+But this is theta n
+squared sub-problems,
 
-526
-00:25:20,380 --> 00:25:25,200
-But this is theta n squared subproblems,
-
-527
-00:25:25,200 --> 00:25:27,480
+491
+00:25:24,780 --> 00:25:27,530
 which seems not so good.
 
-528
-00:25:27,480 --> 00:25:30,020
-And then how much time are we spending per subproblem?
+492
+00:25:27,530 --> 00:25:29,960
+And then how much time are
+we spending per sub problem?
 
-529
-00:25:30,020 --> 00:25:33,900
-Well, to solve s of ij, we have to merge
+493
+00:25:29,960 --> 00:25:33,850
+Well, to solve s of
+ij, we have to merge
 
-530
-00:25:33,900 --> 00:25:35,220
+494
+00:25:33,850 --> 00:25:35,140
 about that many elements.
 
-531
-00:25:35,220 --> 00:25:36,920
+495
+00:25:35,140 --> 00:25:36,860
 We know merge takes linear time.
 
-532
-00:25:36,920 --> 00:25:41,480
-And so this takes theta j minus i time to evaluate.
+496
+00:25:36,860 --> 00:25:43,420
+And so this takes theta j
+minus i time to evaluate.
 
-533
-00:25:42,720 --> 00:25:47,280
-And so what we'd like to do is sum over all the subproblems
+497
+00:25:43,420 --> 00:25:46,510
+And so what we'd like to
+do is sum over all the sub
 
-534
-00:25:47,280 --> 00:25:48,240
-of j minus i.
+498
+00:25:46,510 --> 00:25:48,160
+problems of j minus i.
 
-535
-00:25:48,240 --> 00:25:51,220
-This is the not triangular number,
+499
+00:25:48,160 --> 00:25:51,130
+This is the not
+triangular number
 
-536
-00:25:51,220 --> 00:25:53,840
-but the tetrahedral number, I guess.
+500
+00:25:51,130 --> 00:25:53,770
+but the tetrahedral
+number, I guess.
 
-537
-00:25:53,840 --> 00:25:57,500
-And so we end up that the running time is at most
+501
+00:25:53,770 --> 00:25:56,080
+And so we end up
+that the running time
 
-538
-00:25:57,500 --> 00:25:58,080
-n cubed.
+502
+00:25:56,080 --> 00:25:58,045
+is, at most, n cubed.
 
-539
-00:26:00,800 --> 00:26:02,100
+503
+00:26:00,730 --> 00:26:02,020
 Great.
 
-540
-00:26:02,100 --> 00:26:06,020
-So it's true that n log n is less than or equal to n cubed,
+504
+00:26:02,020 --> 00:26:05,950
+So it's true that n log n is
+less than or equal to n cubed,
 
-541
-00:26:06,020 --> 00:26:07,740
-but obviously not terribly useful.
+505
+00:26:05,950 --> 00:26:07,620
+but obviously not
+terribly useful.
 
-542
-00:26:07,740 --> 00:26:11,280
-This algorithm, by the way we already know how to analyze it,
+506
+00:26:07,620 --> 00:26:11,200
+This algorithm by the way we
+already know how to analyze it
 
-543
-00:26:11,280 --> 00:26:12,560
-is indeed n log n.
+507
+00:26:11,200 --> 00:26:12,490
+is, indeed, n log n.
 
-544
-00:26:12,560 --> 00:26:17,120
-And the running time turns out to be theta n log n.
+508
+00:26:12,490 --> 00:26:17,060
+And the running time turns
+out to be theta n log n.
 
-545
-00:26:17,120 --> 00:26:20,960
-So sometimes this equation is not what you want to use.
+509
+00:26:17,060 --> 00:26:20,960
+So sometimes this equation
+is not what you want to use.
 
-546
-00:26:20,960 --> 00:26:22,379
+510
+00:26:20,960 --> 00:26:22,277
 But often it's good enough.
 
-547
-00:26:22,379 --> 00:26:25,080
-And especially if you just want to get a polynomial upper bound,
+511
+00:26:22,277 --> 00:26:23,860
+And especially if
+you just want to get
 
-548
-00:26:25,080 --> 00:26:27,300
-and then you can try to optimize it later.
+512
+00:26:23,860 --> 00:26:25,360
+a polynomial upper
+bound, then you
 
-549
-00:26:27,300 --> 00:26:29,020
-This will give you a polynomial upper bound
+513
+00:26:25,360 --> 00:26:27,190
+can try to optimize it later.
 
-550
-00:26:29,020 --> 00:26:31,220
-as long as the number of subproblems is polynomial
+514
+00:26:27,190 --> 00:26:28,750
+This will give you
+a polynomial upper
 
-551
-00:26:31,220 --> 00:26:34,200
-and the time per subproblem is polynomial.
+515
+00:26:28,750 --> 00:26:31,125
+bound as long as the number
+of sub-problems is polynomial
 
-552
-00:26:34,200 --> 00:26:35,899
-And indeed, n cubed is polynomial.
+516
+00:26:31,125 --> 00:26:34,000
+and the time per
+sub-problem is polynomial.
 
-553
-00:26:35,899 --> 00:26:39,620
-It's not a great polynomial, but this is an alternate way
+517
+00:26:34,000 --> 00:26:35,810
+And indeed, n cubed
+is polynomial.
 
-554
-00:26:39,620 --> 00:26:41,120
+518
+00:26:35,810 --> 00:26:39,550
+It's not a great polynomial,
+but this is an alternate way
+
+519
+00:26:39,550 --> 00:26:40,970
 to analyze merge sort.
 
-555
-00:26:41,120 --> 00:26:42,399
-Obviously, don't do this.
+520
+00:26:40,970 --> 00:26:43,000
+Obviously don't do
+this for merge sort.
 
-556
-00:26:42,400 --> 00:26:47,980
-It's not super merge sort, but it illustrates the technique.
+521
+00:26:43,000 --> 00:26:47,586
+But it illustrates
+the technique.
 
-557
-00:26:47,980 --> 00:26:49,360
+522
+00:26:47,586 --> 00:26:49,220
 Good so far?
 
-558
-00:26:49,360 --> 00:26:51,380
+523
+00:26:49,220 --> 00:26:51,230
 Any questions?
 
-559
-00:26:51,380 --> 00:26:52,880
+524
+00:26:51,230 --> 00:26:52,760
 All right.
 
-560
-00:26:52,880 --> 00:26:55,300
+525
+00:26:52,760 --> 00:26:57,680
 Let me remember where we are.
 
-561
-00:26:57,780 --> 00:26:58,280
+526
+00:26:57,680 --> 00:26:58,190
 Cool.
 
-562
-00:26:58,280 --> 00:27:01,620
-So the next thing I'd like to do is show you
+527
+00:26:58,190 --> 00:27:02,420
+So the next thing I'd like to do
+is show you one more algorithm
 
-563
-00:27:01,620 --> 00:27:04,080
-one more algorithm that we've already seen in this class that
+528
+00:27:02,420 --> 00:27:04,640
+that we've already seen in
+this class that fits very
 
-564
-00:27:04,080 --> 00:27:08,080
-fits very nicely into this structure, arguably
+529
+00:27:04,640 --> 00:27:07,430
+nicely into this structure--
 
-565
-00:27:08,080 --> 00:27:09,700
-is a dynamic program.
+530
+00:27:07,430 --> 00:27:09,620
+arguably is a dynamic program--
 
-566
-00:27:09,700 --> 00:27:12,220
-And that is DAG shortest path.
+531
+00:27:09,620 --> 00:27:13,050
+and that is DAG shortest paths.
 
-567
-00:27:12,400 --> 00:27:15,660
-Oh, so just to close the loop here,
+532
+00:27:13,050 --> 00:27:17,210
+So just to close the loop here,
+when I say dynamic programming,
 
-568
-00:27:15,660 --> 00:27:17,540
-when I say dynamic programming, I
+533
+00:27:17,210 --> 00:27:21,980
+I mean recursion
+with memoization.
 
-569
-00:27:17,540 --> 00:27:22,020
-mean recursion with memoization.
+534
+00:27:21,980 --> 00:27:24,110
+I mean, we take--
 
-570
-00:27:22,020 --> 00:27:28,520
-I mean we write a recursive piece of code, which
+535
+00:27:24,110 --> 00:27:28,250
+we write a recursive
+piece of code,
 
-571
-00:27:28,520 --> 00:27:38,200
-is like def f of some args, some subproblem specification.
+536
+00:27:28,250 --> 00:27:32,510
+which is like def
+f of some args,
 
-572
-00:27:38,200 --> 00:27:39,920
-We check is the subproblem.
+537
+00:27:32,510 --> 00:27:38,150
+some sub-problem specification.
 
-573
-00:27:42,400 --> 00:27:52,000
-In the memo table, if so, return memo of subproblem.
+538
+00:27:38,150 --> 00:27:44,870
+We check is the problem
+in the memo table?
 
-574
-00:27:56,560 --> 00:28:01,540
-And otherwise, check if it's a base case
+539
+00:27:44,870 --> 00:27:52,379
+If so, return memo
+of sub-problem.
 
-575
-00:28:01,540 --> 00:28:03,100
-and solve it if it's a base case.
+540
+00:27:56,510 --> 00:28:01,460
+And otherwise check
+if it's a base case
 
-576
-00:28:03,100 --> 00:28:08,880
-And otherwise, write the recurrence,
+541
+00:28:01,460 --> 00:28:03,020
+and solve it if
+it's a base case.
 
-577
-00:28:08,880 --> 00:28:11,360
-recurse via relation.
+542
+00:28:03,020 --> 00:28:09,660
+And otherwise, write
+the recurrence recurse
 
-578
-00:28:12,400 --> 00:28:20,700
-And set the memo table of the subproblem
+543
+00:28:09,660 --> 00:28:11,240
+via relation.
 
-579
-00:28:20,700 --> 00:28:23,620
+544
+00:28:14,720 --> 00:28:20,600
+And set the memo table
+of the sub-problem
+
+545
+00:28:20,600 --> 00:28:23,270
 to be one of those things.
 
-580
-00:28:23,620 --> 00:28:26,560
-So this is the generic dynamic program.
+546
+00:28:23,270 --> 00:28:26,300
+OK, so this is the
+generic dynamic program.
 
-581
-00:28:26,560 --> 00:28:32,160
-And implicitly, I'm writing Fibonacci in that way.
+547
+00:28:26,300 --> 00:28:32,090
+And implicitly, I'm writing
+Fibonacci in that way.
 
-582
-00:28:32,160 --> 00:28:35,460
-And all of the dynamic programs have this implicit structure,
+548
+00:28:32,090 --> 00:28:35,360
+And all of the dynamic programs
+have this implicit structure
 
-583
-00:28:35,460 --> 00:28:38,140
-where I start with a memo table, which is empty.
+549
+00:28:35,360 --> 00:28:41,060
+where I start with a
+memo table which is empty
 
-584
-00:28:40,600 --> 00:28:41,340
-And I open it.
+550
+00:28:41,060 --> 00:28:44,390
+and I always just check
+if I'm in the memo table.
 
-585
-00:28:41,340 --> 00:28:42,300
-And I want to write a code.
-
-586
-00:28:42,300 --> 00:28:44,500
-I always just check if I'm in the memo table.
-
-587
-00:28:44,500 --> 00:28:45,540
+551
+00:28:44,390 --> 00:28:45,470
 If I am, I return it.
 
-588
-00:28:45,540 --> 00:28:50,639
-Otherwise, I compute according to this recursive relation
+552
+00:28:45,470 --> 00:28:50,570
+Otherwise I compute according
+to this recursive relation
 
-589
-00:28:50,639 --> 00:28:55,300
-by recursively calling F. And that's it.
+553
+00:28:50,570 --> 00:28:54,520
+by recursively calling f.
 
-590
-00:28:55,300 --> 00:29:00,520
-So this is every DP algorithm is going to have that structure.
+554
+00:28:54,520 --> 00:28:55,210
+And that's it.
 
-591
-00:29:00,520 --> 00:29:05,200
-And it's just using recursion and memoization together.
+555
+00:28:55,210 --> 00:29:00,450
+So this is every DP algorithm
+is going to have that structure.
 
-592
-00:29:05,200 --> 00:29:07,000
-So now let's apply that technique
+556
+00:29:00,450 --> 00:29:04,860
+And it's just using recursion
+and memoization together.
 
-593
-00:29:07,000 --> 00:29:10,120
-to think about the DAG shortest paths problem.
+557
+00:29:04,860 --> 00:29:06,930
+OK, so now let's
+apply that technique
 
-594
-00:29:10,120 --> 00:29:10,500
-The problem was I give you.
+558
+00:29:06,930 --> 00:29:10,020
+to think about the DAG
+shortest paths problem.
 
-595
-00:29:10,500 --> 00:29:11,000
-DAG shortest paths.
+559
+00:29:10,020 --> 00:29:12,780
+The problem was,
+I give you a DAG.
 
-596
-00:29:11,000 --> 00:29:11,500
-DAG shortest paths.
+560
+00:29:12,780 --> 00:29:15,030
+I give you a source vertex, S--
 
-597
-00:29:11,500 --> 00:29:12,000
-DAG shortest paths.
+561
+00:29:15,030 --> 00:29:16,470
+single source shortest paths.
 
-598
-00:29:12,000 --> 00:29:12,880
-So I give you a DAG.
+562
+00:29:16,470 --> 00:29:20,490
+Compute the shortest path
+weight from S to every vertex.
 
-599
-00:29:12,880 --> 00:29:16,560
-I give you a source vertex, S. Single source shortest paths.
-
-600
-00:29:16,560 --> 00:29:20,560
-Compute the shortest path weight from S to every vertex.
-
-601
-00:29:20,560 --> 00:29:22,440
+563
+00:29:20,490 --> 00:29:22,350
 That's the goal of the problem.
 
-602
-00:29:22,440 --> 00:29:24,840
-And we saw a way to solve that, which is DAG relaxation.
+564
+00:29:22,350 --> 00:29:24,780
+And we saw a way to solve
+that, which is DAG relaxation.
 
-603
-00:29:24,840 --> 00:29:26,660
-I'm going to show you a different way, which
+565
+00:29:24,780 --> 00:29:27,030
+I'm going to show you a
+different way, which turns out
 
-604
-00:29:26,660 --> 00:29:29,920
-turns out to be basically the same, but upside down
+566
+00:29:27,030 --> 00:29:31,350
+to be basically the same, but
+upside down, or flipped left
 
-605
-00:29:29,920 --> 00:29:33,000
-or flipped left to right, depending
+567
+00:29:31,350 --> 00:29:35,650
+right, depending which
+way you direct your edges.
 
-606
-00:29:33,000 --> 00:29:35,700
-which way you direct your edges.
+568
+00:29:35,650 --> 00:29:37,885
+So what are our sub-problems?
 
-607
-00:29:35,700 --> 00:29:38,160
-So what are our subproblems?
+569
+00:29:37,885 --> 00:29:40,260
+Well, here, actually, they're
+kind of spelled out for us.
 
-608
-00:29:38,160 --> 00:29:40,540
-Well, here, actually, they're kind of spelled out for us.
+570
+00:29:40,260 --> 00:29:42,630
+We want to compute delta
+and SV for all these.
 
-609
-00:29:40,540 --> 00:29:41,700
-We want to compute delta of SV.
+571
+00:29:42,630 --> 00:29:47,220
+So that is size of
+these sub-problems.
 
-610
-00:29:42,000 --> 00:29:47,280
-for all v. So that is size of v subproblems.
+572
+00:29:47,220 --> 00:29:51,872
+That turns out to be enough
+for this overall problem.
 
-611
-00:29:47,280 --> 00:29:51,940
-That turns out to be enough for this overall problem.
+573
+00:29:51,872 --> 00:29:53,580
+And the original
+problem we want to solve
 
-612
-00:29:51,940 --> 00:29:53,660
-And the original problem we want to solve
+574
+00:29:53,580 --> 00:29:55,200
+is all of the sub-problems.
 
-613
-00:29:53,660 --> 00:29:55,280
-is all of the subproblems.
+575
+00:29:55,200 --> 00:29:57,000
+We solve all the
+sub-problems, we're done.
 
-614
-00:29:55,280 --> 00:29:57,080
-We solve all the subproblems, we're done.
+576
+00:29:57,000 --> 00:29:59,001
+And then we have--
 
-615
-00:29:57,080 --> 00:30:00,760
-And then we have, I think we wrote this at some point
+577
+00:29:59,001 --> 00:30:02,100
+I think we wrote this at
+some point during the DAG
 
-616
-00:30:00,760 --> 00:30:03,720
-during the DAG shortest paths lecture,
+578
+00:30:02,100 --> 00:30:03,730
+shortest paths lecture--
 
-617
-00:30:03,720 --> 00:30:07,520
-we have a recursive relation saying that the shortest way
+579
+00:30:03,730 --> 00:30:05,610
+we have a recursive
+relation saying
 
-618
-00:30:07,520 --> 00:30:12,500
-to get from s to v is the minimum of the shortest path
+580
+00:30:05,610 --> 00:30:09,150
+that the shortest way
+to get from s to v
 
-619
-00:30:12,500 --> 00:30:16,300
-to get to some vertex u plus the weight of the edge from u to v.
+581
+00:30:09,150 --> 00:30:12,420
+is the minimum of
+the shortest path
 
-620
-00:30:16,300 --> 00:30:17,000
+582
+00:30:12,420 --> 00:30:16,230
+to get to some vertex u plus the
+weight of the edge from u to v.
+
+583
+00:30:16,230 --> 00:30:16,920
 Why?
 
-621
-00:30:17,000 --> 00:30:21,240
-Because if we look at a vertex v, unless we started there,
+584
+00:30:16,920 --> 00:30:21,180
+Because if we look at a vertex
+v, unless we started there,
 
-622
-00:30:21,240 --> 00:30:23,420
+585
+00:30:21,180 --> 00:30:23,250
 we came from somewhere.
 
-623
-00:30:23,420 --> 00:30:27,800
-And so we can consider all of the possible choices
+586
+00:30:23,250 --> 00:30:27,720
+And so we can consider all
+of the possible choices
 
-624
-00:30:27,800 --> 00:30:30,120
+587
+00:30:27,720 --> 00:30:30,030
 for the previous vertex u.
 
-625
-00:30:30,120 --> 00:30:33,040
-And if you start at s and get to v,
+588
+00:30:30,030 --> 00:30:32,940
+And if you start
+at s and get to v,
 
-626
-00:30:33,040 --> 00:30:35,080
+589
+00:30:32,940 --> 00:30:34,990
 you must go through one of them.
 
-627
-00:30:35,080 --> 00:30:37,100
-And so this is finding the best way
+590
+00:30:34,990 --> 00:30:39,317
+And so this is finding the best
+way among all the choices of u.
 
-628
-00:30:37,100 --> 00:30:37,500
-among all of the subproblems.
+591
+00:30:39,317 --> 00:30:40,650
+What's the best way to get to u?
 
-629
-00:30:37,500 --> 00:30:40,720
-So all the choices of u, what's the best way to get to u,
+592
+00:30:40,650 --> 00:30:44,400
+And then take the edge from
+u to v for all edges uv.
 
-630
-00:30:40,720 --> 00:30:44,500
-and then take the edge from u to v for all edges uv.
-
-631
-00:30:44,500 --> 00:30:46,760
+593
+00:30:44,400 --> 00:30:46,680
 And this is adjacency minus.
 
-632
-00:30:46,760 --> 00:30:48,500
+594
+00:30:46,680 --> 00:30:48,420
 We don't usually think of that.
 
-633
-00:30:48,500 --> 00:30:51,040
-Usually we look at adjacency plus, the outgoing edges.
+595
+00:30:48,420 --> 00:30:51,040
+Usually we look at adjacency
+plus the outgoing edges.
 
-634
-00:30:51,040 --> 00:30:53,300
+596
+00:30:51,040 --> 00:30:52,890
 This is the incoming edges.
 
-635
-00:30:53,300 --> 00:30:58,900
-And so uv is an incoming edge into v.
+597
+00:30:52,890 --> 00:30:55,650
+And so u is an incoming--
 
-636
-00:30:58,900 --> 00:31:00,900
-If we take that minimum, and of course,
+598
+00:30:55,650 --> 00:30:59,940
+uv is an incoming edge into v.
+OK, if we take that minimum--
 
-637
-00:31:00,900 --> 00:31:03,320
-it's possible there is no way to get to v.
+599
+00:30:59,940 --> 00:31:03,240
+and of course, possible
+there is no way to get to v.
 
-638
-00:31:03,320 --> 00:31:06,080
-And so I'll also throw infinity into this set.
+600
+00:31:03,240 --> 00:31:06,000
+And so I'll also throw
+infinity into the set.
 
-639
-00:31:06,080 --> 00:31:07,280
+601
+00:31:06,000 --> 00:31:07,200
 Take the min of that set.
 
-640
-00:31:07,280 --> 00:31:10,879
-That will give me the shortest pathway in an acyclic graph
+602
+00:31:07,200 --> 00:31:09,490
+That will give me
+the shortest pathway
 
-641
-00:31:10,879 --> 00:31:12,639
-from s to v. And great.
+603
+00:31:09,490 --> 00:31:13,740
+in an acyclic graph from s to
+v. And great, this is recursive.
 
-642
-00:31:12,639 --> 00:31:13,800
-This is recursive.
+604
+00:31:13,740 --> 00:31:14,970
+This was a sub problem.
 
-643
-00:31:13,800 --> 00:31:15,040
-This was a subproblem.
+605
+00:31:14,970 --> 00:31:19,613
+These are sub problems
+which are smaller, I guess.
 
-644
-00:31:15,040 --> 00:31:19,700
-These are subproblems which are smaller, I guess.
+606
+00:31:19,613 --> 00:31:21,030
+There's no clear
+notion of smaller
 
-645
-00:31:19,700 --> 00:31:22,639
-There's no clear notion of smaller here,
+607
+00:31:21,030 --> 00:31:25,410
+here, except we already know
+the clear notion of smaller
 
-646
-00:31:22,639 --> 00:31:25,500
-except we already know the clear notion of smaller
+608
+00:31:25,410 --> 00:31:30,608
+is the topological
+order of our DAG.
 
-647
-00:31:25,500 --> 00:31:30,700
-is the topological order of our DAG.
+609
+00:31:30,608 --> 00:31:32,150
+Because our graph
+is acyclic, we know
 
-648
-00:31:30,700 --> 00:31:32,240
-Because our graph is acyclic, we know
-
-649
-00:31:32,240 --> 00:31:33,360
+610
+00:31:32,150 --> 00:31:33,275
 it has a topological order.
 
-650
-00:31:33,360 --> 00:31:36,440
-We know how to compute it with DFS.
+611
+00:31:33,275 --> 00:31:36,380
+We know how to
+compute it with DFS.
 
-651
-00:31:36,440 --> 00:31:37,080
-And so that guarantees that we're going to get to v.
+612
+00:31:36,380 --> 00:31:39,680
+And so that guarantees
+there's a topological order
 
-652
-00:31:37,080 --> 00:31:37,120
-And so we're going to get to v.
+613
+00:31:39,680 --> 00:31:41,850
+to compute these problems.
 
-653
-00:31:37,120 --> 00:31:37,160
-And so we're going to get to v.
+614
+00:31:41,850 --> 00:31:46,880
+And in fact, the
+relationship between problems
 
-654
-00:31:37,160 --> 00:31:37,260
-And so we're going to get to v.
+615
+00:31:46,880 --> 00:31:50,810
+is exactly the given
+graph, G. In order
 
-655
-00:31:37,280 --> 00:31:38,639
-And so we're going to get to v. And in that guarantees,
+616
+00:31:50,810 --> 00:31:54,290
+to compute the shortest
+pathway from s to v,
 
-656
-00:31:38,639 --> 00:31:41,940
-there is a topological order to compute these problems.
+617
+00:31:54,290 --> 00:31:56,180
+I need to know the
+shortest pathway from s
 
-657
-00:31:41,940 --> 00:31:47,080
-And in fact, the relationship between problems
+618
+00:31:56,180 --> 00:31:58,610
+to all of the incoming
+vertices to v.
 
-658
-00:31:47,080 --> 00:31:50,560
-is exactly the given graph g.
+619
+00:31:58,610 --> 00:32:02,210
+And so this is I guess
+in the call graph,
 
-659
-00:31:50,560 --> 00:31:54,480
-In order to compute the shortest path weight from s to v,
+620
+00:32:02,210 --> 00:32:07,670
+this vertex calls this vertex,
+but direct the edge this way
 
-660
-00:31:54,480 --> 00:31:56,680
-I need to know the shortest path weight from s to all
+621
+00:32:07,670 --> 00:32:11,900
+to say that this
+vertex requires--
 
-661
-00:31:56,680 --> 00:31:58,700
-of the incoming vertices to v.
+622
+00:32:11,900 --> 00:32:14,840
+this vertex needs to be
+computed before this one.
 
-662
-00:31:58,700 --> 00:32:02,260
-And so this is, I guess, in the call graph,
+623
+00:32:14,840 --> 00:32:18,780
+And so then I can complete
+them in a topological order.
 
-663
-00:32:02,260 --> 00:32:05,680
-this vertex calls this vertex.
+624
+00:32:18,780 --> 00:32:22,770
+OK, we have a base case,
+which is delta of ss equals 0.
 
-664
-00:32:05,680 --> 00:32:07,160
-But I'll direct the edge.
+625
+00:32:22,770 --> 00:32:26,910
+And the running time is,
+again, we can use this formula
 
-665
-00:32:07,160 --> 00:32:11,980
-I'll direct the edge this way to say that this vertex requires
+626
+00:32:26,910 --> 00:32:29,910
+and say, let's just sum over
+all the sub problems of the non
 
-666
-00:32:11,980 --> 00:32:14,920
-this vertex needs to be computed before this one.
+627
+00:32:29,910 --> 00:32:32,340
+recursive work in our
+recurrence relation
 
-667
-00:32:14,920 --> 00:32:19,480
-And so then I can compute them in a topological order.
+628
+00:32:32,340 --> 00:32:34,710
+and so it's computing this min.
 
-668
-00:32:19,480 --> 00:32:22,840
-We have a base case, which is delta of ss equals 0.
+629
+00:32:34,710 --> 00:32:38,640
+If I gave you these
+deltas for free
 
-669
-00:32:22,840 --> 00:32:26,980
-And the running time is, again, we can use this formula
+630
+00:32:38,640 --> 00:32:41,640
+and I gave you these weights,
+which we know from our weight
 
-670
-00:32:26,980 --> 00:32:29,280
-and say, let's just sum over all the subproblems
+631
+00:32:41,640 --> 00:32:44,430
+data structure, how long does
+it take to compute this min?
 
-671
-00:32:29,280 --> 00:32:32,400
-of the non-recursive work in our recurrence relation.
+632
+00:32:44,430 --> 00:32:46,320
+Well, however many
+things there are, however
 
-672
-00:32:32,400 --> 00:32:34,780
-And so it's computing this min.
+633
+00:32:46,320 --> 00:32:48,480
+many numbers we're
+minning, which
 
-673
-00:32:34,780 --> 00:32:37,040
-If I gave you these delta of ss equals 0,
+634
+00:32:48,480 --> 00:32:52,500
+is the size of the incoming
+adjacency list plus 1
 
-674
-00:32:37,040 --> 00:32:39,800
-and I gave you these deltas for free,
+635
+00:32:52,500 --> 00:32:54,430
+for that infinity.
 
-675
-00:32:39,800 --> 00:32:42,620
-and I gave you these weights, which we know from our weight
+636
+00:32:54,430 --> 00:32:57,450
+And so if you compute this
+sum, sum of incoming edges
 
-676
-00:32:42,620 --> 00:32:45,420
-data structure, how long does it take to compute this min?
+637
+00:32:57,450 --> 00:33:00,150
+to every vertex,
+that's all the edges.
 
-677
-00:32:45,420 --> 00:32:47,159
-Well, however many things there are,
-
-678
-00:32:47,159 --> 00:32:49,360
-how many numbers we're minning, which
-
-679
-00:32:49,360 --> 00:32:52,860
-is the size of the incoming adjacency list,
-
-680
-00:32:52,860 --> 00:32:55,420
-plus 1 for that infinity.
-
-681
-00:32:55,420 --> 00:32:58,460
-And so if you compute this sum, sum of incoming edges
-
-682
-00:32:58,460 --> 00:33:01,159
-to every vertex, that's all the edges.
-
-683
-00:33:01,159 --> 00:33:03,920
+638
+00:33:00,150 --> 00:33:03,050
 So this is v plus e.
 
-684
-00:33:03,920 --> 00:33:04,420
-OK?
+639
+00:33:03,050 --> 00:33:09,332
+So in fact, this algorithm
+is morally the same algorithm
 
-685
-00:33:04,420 --> 00:33:07,040
-So in fact, this algorithm, which
+640
+00:33:09,332 --> 00:33:11,290
+as the one that we saw
+on the DAG shortest path
 
-686
-00:33:07,040 --> 00:33:10,020
-is morally the same algorithm as the one
+641
+00:33:11,290 --> 00:33:18,070
+lecture, which was compute a
+topological order and process
 
-687
-00:33:10,020 --> 00:33:12,320
-that we saw in the DAG shortest path lecture, which
+642
+00:33:18,070 --> 00:33:23,840
+vertices in that order and relax
+edges going out from vertices.
 
-688
-00:33:12,320 --> 00:33:18,680
-was compute a topological order and process vertices
+643
+00:33:23,840 --> 00:33:26,860
+So here-- so in
+that algorithm, we
 
-689
-00:33:18,680 --> 00:33:23,800
-in that order and relax edges going out from vertices.
+644
+00:33:26,860 --> 00:33:30,310
+would have tried to relax this
+edge if there was a better
 
-690
-00:33:23,800 --> 00:33:26,960
-So here, so in that algorithm, we
+645
+00:33:30,310 --> 00:33:32,170
+path to v. And the
+first one certainly
 
-691
-00:33:26,960 --> 00:33:29,120
-would have tried to relax this edge
+646
+00:33:32,170 --> 00:33:33,560
+is better than infinity.
 
-692
-00:33:29,120 --> 00:33:31,340
-if there was a better path to v.
+647
+00:33:33,560 --> 00:33:36,850
+So the first one
+we relax indeed.
 
-693
-00:33:31,340 --> 00:33:33,659
-The first one certainly is better than infinity.
+648
+00:33:36,850 --> 00:33:39,910
+The next edge, if this gave
+a better path from s to v,
 
-694
-00:33:33,659 --> 00:33:36,840
-So the first one, we relax indeed.
+649
+00:33:39,910 --> 00:33:42,400
+then we would relax that
+edge and update the way here
 
-695
-00:33:36,840 --> 00:33:40,000
-Now the next edge, if this gave a better path from s to v,
-
-696
-00:33:40,000 --> 00:33:42,520
-then we would relax that edge and update the weight here
-
-697
-00:33:42,520 --> 00:33:43,740
+650
+00:33:42,400 --> 00:33:43,660
 and do the same here.
 
-698
-00:33:43,740 --> 00:33:46,959
-In the end, we're just computing this min in the relaxation
+651
+00:33:43,660 --> 00:33:46,870
+In the end, we're just computing
+this min in the relaxation
 
-699
-00:33:46,959 --> 00:33:48,580
-algorithm, but doing it step by step.
+652
+00:33:46,870 --> 00:33:48,490
+algorithm but doing
+it step by step.
 
-700
-00:33:48,580 --> 00:33:52,480
-In the relaxation algorithm, DAG relaxation,
+653
+00:33:48,490 --> 00:33:51,550
+In the relaxation
+algorithm, DAG relaxation,
 
-701
-00:33:52,480 --> 00:33:58,899
-for each incoming edge to v, we update d of v if it's better.
+654
+00:33:51,550 --> 00:33:58,920
+for each incoming edge to v, we
+update d of e if it's better.
 
-702
-00:33:58,899 --> 00:34:02,080
-And so if you repeatedly update if you're better,
+655
+00:33:58,920 --> 00:34:02,000
+And so if you repeatedly
+update if you're better,
 
-703
-00:34:02,080 --> 00:34:04,280
+656
+00:34:02,000 --> 00:34:04,390
 that ends up computing a min.
 
-704
-00:34:04,280 --> 00:34:04,780
-OK?
+657
+00:34:04,390 --> 00:34:06,430
+OK, so this is
+the same algorithm
 
-705
-00:34:04,780 --> 00:34:06,820
-So this is the same algorithm, just kind
+658
+00:34:06,430 --> 00:34:08,980
+just kind of flipped backwards.
 
-706
-00:34:06,840 --> 00:34:09,060
-of flipped backwards.
+659
+00:34:08,980 --> 00:34:11,199
+A funny thing,
+although we wrote down
 
-707
-00:34:09,060 --> 00:34:11,279
-A funny thing, although we wrote down
+660
+00:34:11,199 --> 00:34:15,219
+the topological order
+of the sub problem graph
 
-708
-00:34:11,279 --> 00:34:15,600
-the topological order of the subproblem graph here
+661
+00:34:15,219 --> 00:34:16,870
+here is the
+topological order of g,
 
-709
-00:34:15,600 --> 00:34:19,960
-is the topological order of g, because the subproblem graph is
+662
+00:34:16,870 --> 00:34:22,030
+because the
+sub-problem graph is g,
 
-710
-00:34:19,960 --> 00:34:24,719
-g, the algorithm doesn't actually have to compute one.
+663
+00:34:22,030 --> 00:34:24,639
+the algorithm doesn't
+actually have to compute one.
 
-711
-00:34:24,719 --> 00:34:27,199
-It's doing it automatically for free.
+664
+00:34:24,639 --> 00:34:27,010
+It's doing it
+automatically for free.
 
-712
-00:34:27,199 --> 00:34:32,299
-If you think about this algorithm, generic dp
+665
+00:34:27,010 --> 00:34:31,000
+If you think about
+this algorithm,
 
-713
-00:34:32,299 --> 00:34:35,659
-algorithm, which is check whether we're in our memo
+666
+00:34:31,000 --> 00:34:34,639
+generic dp algorithm,
+which is check
 
-714
-00:34:35,659 --> 00:34:36,159
-table.
+667
+00:34:34,639 --> 00:34:35,889
+whether we're in a memo table.
 
-715
-00:34:36,159 --> 00:34:36,580
+668
+00:34:35,889 --> 00:34:36,969
 If so, return.
 
-716
-00:34:36,580 --> 00:34:40,900
-Otherwise, recurse, or base case.
+669
+00:34:36,969 --> 00:34:40,810
+Otherwise, recurse,
+or base case.
 
-717
-00:34:40,900 --> 00:34:43,299
-This actually is a depth-first search
+670
+00:34:40,810 --> 00:34:43,210
+This actually is a
+depth-first search
 
-718
-00:34:43,299 --> 00:34:45,460
-through the subproblem graph, technically
+671
+00:34:43,210 --> 00:34:46,929
+through the sub-problem graph--
+technically through the reverse
 
-719
-00:34:45,460 --> 00:34:48,460
-through the reverse of the subproblem graph.
+672
+00:34:46,929 --> 00:34:48,370
+of the sub-problem graph.
 
-720
-00:34:48,460 --> 00:34:58,420
-If I draw an edge, so from small to big,
+673
+00:34:48,370 --> 00:34:51,429
+If I draw an edge--
 
-721
-00:34:58,420 --> 00:35:02,140
-so I'm just saying I orient the edges from my smaller
+674
+00:34:51,429 --> 00:34:58,350
+so from small to big--
 
-722
-00:35:02,140 --> 00:35:04,380
-subproblems to the ones that need it,
+675
+00:34:58,350 --> 00:35:01,950
+so I'm just saying, I orient
+the edges from my smaller
 
-723
-00:35:04,380 --> 00:35:05,880
-then I'm actually depth-first searching back
+676
+00:35:01,950 --> 00:35:04,320
+sub-problems to the
+ones that need it--
 
-724
-00:35:05,880 --> 00:35:06,380
-to the problem.
+677
+00:35:04,320 --> 00:35:06,840
+then I'm actually depth-first
+searching backwards
 
-725
-00:35:06,380 --> 00:35:06,580
-OK?
+678
+00:35:06,840 --> 00:35:10,470
+in this graph because the
+bigger problem calls the smaller
 
-726
-00:35:06,580 --> 00:35:08,580
-So I'm going to do a little bit of a back-and-forth
+679
+00:35:10,470 --> 00:35:12,240
+problem.
 
-727
-00:35:08,580 --> 00:35:11,200
-in this graph, because the bigger problem calls
+680
+00:35:12,240 --> 00:35:16,110
+And the memo table is serving as
+the "have I visited this vertex
 
-728
-00:35:11,200 --> 00:35:13,540
-the smaller problem.
+681
+00:35:16,110 --> 00:35:18,270
+already" check in DFS.
 
-729
-00:35:13,540 --> 00:35:16,900
-And the memo table is serving as the have I visited
+682
+00:35:18,270 --> 00:35:20,460
+So this is actually
+a DFS algorithm.
 
-730
-00:35:16,900 --> 00:35:19,720
-this vertex already check in DFS.
+683
+00:35:20,460 --> 00:35:24,840
+Plus we're doing some
+computation to actually solve
 
-731
-00:35:19,720 --> 00:35:21,880
-So this is actually a DFS algorithm,
+684
+00:35:24,840 --> 00:35:27,000
+the sub-problems we care about.
 
-732
-00:35:21,880 --> 00:35:25,000
-plus we're doing some computation
+685
+00:35:27,000 --> 00:35:29,820
+So implicit in this
+algorithm, we are doing a DFS,
 
-733
-00:35:25,000 --> 00:35:28,340
-to actually solve the subproblems we care about.
+686
+00:35:29,820 --> 00:35:32,430
+and at the same time, we're
+doing this shortest path
 
-734
-00:35:28,340 --> 00:35:31,180
-So implicit in this algorithm, we are doing a DFS.
+687
+00:35:32,430 --> 00:35:37,720
+computation in the finishing
+order of that DFS traversal
 
-735
-00:35:31,180 --> 00:35:33,940
-And at the same time, we're doing this shortest path
+688
+00:35:37,720 --> 00:35:39,220
+because all the
+edges are backwards.
 
-736
-00:35:33,940 --> 00:35:35,200
-computation.
+689
+00:35:39,220 --> 00:35:41,410
+This is the same as the
+reverse finishing order
 
-737
-00:35:35,200 --> 00:35:35,700
-OK?
+690
+00:35:41,410 --> 00:35:42,560
+if the graph is forwards.
 
-738
-00:35:35,700 --> 00:35:38,080
-So this is the finishing order of that DFS traversal.
+691
+00:35:42,560 --> 00:35:46,320
+So in the end, we're
+computing a topological order
 
-739
-00:35:38,080 --> 00:35:39,500
-Because all the edges are backwards,
+692
+00:35:46,320 --> 00:35:49,590
+because dynamic
+programming includes
 
-740
-00:35:39,500 --> 00:35:41,740
-this is the same as the reverse finishing order
+693
+00:35:49,590 --> 00:35:52,440
+in it depth first search.
 
-741
-00:35:41,740 --> 00:35:42,819
-if the graph is forward.
+694
+00:35:52,440 --> 00:35:54,540
+A lot of words.
 
-742
-00:35:42,819 --> 00:35:46,580
-So in the end, we're computing a topological order
+695
+00:35:54,540 --> 00:35:57,900
+But it's kind of cool
+that this framework just
 
-743
-00:35:46,580 --> 00:35:51,399
-because dynamic programming includes in it depth first
+696
+00:35:57,900 --> 00:36:02,070
+solves DAG shortest
+paths without much work.
 
-744
-00:35:51,399 --> 00:35:51,899
-search.
+697
+00:36:02,070 --> 00:36:04,050
+I mean, we did a lot of
+work in shortest paths
 
-745
-00:35:51,899 --> 00:35:54,720
-Whew, a lot of words.
+698
+00:36:04,050 --> 00:36:05,950
+to prove that this
+relation is true.
 
-746
-00:35:54,720 --> 00:35:58,140
-But it's kind of cool that this framework just
+699
+00:36:05,950 --> 00:36:08,340
+Once you know it's
+true, the algorithm part
 
-747
-00:35:58,140 --> 00:36:02,399
-solves DAG shortest paths without much work.
-
-748
-00:36:02,399 --> 00:36:04,319
-I mean, we did a lot of work in shortest paths
-
-749
-00:36:04,319 --> 00:36:05,500
-to prove that this relation is true.
-
-750
-00:36:05,500 --> 00:36:08,420
-But once you know it's true, the algorithm part
-
-751
-00:36:08,420 --> 00:36:11,400
+700
+00:36:08,340 --> 00:36:11,280
 is pretty much free.
 
-752
-00:36:11,400 --> 00:36:16,060
-You just write down sort bot, and you're done.
+701
+00:36:11,280 --> 00:36:15,900
+You just write down
+SRTBOT and you're done.
 
-753
-00:36:16,060 --> 00:36:18,560
+702
+00:36:15,900 --> 00:36:18,420
 OK.
 
-754
-00:36:18,560 --> 00:36:24,780
-This brings us to, in general, at this point,
+703
+00:36:18,420 --> 00:36:24,100
+This brings us to in general--
 
-755
-00:36:24,780 --> 00:36:27,320
-we have seen two examples of dynamic programming.
+704
+00:36:24,100 --> 00:36:26,110
+at this point we have
+seen two examples
 
-756
-00:36:27,320 --> 00:36:28,900
-I guess technically merge sort you
+705
+00:36:26,110 --> 00:36:27,190
+of dynamic programming.
 
-757
-00:36:28,900 --> 00:36:30,200
-could think of as a dynamic program,
+706
+00:36:27,190 --> 00:36:28,630
+I guess technically
+merge sort you
 
-758
-00:36:30,200 --> 00:36:31,560
-but it doesn't actually reuse anything.
+707
+00:36:28,630 --> 00:36:30,130
+could think of as
+a dynamic program,
 
-759
-00:36:31,560 --> 00:36:32,760
+708
+00:36:30,130 --> 00:36:31,580
+but it doesn't actually
+reuse anything.
+
+709
+00:36:31,580 --> 00:36:32,590
 So it's not interesting.
 
-760
-00:36:32,760 --> 00:36:34,740
-And indeed, that gave us a really bad bound.
+710
+00:36:32,590 --> 00:36:34,640
+And indeed, that gave
+us a really bad bound.
 
-761
-00:36:34,740 --> 00:36:37,299
-But we've definitely seen DAG shortest paths and Fibonacci
+711
+00:36:34,640 --> 00:36:37,210
+We've definitely seen DAG
+shortest paths and Fibonacci
 
-762
-00:36:37,299 --> 00:36:39,640
-numbers as two interesting examples.
+712
+00:36:37,210 --> 00:36:39,460
+numbers as two
+interesting examples.
 
-763
-00:36:39,640 --> 00:36:42,359
-And what the next remainder of this lecture
+713
+00:36:39,460 --> 00:36:43,090
+And what the next remainder of
+this lecture and the next three
 
-764
-00:36:42,359 --> 00:36:44,779
-and the next three lectures are going to be about
+714
+00:36:43,090 --> 00:36:46,330
+lectures are going to be about
+is more and more examples
 
-765
-00:36:44,779 --> 00:36:48,180
-is more and more examples of dynamic programming
+715
+00:36:46,330 --> 00:36:48,580
+of dynamic programming
+and how you
 
-766
-00:36:48,180 --> 00:36:51,459
-and how you can use it to solve increasingly general problems.
+716
+00:36:48,580 --> 00:36:51,280
+can use it to solve
+increasingly general problems.
 
-767
-00:36:51,459 --> 00:36:53,839
-So far, we've just solved an easy problem and a problem
+717
+00:36:51,280 --> 00:36:53,740
+So far, we've just solved an
+easy problem and a problem
 
-768
-00:36:53,839 --> 00:36:55,240
+718
+00:36:53,740 --> 00:36:55,220
 we already knew how to solve.
 
-769
-00:36:55,240 --> 00:37:02,839
-Let's go to a new problem, which is bowling.
+719
+00:36:55,220 --> 00:37:02,680
+Let's go to a new
+problem, which is bowling.
 
-770
-00:37:02,839 --> 00:37:04,180
+720
+00:37:02,680 --> 00:37:04,290
 Bowling is popular in Boston.
 
-771
-00:37:04,740 --> 00:37:12,100
-Boston likes to play candle pin bowling, which is a bit unusual.
+721
+00:37:06,940 --> 00:37:10,390
+Boston likes to play
+candlepin bowling, which
 
-772
-00:37:12,100 --> 00:37:15,779
-Today, we're going to play an even more unusual bowling game,
+722
+00:37:10,390 --> 00:37:12,010
+is a bit unusual.
 
-773
-00:37:15,779 --> 00:37:20,299
-one that I made up based on a bowling game that Henry
+723
+00:37:12,010 --> 00:37:15,070
+Today we're going to play
+an even more unusual bowling
 
-774
-00:37:20,299 --> 00:37:22,859
-Doudny made up in 1908.
+724
+00:37:15,070 --> 00:37:19,120
+game, one that I made up
+based on a bowling game
 
-775
-00:37:22,859 --> 00:37:26,259
-So ancient bowling, you might call it.
+725
+00:37:19,120 --> 00:37:22,720
+that Henry [INAUDIBLE]
+made up in 1908.
 
-776
-00:37:26,259 --> 00:37:29,140
-Or I think linear bowling is what I might call it.
+726
+00:37:22,720 --> 00:37:26,110
+So ancient bowling,
+I'll call it,
 
-777
-00:37:29,140 --> 00:37:32,060
+727
+00:37:26,110 --> 00:37:29,020
+or I think linear bowling
+is what I might call it.
+
+728
+00:37:29,020 --> 00:37:31,930
 I'll just call it bowling here.
 
-778
-00:37:32,060 --> 00:37:34,339
-And now I'm going to attempt to draw a bowling pin.
+729
+00:37:31,930 --> 00:37:34,560
+And now I'm going to attempt
+to draw a bowling pin.
 
-779
-00:37:34,339 --> 00:37:34,740
-Not a bowling pin.
-
-780
-00:37:34,740 --> 00:37:37,080
+730
+00:37:34,560 --> 00:37:36,930
 Not bad.
 
-781
-00:37:37,080 --> 00:37:39,520
-That might get progressively worse.
+731
+00:37:36,930 --> 00:37:39,450
+They might get
+progressively worse.
 
-782
-00:37:39,520 --> 00:37:42,339
-So imagine n identical bowling pins.
+732
+00:37:39,450 --> 00:37:42,270
+So imagine n identical
+bowling pins.
 
-783
-00:37:42,339 --> 00:37:44,259
-Please pretend these are identical.
+733
+00:37:42,270 --> 00:37:44,070
+Please pretend
+these are identical.
 
-784
-00:37:44,259 --> 00:37:49,100
-And I have a ball, which is approximately the same size
+734
+00:37:44,070 --> 00:37:49,020
+And I have a ball which is
+approximately the same size
 
-785
-00:37:49,100 --> 00:37:50,180
+735
+00:37:49,020 --> 00:37:50,070
 as a bowling pin.
 
-786
-00:37:50,180 --> 00:37:52,419
-These bowling pins are pretty close together.
+736
+00:37:50,070 --> 00:37:52,320
+These bowling pins are
+pretty close together.
 
-787
-00:37:52,419 --> 00:37:54,879
-I should have left a little gap here.
+737
+00:37:52,320 --> 00:37:54,720
+I should have left
+a little gap here.
 
-788
-00:37:54,879 --> 00:37:57,399
-And you are a really good bowler.
+738
+00:37:54,720 --> 00:37:57,300
+And you are a
+really good bowler.
 
-789
-00:37:57,399 --> 00:38:00,939
-Now, unfortunately, these bowling pins are on a line.
+739
+00:37:57,300 --> 00:38:00,810
+Now, unfortunately, these
+bowling pins are on a line.
 
-790
-00:38:00,939 --> 00:38:03,939
-And you're bowling from way down at infinity.
+740
+00:38:00,810 --> 00:38:03,910
+And you're bowling from
+way down at infinity.
 
-791
-00:38:04,740 --> 00:38:09,680
-So when you bowl, you can only hit one pin or two pins,
+741
+00:38:03,910 --> 00:38:08,850
+So when you bowl, you
+can only hit one pin
 
-792
-00:38:09,680 --> 00:38:10,620
-or zero pins.
+742
+00:38:08,850 --> 00:38:10,530
+or two pins or zero pins.
 
-793
-00:38:10,620 --> 00:38:13,060
-But probably you want to hit some pins.
+743
+00:38:10,530 --> 00:38:12,960
+But probably you want
+to hit some pins.
 
-794
-00:38:13,060 --> 00:38:17,140
-So if you bowl straight at a pin, you will just hit that one pin.
+744
+00:38:12,960 --> 00:38:14,970
+So if you bowl
+straight out of pin,
 
-795
-00:38:17,140 --> 00:38:20,839
-And if you bowl in the middle between two pins,
+745
+00:38:14,970 --> 00:38:16,980
+you will just hit that one pin.
 
-796
-00:38:20,839 --> 00:38:26,200
+746
+00:38:16,980 --> 00:38:20,700
+And if you bowl in the
+middle between two pins,
+
+747
+00:38:20,700 --> 00:38:22,410
+you will knock down--
+
+748
+00:38:22,410 --> 00:38:23,730
+that's a ball, sorry--
+
+749
+00:38:23,730 --> 00:38:26,010
 you will knock down two pins.
 
-797
-00:38:26,200 --> 00:38:31,040
-This is your model of bowling, model of computation.
+750
+00:38:26,010 --> 00:38:30,870
+And this is your model of
+bowling, model of computation.
 
-798
-00:38:31,040 --> 00:38:34,120
-Now, what makes this interesting is that the pins have values.
+751
+00:38:30,870 --> 00:38:36,060
+Now, what makes this interesting
+is that the pins have values.
 
-799
-00:38:34,120 --> 00:38:39,960
-Pin i has value vi.
+752
+00:38:36,060 --> 00:38:39,900
+Pin i has value--
 
-800
-00:38:39,960 --> 00:38:42,799
-This is obviously a toy problem.
+753
+00:38:39,900 --> 00:38:44,340
+this is obviously a toy
+problem, though this problem--
 
-801
-00:38:42,799 --> 00:38:47,660
-Though this problem, this type of bowling, does go back to 1908.
+754
+00:38:44,340 --> 00:38:47,580
+this type of bowling
+does go back to 1908,
 
-802
-00:38:47,660 --> 00:38:50,620
-It was also a toy problem in that setting.
+755
+00:38:47,580 --> 00:38:50,530
+it was also a toy
+problem in that setting.
 
-803
-00:38:50,620 --> 00:38:55,680
-So each of these bowling pins has some number on it.
+756
+00:38:50,530 --> 00:38:55,590
+So each of these bowling
+pins has some number on it,
 
-804
-00:38:55,680 --> 00:39:00,620
-Let's say 199.
+757
+00:38:55,590 --> 00:38:57,540
+let's say 1, 9, 9--
 
-805
-00:39:00,620 --> 00:39:03,560
-Let me do a slightly more interesting example, maybe
+758
+00:39:01,407 --> 00:39:03,240
+I'll do a slightly more
+interesting example,
 
-806
-00:39:03,560 --> 00:39:03,720
-another 1.
+759
+00:39:03,240 --> 00:39:11,130
+maybe another one here and a
+2 and a 5 and a 5, something
 
-807
-00:39:03,720 --> 00:39:05,879
-Here.
+760
+00:39:11,130 --> 00:39:13,420
+like this.
 
-808
-00:39:05,879 --> 00:39:11,680
-And a 2, and a 5, and a 5, something like this.
+761
+00:39:13,420 --> 00:39:15,268
+OK.
 
-809
-00:39:15,620 --> 00:39:17,160
-Or maybe make it a little more interesting.
+762
+00:39:15,268 --> 00:39:17,060
+Or maybe make it a
+little more interesting.
 
-810
-00:39:17,160 --> 00:39:19,859
-Let's put some negative numbers on here.
+763
+00:39:17,060 --> 00:39:19,280
+Let's put some negative
+numbers on here.
 
-811
-00:39:19,859 --> 00:39:24,259
-And the model, so you're at the carnival bowling.
+764
+00:39:19,280 --> 00:39:19,780
+OK.
 
-812
-00:39:24,259 --> 00:39:27,560
-Each pin has potentially different values.
+765
+00:39:19,780 --> 00:39:24,160
+And the model-- so you're
+at the carnival bowling.
 
-813
-00:39:27,560 --> 00:39:33,560
-And the model is, if you hit one pin,
+766
+00:39:24,160 --> 00:39:27,490
+Each pin has different--
+potentially different values.
 
-814
-00:39:33,720 --> 00:39:35,879
-you get i.
+767
+00:39:27,490 --> 00:39:38,350
+And the model is if you hit one
+pin, i, then you get vi points.
 
-815
-00:39:35,879 --> 00:39:38,879
-Then you get vi points.
+768
+00:39:38,350 --> 00:39:40,330
+So that's straight forward.
 
-816
-00:39:38,879 --> 00:39:40,879
-So that's straightforward.
+769
+00:39:40,330 --> 00:39:43,120
+To make it interesting,
+when you hit two pins,
 
-817
-00:39:40,879 --> 00:39:43,720
-To make it interesting, when you hit two pins,
-
-818
-00:39:43,720 --> 00:39:45,879
+770
+00:39:43,120 --> 00:39:45,345
 you get the product.
 
-819
-00:39:45,879 --> 00:39:48,879
-So if I hit two pins, it's always i and i plus 1,
+771
+00:39:45,345 --> 00:39:46,720
+So if I hit two
+pins, it's always
 
-820
-00:39:48,879 --> 00:39:50,379
-for some i.
+772
+00:39:46,720 --> 00:39:53,095
+i and i plus 1 for some I. You
+get vi times vi plus 1 points.
 
-821
-00:39:50,379 --> 00:39:53,759
-You get vi times vi plus 1 points.
-
-822
-00:39:53,759 --> 00:39:58,480
+773
+00:39:56,110 --> 00:39:58,060
 This is the game you're playing.
 
-823
-00:39:58,480 --> 00:40:00,879
-And it doesn't really matter that this is a product.
+774
+00:39:58,060 --> 00:40:00,774
+And it doesn't really matter
+that this is a product.
 
-824
-00:40:00,879 --> 00:40:02,959
-The product is just some weird function that's
+775
+00:40:00,774 --> 00:40:03,460
+Product is just
+some weird function
 
-825
-00:40:02,960 --> 00:40:04,820
-hard to imagine.
+776
+00:40:03,460 --> 00:40:05,320
+that's hard to imagine.
 
-826
-00:40:04,820 --> 00:40:06,960
-If you stare at this long enough,
+777
+00:40:05,320 --> 00:40:07,510
+If you stare at
+this long enough,
 
-827
-00:40:06,960 --> 00:40:09,600
-you should convince yourself that the optimal solution is
+778
+00:40:07,510 --> 00:40:10,030
+you should convince yourself
+that the optimal solution
 
-828
-00:40:09,600 --> 00:40:12,460
-probably to, so for each of these numbers,
+779
+00:40:10,030 --> 00:40:11,747
+is probably to--
 
-829
-00:40:12,460 --> 00:40:15,260
-I could leave it singleton or pair it with its left neighbor
+780
+00:40:11,747 --> 00:40:13,330
+so, for each of these
+numbers, I could
 
-830
-00:40:15,260 --> 00:40:16,520
-or pair it with its right neighbor.
+781
+00:40:13,330 --> 00:40:15,622
+leave it singleton or pair
+it with its left neighbor
 
-831
-00:40:16,520 --> 00:40:17,860
-But the pairings can't overlap.
+782
+00:40:15,622 --> 00:40:17,080
+or pair it with
+its right neighbor.
 
-832
-00:40:17,860 --> 00:40:19,700
-Because once I hit a pin, it's gone.
+783
+00:40:17,080 --> 00:40:19,630
+But the pairings can't overlap
+because once I hit a pin,
 
-833
-00:40:19,700 --> 00:40:21,260
+784
+00:40:19,630 --> 00:40:20,200
+it's gone.
+
+785
+00:40:20,200 --> 00:40:21,700
 It's knocked over.
 
-834
-00:40:21,260 --> 00:40:22,220
+786
+00:40:21,700 --> 00:40:22,820
 It disappears.
 
-835
-00:40:22,220 --> 00:40:25,700
-So because of these 9s, which are very high value,
+787
+00:40:22,820 --> 00:40:26,410
+So because of these nine, which
+are a very high value, what
 
-836
-00:40:25,700 --> 00:40:28,160
-what I'd probably like to do is hit both of them together.
+788
+00:40:26,410 --> 00:40:28,790
+I'd probably like to do is
+hit both of them together,
 
-837
-00:40:28,160 --> 00:40:30,300
-So pair them up.
+789
+00:40:28,790 --> 00:40:32,268
+so pair them up,
+because 9 times 9 is 81.
 
-838
-00:40:30,300 --> 00:40:31,760
-Because 9 times 9 is 81.
+790
+00:40:32,268 --> 00:40:34,810
+That's really big, much better
+than hitting them individually
 
-839
-00:40:31,760 --> 00:40:32,760
-That's really hard.
-
-840
-00:40:32,760 --> 00:40:33,420
-Really big.
-
-841
-00:40:33,420 --> 00:40:35,960
-Much better than hitting them individually or hitting 9 times
-
-842
-00:40:35,960 --> 00:40:37,920
+791
+00:40:34,810 --> 00:40:37,810
+or hitting 9 times
 1 or 9 times 2.
 
-843
-00:40:37,920 --> 00:40:40,200
-1 and 1 is kind of funny because it's actually
+792
+00:40:37,810 --> 00:40:40,390
+1 and 1 is kind of funny,
+because it's actually better
 
-844
-00:40:40,200 --> 00:40:41,760
-better to hit them individually.
+793
+00:40:40,390 --> 00:40:41,442
+to hit them individually.
 
-845
-00:40:41,760 --> 00:40:42,960
-That will give you two points.
+794
+00:40:41,442 --> 00:40:43,900
+That will give you two points,
+whereas if I'd pair them up,
 
-846
-00:40:42,960 --> 00:40:46,280
-Whereas if I pair them up, I only get one point.
+795
+00:40:43,900 --> 00:40:46,102
+I only get one point.
 
-847
-00:40:46,280 --> 00:40:47,980
+796
+00:40:46,102 --> 00:40:47,890
 2 and minus 5, that seems bad.
 
-848
-00:40:47,980 --> 00:40:49,020
+797
+00:40:47,890 --> 00:40:48,940
 Negative 10 points.
 
-849
-00:40:49,020 --> 00:40:51,060
+798
+00:40:48,940 --> 00:40:50,980
 My goal is to maximize score.
 
-850
-00:40:57,060 --> 00:41:00,340
+799
+00:40:56,980 --> 00:41:00,280
 Do you have to hit all the pins?
 
-851
-00:41:00,340 --> 00:41:02,560
-Let's say no, you don't have to hit all the pins.
+800
+00:41:00,280 --> 00:41:02,470
+Let's say no, you don't
+have to hit all the pins.
 
-852
-00:41:02,760 --> 00:41:04,920
-I could skip the minus 5s.
+801
+00:41:02,470 --> 00:41:04,840
+So I could skip the minus fives.
 
-853
-00:41:04,920 --> 00:41:07,840
-But in fact, here, because they're adjacent,
+802
+00:41:04,840 --> 00:41:07,780
+But in fact, here,
+because they're adjacent,
 
-854
-00:41:07,840 --> 00:41:09,480
+803
+00:41:07,780 --> 00:41:09,400
 minus 5 times minus 5 is good.
 
-855
-00:41:09,480 --> 00:41:11,300
+804
+00:41:09,400 --> 00:41:11,270
 That's 25 points.
 
-856
-00:41:11,300 --> 00:41:14,820
-So the optimal solution for this particular instance
+805
+00:41:11,270 --> 00:41:14,740
+So the optimal solution for
+this particular instance
 
-857
-00:41:14,820 --> 00:41:19,140
-are to hit all the pins, these positive, these together,
+806
+00:41:14,740 --> 00:41:18,100
+are to hit all the
+pins, these positive,
 
-858
-00:41:19,140 --> 00:41:20,080
-these together.
+807
+00:41:18,100 --> 00:41:19,990
+these together, these together.
 
-859
-00:41:20,080 --> 00:41:23,460
-If I added, for example, another pin of minus 3 here,
+808
+00:41:19,990 --> 00:41:23,410
+If I added, for example,
+another pin of minus 3 here,
 
-860
-00:41:23,460 --> 00:41:25,700
-I would choose not to hit that pin.
+809
+00:41:23,410 --> 00:41:25,600
+I would choose not
+to hit that pin.
 
-861
-00:41:25,700 --> 00:41:26,400
+810
+00:41:25,600 --> 00:41:26,300
 Good question.
 
-862
-00:41:26,400 --> 00:41:29,460
-So you just play until you are tired.
+811
+00:41:26,300 --> 00:41:29,410
+So you just play
+until you are tired.
 
-863
-00:41:29,460 --> 00:41:32,760
-When you decide to stop playing, how can I maximize your score?
+812
+00:41:29,410 --> 00:41:32,950
+When you decide to stop playing,
+how can I maximize your score?
 
-864
-00:41:32,760 --> 00:41:34,800
-There are many variations in this game.
+813
+00:41:32,950 --> 00:41:34,660
+There are many
+variations of this game.
 
-865
-00:41:34,800 --> 00:41:38,620
-All of them, basically any variation, not literally
+814
+00:41:34,660 --> 00:41:37,840
+All of them-- basically
+any variation--
 
-866
-00:41:38,620 --> 00:41:41,160
-every variation, but many, many variations of this problem
+815
+00:41:37,840 --> 00:41:40,040
+not literally every
+variation, but many,
 
-867
-00:41:41,160 --> 00:41:44,580
-can all be solved quickly with dynamic programming.
+816
+00:41:40,040 --> 00:41:43,000
+many variations of this problem
+can all be solved quickly
 
-868
-00:41:44,580 --> 00:41:48,120
-But let's solve this particular one.
+817
+00:41:43,000 --> 00:41:44,440
+with dynamic programming.
 
-869
-00:41:48,120 --> 00:41:48,620
+818
+00:41:44,440 --> 00:41:47,950
+But let's solve
+this particular one.
+
+819
+00:41:47,950 --> 00:41:48,450
 OK.
 
-870
-00:41:55,120 --> 00:41:58,620
-So now we're really in algorithmic design mode.
+820
+00:41:54,980 --> 00:41:58,460
+So now we're really in
+algorithmic design mode.
 
-871
-00:41:58,620 --> 00:42:01,760
-We need to think about sort bot.
+821
+00:41:58,460 --> 00:42:01,600
+We need to think about SRTBOT.
 
-872
-00:42:01,760 --> 00:42:02,760
-And in particular, we need to think
+822
+00:42:01,600 --> 00:42:04,100
+And in particular, we need to
+think about what would the sub
 
-873
-00:42:02,760 --> 00:42:06,080
-about what would the subproblems be here.
+823
+00:42:04,100 --> 00:42:06,000
+problems be here?
 
-874
-00:42:06,080 --> 00:42:08,540
-And at this point, we don't have a lot of help.
+824
+00:42:06,000 --> 00:42:08,550
+And at this point, we
+don't have a lot of help.
 
-875
-00:42:08,540 --> 00:42:11,460
-So I should probably give you some tools.
+825
+00:42:08,550 --> 00:42:11,390
+So I should probably
+give you some tools.
 
-876
-00:42:11,460 --> 00:42:13,440
-If I want to solve a problem like this,
+826
+00:42:11,390 --> 00:42:13,280
+If I want to solve
+a problem like this,
 
-877
-00:42:13,440 --> 00:42:18,140
-the input is a sequence of numbers.
+827
+00:42:13,280 --> 00:42:18,050
+the input is a
+sequence of numbers.
 
-878
-00:42:18,140 --> 00:42:19,800
-It's a sequence data structure.
+828
+00:42:18,050 --> 00:42:19,710
+It's a sequenced data structure.
 
-879
-00:42:19,800 --> 00:42:23,920
-Maybe it's an array of numbers, which is this v array.
+829
+00:42:19,710 --> 00:42:23,840
+Maybe it's an array of
+numbers, which is this v array.
 
-880
-00:42:26,760 --> 00:42:28,960
+830
+00:42:26,600 --> 00:42:28,910
 And let's see.
 
-881
-00:42:28,960 --> 00:42:39,720
-A general tool for subproblem design,
+831
+00:42:31,820 --> 00:42:39,670
+A general tool for
+sub-problem design
 
-882
-00:42:39,720 --> 00:42:42,020
-which will cover most of the problems, maybe
+832
+00:42:39,670 --> 00:42:42,150
+which will cover most of
+the problems-- maybe all
 
-883
-00:42:42,020 --> 00:42:45,140
-all of the problems that we see in this class
+833
+00:42:42,150 --> 00:42:45,070
+of the problems that
+we see in this class
 
-884
-00:42:45,140 --> 00:42:47,140
+834
+00:42:45,070 --> 00:42:47,050
 for dynamic programming.
 
-885
-00:42:47,140 --> 00:42:49,780
+835
+00:42:47,050 --> 00:42:49,720
 Here's a trick.
 
-886
-00:42:49,780 --> 00:42:52,960
-If your input is a sequence, you can't solve it.
+836
+00:42:49,720 --> 00:43:03,735
+If your input is a sequence,
+here are some good sub-problems
 
-887
-00:42:52,960 --> 00:42:53,960
-You can't solve it.
+837
+00:43:03,735 --> 00:43:04,235
+to consider.
 
-888
-00:42:53,960 --> 00:42:54,960
-You can't solve it.
-
-889
-00:42:54,960 --> 00:42:55,960
-You can't solve it.
-
-890
-00:42:55,960 --> 00:42:56,960
-You can't solve it.
-
-891
-00:42:56,960 --> 00:42:57,960
-You can't solve it.
-
-892
-00:42:57,960 --> 00:43:01,200
-You can't solve it.
-
-893
-00:43:01,200 --> 00:43:04,340
-Here are some good subproblems to consider.
-
-894
-00:43:13,160 --> 00:43:15,640
+838
+00:43:13,070 --> 00:43:15,680
 We could do all prefixes.
 
-895
-00:43:18,200 --> 00:43:22,340
+839
+00:43:18,210 --> 00:43:22,250
 So let's call the sequence x.
 
-896
-00:43:22,340 --> 00:43:27,720
-So we could do x prefix means up to a given i for all i.
+840
+00:43:22,250 --> 00:43:27,710
+So we could do x prefix means
+up to a given i for all i.
 
-897
-00:43:27,720 --> 00:43:35,000
-We could do all the suffixes, x from i onward for all i.
+841
+00:43:27,710 --> 00:43:34,880
+We could do all the suffixes,
+x from i onward for all i.
 
-898
-00:43:35,000 --> 00:43:41,359
-Or we could do substrings, which are the consecutive items
+842
+00:43:34,880 --> 00:43:41,300
+Or we could do substrings,
+which are the consecutive items
 
-899
-00:43:41,359 --> 00:43:43,319
+843
+00:43:41,300 --> 00:43:43,130
 from i to j.
 
-900
-00:43:43,319 --> 00:43:44,560
+844
+00:43:43,130 --> 00:43:44,480
 I don't write subsequence here.
 
-901
-00:43:44,560 --> 00:43:47,220
-Subsequence means you can omit items in the middle.
+845
+00:43:44,480 --> 00:43:46,955
+Subsequence means you can
+omit items in the middle.
 
-902
-00:43:47,220 --> 00:43:49,180
-So substring, you have to start at some position
+846
+00:43:46,955 --> 00:43:49,200
+So substring you have to
+start in some position
 
-903
-00:43:49,180 --> 00:43:52,040
+847
+00:43:49,200 --> 00:43:51,940
 and do all the things up to j.
 
-904
-00:43:52,040 --> 00:43:55,339
-So these are nice, easy to express in Python notation.
+848
+00:43:51,940 --> 00:43:55,240
+So these are nice, easy to
+express in Python notation.
 
-905
-00:43:55,339 --> 00:43:57,000
-And these are great because they're polynomial.
+849
+00:43:55,240 --> 00:43:57,910
+And these are great,
+because they're polynomial.
 
-906
-00:43:57,000 --> 00:43:58,000
-They're polynomial.
+850
+00:43:57,910 --> 00:43:59,350
+If I have n things--
 
-907
-00:43:58,000 --> 00:44:02,240
-If I have n things, if the length of my sequence x is n,
+851
+00:43:59,350 --> 00:44:02,170
+if the length of my
+sequence, x, is n,
 
-908
-00:44:02,240 --> 00:44:06,060
-then there are n sequences, n prefixes, technically n plus 1.
+852
+00:44:02,170 --> 00:44:05,980
+then there are n prefixes--
+technically n plus 1.
 
-909
-00:44:06,060 --> 00:44:08,640
+853
+00:44:05,980 --> 00:44:08,350
 So let's do theta n prefixes.
 
-910
-00:44:08,640 --> 00:44:10,380
+854
+00:44:08,350 --> 00:44:10,300
 There are theta n suffixes.
 
-911
-00:44:10,380 --> 00:44:14,360
-And there are theta n squared substrings
+855
+00:44:10,300 --> 00:44:14,290
+And there are theta
+n squared substrings
 
-912
-00:44:14,360 --> 00:44:19,200
-because there's roughly n choices for i and j separately.
+856
+00:44:14,290 --> 00:44:19,120
+because there's n-- roughly n
+choices for i and j separately.
 
-913
-00:44:19,200 --> 00:44:19,700
+857
+00:44:19,120 --> 00:44:21,070
 Sorry?
 
-914
-00:44:19,700 --> 00:44:21,140
-What about subsequences?
+858
+00:44:21,070 --> 00:44:21,960
+Sub-sequences.
 
-915
-00:44:21,140 --> 00:44:22,280
-Subsequences.
-
-916
-00:44:22,280 --> 00:44:22,780
+859
+00:44:21,960 --> 00:44:22,460
 Good.
 
-917
-00:44:22,780 --> 00:44:24,820
-I didn't write subsequences because, in fact, there
+860
+00:44:22,460 --> 00:44:22,690
+Right.
 
-918
-00:44:24,820 --> 00:44:26,240
-are exponentially many subsequences.
+861
+00:44:22,690 --> 00:44:24,857
+I didn't write sub-sequences,
+because in fact, there
 
-919
-00:44:26,240 --> 00:44:26,740
-Right?
+862
+00:44:24,857 --> 00:44:26,740
+are exponentially
+many sub sequences.
 
-920
-00:44:26,740 --> 00:44:27,819
+863
+00:44:26,740 --> 00:44:27,730
 It's 2 to the n.
 
-921
-00:44:27,819 --> 00:44:30,140
-For every item, I can choose it or not.
+864
+00:44:27,730 --> 00:44:29,950
+For every item, I
+could choose it or not.
 
-922
-00:44:30,140 --> 00:44:31,959
-So I don't want to parametrize.
+865
+00:44:29,950 --> 00:44:31,900
+So I don't want
+to parameterize--
 
-923
-00:44:31,959 --> 00:44:34,240
-I don't want my subproblems to be subsequences
+866
+00:44:31,900 --> 00:44:35,110
+I don't want my sub problems to
+be sub sequences because that's
 
-924
-00:44:34,240 --> 00:44:35,919
-because that's guaranteed.
+867
+00:44:35,110 --> 00:44:37,420
+guaranteed-- well,
+then you're guaranteed
 
-925
-00:44:35,919 --> 00:44:37,660
-Well, then you're guaranteed to get
+868
+00:44:37,420 --> 00:44:40,270
+to get an exponential number
+of sub-problems, which is bad.
 
-926
-00:44:37,660 --> 00:44:40,339
-an exponential number of subproblems, which is bad.
+869
+00:44:40,270 --> 00:44:43,540
+We'd like to balance the numbers
+of sub-problems by polynomial.
 
-927
-00:44:40,339 --> 00:44:43,720
-We'd like to bound the number of subproblems by a polynomial.
+870
+00:44:43,540 --> 00:44:47,800
+So these are three natural
+ways to get polynomial bounds.
 
-928
-00:44:43,720 --> 00:44:47,859
-So these are three natural ways to get polynomial bounds.
+871
+00:44:47,800 --> 00:44:50,110
+Now, prefixes and suffixes
+are obviously better
 
-929
-00:44:47,859 --> 00:44:50,140
-Now, prefixes and suffixes are obviously better
+872
+00:44:50,110 --> 00:44:53,260
+because there's fewer of them,
+linear instead of quadratic.
 
-930
-00:44:50,140 --> 00:44:53,299
-because there's fewer of them, linear instead of quadratic.
+873
+00:44:53,260 --> 00:44:56,650
+And usually almost every
+problem you encounter,
 
-931
-00:44:53,299 --> 00:44:56,720
-And usually, almost every problem you'll encounter
+874
+00:44:56,650 --> 00:44:58,660
+prefixes and suffixes
+are equally good.
 
-932
-00:44:56,740 --> 00:44:58,359
-is going to be a problem.
+875
+00:44:58,660 --> 00:45:00,800
+It doesn't really matter
+which one you choose.
 
-933
-00:44:58,359 --> 00:45:00,640
-So prefixes and suffixes are equally good.
+876
+00:45:00,800 --> 00:45:03,270
+So maybe you'd
+like to think of--
 
-934
-00:45:00,640 --> 00:45:02,799
-It doesn't really matter which one you choose.
+877
+00:45:03,270 --> 00:45:04,150
+well, we'll get to--
 
-935
-00:45:02,799 --> 00:45:06,359
-So maybe you like to think of, well, we'll get to.
+878
+00:45:06,970 --> 00:45:11,180
+just choose whichever is
+more comfortable for you.
 
-936
-00:45:08,359 --> 00:45:12,819
-Just choose whichever is more comfortable for you.
+879
+00:45:11,180 --> 00:45:12,430
+But sometimes it's not enough.
 
-937
-00:45:12,819 --> 00:45:14,439
-But sometimes it's not enough, and we'll
+880
+00:45:12,430 --> 00:45:13,888
+And we'll have to
+go to substrings.
 
-938
-00:45:14,439 --> 00:45:15,439
-have to go to substrings.
+881
+00:45:13,888 --> 00:45:16,300
+That won't be for
+another lecture or two.
 
-939
-00:45:15,439 --> 00:45:17,740
-That won't be for another lecture or two.
+882
+00:45:16,300 --> 00:45:19,810
+Today I claim that
+prefixes or suffixes
 
-940
-00:45:17,740 --> 00:45:18,240
-OK.
+883
+00:45:19,810 --> 00:45:24,830
+are enough to solve
+the bowling problem.
 
-941
-00:45:18,240 --> 00:45:23,740
-Today, I claim that prefixes or suffixes are enough
+884
+00:45:24,830 --> 00:45:26,920
+So what we're going
+to do is think about--
 
-942
-00:45:23,740 --> 00:45:25,819
-to solve the bowling problem.
+885
+00:45:26,920 --> 00:45:29,230
+I prefer suffixes
+usually, because I
 
-943
-00:45:25,820 --> 00:45:29,320
-So what we're going to do is think about, I prefer suffixes
-
-944
-00:45:29,320 --> 00:45:31,880
-usually because I like to work from left to right,
-
-945
-00:45:31,880 --> 00:45:33,920
+886
+00:45:29,230 --> 00:45:32,810
+like to work from left to right,
 from the beginning to the end.
 
-946
-00:45:33,920 --> 00:45:38,580
-So we're going to think of a suffix of the bowling pins.
+887
+00:45:32,810 --> 00:45:37,270
+So we're going to think of a
+suffix of the bowling pins.
 
-947
-00:45:38,580 --> 00:45:40,880
-And so what is the subproblem on a suffix?
+888
+00:45:37,270 --> 00:45:39,770
+And so what is the
+sub-problem on a suffix?
 
-948
-00:45:40,880 --> 00:45:43,160
-Well, a natural version is just to solve
+889
+00:45:39,770 --> 00:45:43,510
+Well, a natural version is just
+to solve the original problem,
 
-949
-00:45:43,160 --> 00:45:45,260
-the original problem, bowling.
+890
+00:45:43,510 --> 00:45:44,050
+bowling.
 
-950
-00:45:45,260 --> 00:45:47,780
-How do I maximize my score if all I were given
+891
+00:45:44,050 --> 00:45:46,600
+How do I maximize my
+score if all I were given
 
-951
-00:45:47,780 --> 00:45:48,860
+892
+00:45:46,600 --> 00:45:47,710
 were these pins?
 
-952
-00:45:48,860 --> 00:45:52,160
-Suppose the pins to the left of i didn't exist.
+893
+00:45:47,710 --> 00:45:50,890
+Suppose the pins to the
+left of i didn't exist.
 
-953
-00:45:52,160 --> 00:45:54,580
-How would I maximize my score on the remaining pins?
+894
+00:45:50,890 --> 00:45:53,350
+How would I maximize my
+score on the remaining pins?
 
-954
-00:45:54,580 --> 00:45:55,400
-Or for this suffix?
+895
+00:45:53,350 --> 00:45:56,472
+Or for this suffix, given these
+four pins, what would I do?
 
-955
-00:45:55,400 --> 00:45:56,900
-If I had four pins, what would I do?
+896
+00:45:56,472 --> 00:45:58,180
+And there's some weird
+sub problems here.
 
-956
-00:45:56,900 --> 00:45:58,280
-And there's some weird subproblems here, right?
+897
+00:45:58,180 --> 00:46:00,460
+If I just gave you the last
+pin, what would you do?
 
-957
-00:45:58,280 --> 00:46:00,620
-If I just gave you the last pin, what would you do?
-
-958
-00:46:00,620 --> 00:46:01,180
+898
+00:46:00,460 --> 00:46:01,060
 Nothing.
 
-959
-00:46:01,180 --> 00:46:04,440
-That's clearly different from what I would do globally here.
+899
+00:46:01,060 --> 00:46:04,330
+That's clearly different from
+what I would do globally here.
 
-960
-00:46:04,440 --> 00:46:06,520
-But I claim if I can solve all suffixes,
+900
+00:46:04,330 --> 00:46:06,430
+But I claim if I can
+solve all suffixes
 
-961
-00:46:06,520 --> 00:46:09,760
-I can solve my original problem because one of the suffixes
+901
+00:46:06,430 --> 00:46:09,670
+I can solve my original problem,
+because one of the suffixes
 
-962
-00:46:09,760 --> 00:46:11,580
+902
+00:46:09,670 --> 00:46:11,455
 is the whole sequence.
 
-963
-00:46:14,180 --> 00:46:15,160
+903
+00:46:14,140 --> 00:46:15,090
 So let's do it.
 
-964
-00:46:18,980 --> 00:46:22,820
-Sort bot for bowling.
+904
+00:46:18,430 --> 00:46:22,770
+Sort by for bowling.
 
-965
-00:46:25,400 --> 00:46:29,220
+905
+00:46:26,330 --> 00:46:29,160
 So here is our dynamic program.
 
-966
-00:46:29,220 --> 00:46:34,080
-The subproblems are suffixes.
+906
+00:46:29,160 --> 00:46:34,020
+The sub-problems are suffixes.
 
-967
-00:46:34,080 --> 00:46:40,020
-So I'll write b of i is the maximum score we could get.
+907
+00:46:34,020 --> 00:46:42,960
+So I'll write b of i is the
+maximum score we could get
 
-968
-00:46:43,060 --> 00:46:50,520
-Possible with our starting.
+908
+00:46:42,960 --> 00:46:50,430
+possible with our starting--
 
-969
-00:46:50,520 --> 00:46:52,180
-If we started a game with pins i, I, and i, if I started a game
+909
+00:46:50,430 --> 00:47:00,540
+if we started a game with pins
+i, i plus 1, up to n minus 1,
 
-970
-00:46:52,180 --> 00:46:54,060
-with pins i, I would get a maximum score.
+910
+00:47:00,540 --> 00:47:02,405
+which is a suffix of the pins.
 
-971
-00:46:54,060 --> 00:46:54,780
-So for example, if I started a game with pins i, I would get
+911
+00:47:02,405 --> 00:47:04,530
+Very important whenever
+you write a dynamic program
 
-972
-00:46:54,780 --> 00:46:55,180
-a maximum score of a pin.
+912
+00:47:04,530 --> 00:47:06,540
+to define what your
+sub-problems are.
 
-973
-00:46:55,180 --> 00:47:02,560
-i plus 1 up to n minus 1, which is a suffix of the pins.
+913
+00:47:06,540 --> 00:47:08,100
+Don't just say how
+to compute them,
 
-974
-00:47:02,560 --> 00:47:04,600
-Very important whenever you write a dynamic program
+914
+00:47:08,100 --> 00:47:10,680
+but first say what is the
+goal of the sub problem.
 
-975
-00:47:04,600 --> 00:47:06,640
-to define what your subproblems are.
+915
+00:47:10,680 --> 00:47:13,230
+This is a common mistake
+to forget to state
 
-976
-00:47:06,640 --> 00:47:08,200
-Don't just say how to compute them,
-
-977
-00:47:08,200 --> 00:47:10,779
-but first say what is the goal of the subproblem.
-
-978
-00:47:10,779 --> 00:47:13,339
-This is a common mistake to forget to state
-
-979
-00:47:13,339 --> 00:47:15,540
+916
+00:47:13,230 --> 00:47:15,450
 what you're trying to do.
 
-980
-00:47:15,540 --> 00:47:18,940
-So now I've defined b of i.
+917
+00:47:15,450 --> 00:47:18,860
+So now I have defined b of i.
 
-981
-00:47:18,940 --> 00:47:23,080
-Now what is the original thing I'm trying to solve?
+918
+00:47:18,860 --> 00:47:23,015
+Now, what is the original
+thing I'm trying to solve?
 
-982
-00:47:23,080 --> 00:47:26,040
-You can also put in sort bot, you could put the o earlier.
+919
+00:47:23,015 --> 00:47:24,530
+You also put in SRTBOT--
 
-983
-00:47:26,040 --> 00:47:28,120
-Then it actually spells sort.
+920
+00:47:24,530 --> 00:47:28,010
+you could put the O earlier,
+then it actually spells sort.
 
-984
-00:47:28,120 --> 00:47:30,100
-So why don't I do that for fun?
+921
+00:47:28,010 --> 00:47:30,020
+So why don't I do that for fun.
 
-985
-00:47:30,100 --> 00:47:32,440
-The original problem we're trying to solve
+922
+00:47:30,020 --> 00:47:35,420
+The original problem we're
+trying to solve is b of 0,
 
-986
-00:47:32,440 --> 00:47:37,060
-is b of 0, because that is all of the pins.
+923
+00:47:35,420 --> 00:47:36,980
+because that is all of the pins.
 
-987
-00:47:37,060 --> 00:47:40,000
-The suffix starting at 0 is everything.
+924
+00:47:36,980 --> 00:47:39,930
+The suffix starting
+at 0 is everything.
 
-988
-00:47:40,000 --> 00:47:42,700
-So if we can solve that, we're done.
+925
+00:47:39,930 --> 00:47:42,720
+So if we can solve
+that, we're done.
 
-989
-00:47:42,700 --> 00:47:46,140
+926
+00:47:42,720 --> 00:47:46,100
 Next is r for relate.
 
-990
-00:47:46,140 --> 00:47:49,420
-This is the test of did I get the subproblems right,
+927
+00:47:46,100 --> 00:47:49,340
+This is the test of, did I
+get the sub-problems right,
 
-991
-00:47:49,420 --> 00:47:53,020
-is whether I can write a recurrence relation.
+928
+00:47:49,340 --> 00:47:53,090
+is whether I can write
+a recurrence relation.
 
-992
-00:47:53,020 --> 00:47:53,060
-So.
-
-993
-00:47:53,060 --> 00:47:54,500
+929
+00:47:53,090 --> 00:47:54,410
 So let's try to do it.
 
-994
-00:47:54,500 --> 00:47:58,420
+930
+00:47:54,410 --> 00:47:58,320
 We want to compute b of i.
 
-995
-00:47:58,420 --> 00:48:04,080
-So we have pin i here, and then the remaining pins.
+931
+00:47:58,320 --> 00:48:04,220
+So we have pin i here and
+then the remaining pins.
 
-996
-00:48:07,740 --> 00:48:10,860
-And the big idea here is to just think about,
+932
+00:48:07,640 --> 00:48:10,790
+And the big idea here
+is to just think about--
 
-997
-00:48:10,860 --> 00:48:13,620
-the nice thing about suffixes is if I take off
+933
+00:48:10,790 --> 00:48:13,550
+the nice thing about
+suffixes is if I take off
 
-998
-00:48:13,620 --> 00:48:16,180
-something from the beginning, I still have a suffix.
+934
+00:48:13,550 --> 00:48:15,973
+something from the beginning,
+I still have a suffix.
 
-999
-00:48:16,180 --> 00:48:18,220
-Remember, my goal is to take this subproblem, which
+935
+00:48:15,973 --> 00:48:18,140
+Remember, my goal is to
+take this sub-problem, which
 
-1000
-00:48:18,220 --> 00:48:20,320
-is the suffix starting at i, and reduce it
+936
+00:48:18,140 --> 00:48:20,240
+is suffix starting
+at i, and reduce it
 
-1001
-00:48:20,320 --> 00:48:23,000
-to a smaller subproblem, which means a smaller suffix.
+937
+00:48:20,240 --> 00:48:23,780
+to a smaller sub problem,
+which means a smaller suffix.
 
-1002
-00:48:23,000 --> 00:48:28,520
-So I'd like to clip off one or two items here.
+938
+00:48:23,780 --> 00:48:28,370
+So I'd like to clip off
+one or two items here.
 
-1003
-00:48:28,520 --> 00:48:33,880
-And then the remaining problem will be one of my subproblems.
+939
+00:48:28,370 --> 00:48:33,770
+And then the remaining problem
+will be one of my sub problems.
 
-1004
-00:48:33,880 --> 00:48:37,600
-I'll be able to recursively call b of something smaller than i.
+940
+00:48:33,770 --> 00:48:37,970
+I'll be able to recursively call
+b of something smaller than i--
 
-1005
-00:48:37,600 --> 00:48:39,760
-Or sorry, b of something larger than i
+941
+00:48:37,970 --> 00:48:39,650
+or sorry, b of
+something larger than i
 
-1006
-00:48:39,760 --> 00:48:44,060
-will be a smaller subsequence, because we're starting later.
+942
+00:48:39,650 --> 00:48:43,730
+will be a smaller subsequence
+because we're starting later.
 
-1007
-00:48:44,060 --> 00:48:44,880
-So what could I do?
+943
+00:48:43,730 --> 00:48:44,910
+OK, so what could I do?
 
-1008
-00:48:44,880 --> 00:48:47,360
-Well, the idea is to just look at pin i
+944
+00:48:44,910 --> 00:48:47,270
+Well, the idea is to
+just look at pin i
 
-1009
-00:48:47,360 --> 00:48:50,280
-and think, what could I do to pin i?
+945
+00:48:47,270 --> 00:48:50,000
+and think, well, what
+could I do to pin i?
 
-1010
-00:48:50,280 --> 00:48:52,440
-I could not hit it ever with a ball.
+946
+00:48:50,000 --> 00:48:52,310
+I could not hit it
+ever with a ball.
 
-1011
-00:48:52,440 --> 00:48:53,580
+947
+00:48:52,310 --> 00:48:53,450
 I could skip it.
 
-1012
-00:48:53,580 --> 00:48:55,080
+948
+00:48:53,450 --> 00:48:54,950
 That's one option.
 
-1013
-00:48:55,080 --> 00:48:57,900
+949
+00:48:54,950 --> 00:48:57,720
 What would be my score then?
 
-1014
-00:48:57,900 --> 00:49:02,920
-Well, if I skip pin i, that leaves the remaining pins,
+950
+00:48:57,720 --> 00:49:02,820
+Well, if I skip pin i, that
+leaves the remaining pins,
 
-1015
-00:49:02,920 --> 00:49:04,600
+951
+00:49:02,820 --> 00:49:04,450
 which is just a smaller suffix.
 
-1016
-00:49:04,600 --> 00:49:08,980
+952
+00:49:04,450 --> 00:49:08,830
 So that is b of i plus 1.
 
-1017
-00:49:08,980 --> 00:49:10,360
-I'm going to write a max out here,
+953
+00:49:08,830 --> 00:49:10,260
+I'm going to write
+a max out here
 
-1018
-00:49:10,360 --> 00:49:12,020
-because I'd like to maximize my score.
+954
+00:49:10,260 --> 00:49:12,040
+because I'd like to
+maximize my score.
 
-1019
-00:49:12,020 --> 00:49:14,300
-And one of the options is, forget about pin i.
+955
+00:49:12,040 --> 00:49:14,190
+And one of the options
+is, forget about pin i.
 
-1020
-00:49:14,300 --> 00:49:16,320
+956
+00:49:14,190 --> 00:49:16,140
 Just solve the rest.
 
-1021
-00:49:16,320 --> 00:49:21,660
-Another option is I throw a ball, and I exactly hit pin i.
+957
+00:49:16,140 --> 00:49:18,160
+Another option is
+I throw a ball.
 
-1022
-00:49:21,660 --> 00:49:22,320
-That's a thing.
+958
+00:49:18,160 --> 00:49:21,540
+And I exactly hit pin i.
 
-1023
-00:49:22,320 --> 00:49:22,820
-I could do.
+959
+00:49:21,540 --> 00:49:22,710
+That's one thing I could do.
 
-1024
-00:49:22,820 --> 00:49:26,380
-And it would leave exactly the same remainder.
+960
+00:49:22,710 --> 00:49:26,220
+And it would leave exactly
+the same remainder.
 
-1025
-00:49:26,380 --> 00:49:34,700
-So another option is b of i plus 1 plus vi.
+961
+00:49:26,220 --> 00:49:34,620
+So another option is
+b of i plus 1 plus vi.
 
-1026
-00:49:34,700 --> 00:49:36,320
-Why would I prefer this over this?
+962
+00:49:34,620 --> 00:49:36,240
+Why would I prefer
+this over this?
 
-1027
-00:49:36,320 --> 00:49:39,880
-Well, if vi is negative, I'd prefer this.
+963
+00:49:36,240 --> 00:49:39,880
+Well, if vi is negative,
+I'd prefer this.
 
-1028
-00:49:39,880 --> 00:49:41,480
-But if vi is positive, I'd actually
+964
+00:49:39,880 --> 00:49:42,970
+But if vi is positive, I'd
+actually prefer this over that.
 
-1029
-00:49:41,480 --> 00:49:42,960
-prefer this over that.
+965
+00:49:42,970 --> 00:49:47,723
+So you can figure out which
+is better, just locally.
 
-1030
-00:49:42,960 --> 00:49:47,680
-So you can figure out which is better just locally.
+966
+00:49:47,723 --> 00:49:49,390
+But then there's
+another thing I can do,
 
-1031
-00:49:47,680 --> 00:49:50,100
-But then there's another thing I can do, which is maybe I
+967
+00:49:49,390 --> 00:49:54,327
+which is maybe I hit this pin
+in a pair with some other pin.
 
-1032
-00:49:50,100 --> 00:49:50,900
-hit this pin.
+968
+00:49:54,327 --> 00:49:56,160
+Now, there's no pin to
+the left of this one.
 
-1033
-00:49:52,320 --> 00:49:55,560
-And I can do this in a pair with some other pin.
+969
+00:49:56,160 --> 00:49:58,320
+We're assuming we
+only have the suffix.
 
-1034
-00:49:55,560 --> 00:49:57,320
-Now, there's no pin to the left of this one.
+970
+00:49:58,320 --> 00:50:01,470
+And so the only other thing
+I can do is throw a ball
 
-1035
-00:49:57,320 --> 00:49:59,500
-We're assuming we only have the suffix.
+971
+00:50:01,470 --> 00:50:03,750
+and hit i together
+with i plus 1.
 
-1036
-00:49:59,500 --> 00:50:02,560
-And so the only other thing I can do is throw a ball
-
-1037
-00:50:02,560 --> 00:50:04,880
-and hit i together with i plus 1.
-
-1038
-00:50:04,880 --> 00:50:06,700
+972
+00:50:03,750 --> 00:50:05,580
 And then I get the product.
 
-1039
-00:50:06,700 --> 00:50:08,320
+973
+00:50:05,580 --> 00:50:07,110
 Now, what pins remain?
 
-1040
-00:50:08,320 --> 00:50:09,480
+974
+00:50:07,110 --> 00:50:08,340
 i plus 2 on.
 
-1041
-00:50:09,480 --> 00:50:11,080
+975
+00:50:08,340 --> 00:50:09,900
 Still a suffix.
 
-1042
-00:50:11,080 --> 00:50:13,200
-So if I remove one or two items, of course,
+976
+00:50:09,900 --> 00:50:12,120
+So if I remove one or
+two items, of course,
 
-1043
-00:50:13,200 --> 00:50:14,440
-I still get a suffix.
+977
+00:50:12,120 --> 00:50:13,350
+I still get a suffix--
 
-1044
-00:50:14,440 --> 00:50:17,080
-In this case, b of i plus 2.
+978
+00:50:13,350 --> 00:50:15,960
+in this case, b of i plus 2--
 
-1045
-00:50:17,080 --> 00:50:21,440
-And then the number of points that I add on are vi times vi
+979
+00:50:15,960 --> 00:50:18,300
+and then the number of
+points that I add on
 
-1046
-00:50:21,440 --> 00:50:22,160
-plus 1.
+980
+00:50:18,300 --> 00:50:21,930
+are vi times vi plus 1.
 
-1047
-00:50:22,160 --> 00:50:26,200
-So this is a max of three things.
+981
+00:50:21,930 --> 00:50:26,120
+So this is a max
+of three things.
 
-1048
-00:50:26,200 --> 00:50:28,319
-So how long does it take me to compute it?
+982
+00:50:26,120 --> 00:50:28,240
+So how long does it
+take me to compute it?
 
-1049
-00:50:28,319 --> 00:50:30,440
+983
+00:50:28,240 --> 00:50:30,340
 I claim constant time.
 
-1050
-00:50:30,440 --> 00:50:32,060
-If I don't count the time it takes
+984
+00:50:30,340 --> 00:50:31,830
+If I don't count
+the time it takes
 
-1051
-00:50:32,060 --> 00:50:34,480
-to compute these other subproblems, which are smaller
+985
+00:50:31,830 --> 00:50:33,580
+to compute these other
+sub problems, which
 
-1052
-00:50:34,480 --> 00:50:38,540
-because they are smaller suffixes further to the right,
+986
+00:50:33,580 --> 00:50:37,150
+are smaller because they
+are smaller suffixes further
 
-1053
-00:50:38,540 --> 00:50:42,440
-then I'm doing a couple of additions, product, max.
+987
+00:50:37,150 --> 00:50:40,030
+to the right, then
+I'm doing a couple
 
-1054
-00:50:42,440 --> 00:50:43,879
-These are all nice numbers.
+988
+00:50:40,030 --> 00:50:42,370
+of additions-- product, max.
 
-1055
-00:50:43,879 --> 00:50:48,319
-They will assume that they live in the w-bit word
+989
+00:50:42,370 --> 00:50:44,250
+These are all nice
+numbers and I'll
 
-1056
-00:50:48,319 --> 00:50:50,399
-because they were only doing constant size products.
+990
+00:50:44,250 --> 00:50:48,028
+assume that they live
+in the w-bit word,
 
-1057
-00:50:50,399 --> 00:50:51,500
+991
+00:50:48,028 --> 00:50:50,070
+because we're only doing
+constant sized products.
+
+992
+00:50:50,070 --> 00:50:51,390
 That's good.
 
-1058
-00:50:51,500 --> 00:50:56,700
-So this takes constant non-recursive work.
+993
+00:50:51,390 --> 00:50:56,620
+So this takes constant,
+constant non-recursive work.
 
-1059
-00:50:56,700 --> 00:50:58,200
-How many subproblems are?
+994
+00:50:56,620 --> 00:50:57,900
+How many sub problems are?
 
-1060
-00:50:58,200 --> 00:51:01,280
-Well, it's suffixes, so it's a linear number of subproblems.
+995
+00:50:57,900 --> 00:51:01,230
+Well, it's suffixes, so it's a
+linear number of sub problems.
 
-1061
-00:51:01,280 --> 00:51:05,220
-And so the time I'm going to end up meeting
+996
+00:51:01,230 --> 00:51:03,360
+And so the time
+I'm going to end up
 
-1062
-00:51:05,220 --> 00:51:09,220
-is the number of subproblems n times
+997
+00:51:03,360 --> 00:51:07,950
+needing is number
+of sub problems, n,
 
-1063
-00:51:09,220 --> 00:51:12,540
-the non-recursive work I do per subproblem, which is constant.
+998
+00:51:07,950 --> 00:51:11,460
+times the non-recursive work
+I do per sub problem, which
 
-1064
-00:51:12,540 --> 00:51:16,260
+999
+00:51:11,460 --> 00:51:12,460
+is constant.
+
+1000
+00:51:12,460 --> 00:51:16,170
 And so this is linear time.
 
-1065
-00:51:16,260 --> 00:51:17,180
+1001
+00:51:16,170 --> 00:51:16,830
 Great.
 
-1066
-00:51:17,180 --> 00:51:18,780
-Now, I didn't finish sort bot.
+1002
+00:51:16,830 --> 00:51:19,470
+And I didn't finish
+SRTBOT, so there's
 
-1067
-00:51:18,780 --> 00:51:21,300
-So there's another t, which is to make sure
+1003
+00:51:19,470 --> 00:51:21,600
+another t, which is to
+make sure that there
 
-1068
-00:51:21,300 --> 00:51:24,300
-that there is a topological order.
+1004
+00:51:21,600 --> 00:51:27,450
+is a topological order and
+that is in decreasing i order.
 
-1069
-00:51:24,300 --> 00:51:27,540
-And that is in decreasing i order.
+1005
+00:51:30,690 --> 00:51:33,870
+Or I might write
+that as a for loop--
 
-1070
-00:51:30,780 --> 00:51:37,560
-Or I might write that as a for loop for i equals n, n minus 1.
+1006
+00:51:33,870 --> 00:51:37,500
+for i equals n, n minus 1.
 
-1071
-00:51:37,560 --> 00:51:41,680
-This is the order that I would compute my problems
+1007
+00:51:37,500 --> 00:51:41,610
+This is the order that I
+would compute my problems
 
-1072
-00:51:41,680 --> 00:51:44,940
-because the suffix starting at n is the empty suffix.
+1008
+00:51:41,610 --> 00:51:44,825
+because the suffix starting
+at n is the empty suffix.
 
-1073
-00:51:44,940 --> 00:51:46,680
-The suffix starting at 0, that's the one
+1009
+00:51:44,825 --> 00:51:46,950
+The suffix starting at 0,
+that's the one I actually
 
-1074
-00:51:46,680 --> 00:51:47,760
-I actually want to compute.
+1010
+00:51:46,950 --> 00:51:47,617
+want to compute.
 
-1075
-00:51:47,760 --> 00:51:50,500
-That's the final suffix I should be computing.
+1011
+00:51:47,617 --> 00:51:50,370
+That's the final suffix
+I should be computing.
 
-1076
-00:51:50,500 --> 00:51:56,520
-And then we have a b for base case, which is that first case,
+1012
+00:51:50,370 --> 00:51:53,830
+And then we have
+a b for base case,
 
-1077
-00:51:56,520 --> 00:52:02,100
-b of n equals 0 because there's no pins,
+1013
+00:51:53,830 --> 00:52:00,960
+which is that first
+case, b of n equals 0,
 
-1078
-00:52:02,100 --> 00:52:04,440
-so I don't get any points.
+1014
+00:52:00,960 --> 00:52:02,010
+because there's no pins.
 
-1079
-00:52:04,440 --> 00:52:04,940
+1015
+00:52:02,010 --> 00:52:04,310
+So I don't get any points.
+
+1016
+00:52:04,310 --> 00:52:04,810
 Sad.
 
-1080
-00:52:08,340 --> 00:52:09,220
-So this is it.
+1017
+00:52:07,920 --> 00:52:09,150
+OK, so this is it.
 
-1081
-00:52:09,220 --> 00:52:12,300
-We just take these components, plug them
+1018
+00:52:09,150 --> 00:52:12,210
+We just take these
+components, plug them
 
-1082
-00:52:12,300 --> 00:52:14,720
-into this recursive memoized algorithm,
+1019
+00:52:12,210 --> 00:52:14,640
+into this recursive,
+memoized algorithm,
 
-1083
-00:52:14,720 --> 00:52:17,020
-and we have a linear time algorithm.
+1020
+00:52:14,640 --> 00:52:17,042
+and we have a linear
+time algorithm.
 
-1084
-00:52:17,020 --> 00:52:19,360
-I want to briefly mention a different way you could plug
+1021
+00:52:17,042 --> 00:52:18,750
+I want to briefly
+mention a different way
 
-1085
-00:52:19,360 --> 00:52:20,380
-together those pieces.
+1022
+00:52:18,750 --> 00:52:21,270
+you could plug together those
+pieces, which is called bottom
 
-1086
-00:52:20,380 --> 00:52:21,960
-Which is called bottom-up DP.
+1023
+00:52:21,270 --> 00:52:27,600
+up dp, which is--
 
-1087
-00:52:25,220 --> 00:52:29,520
-Which is, let's do it for this example.
+1024
+00:52:27,600 --> 00:52:29,440
+let's do it for this example.
 
-1088
-00:52:29,520 --> 00:52:37,960
-So if I have, let's see, let me start with the base case,
+1025
+00:52:29,440 --> 00:52:32,760
+So if I have--
 
-1089
-00:52:37,960 --> 00:52:39,780
-b of n equals 0.
+1026
+00:52:32,760 --> 00:52:34,240
+let's see.
 
-1090
-00:52:39,780 --> 00:52:41,560
+1027
+00:52:34,240 --> 00:52:39,700
+Let me start with the base
+case, b of n equals 0.
+
+1028
+00:52:39,700 --> 00:52:41,470
 But now it's an assignment.
 
-1091
-00:52:41,560 --> 00:52:44,240
-And I'm going to do the for loop from the topological order
+1029
+00:52:41,470 --> 00:52:44,140
+And I'm going to do for loop
+from the topological order
 
-1092
-00:52:44,240 --> 00:52:48,960
+1030
+00:52:44,140 --> 00:52:49,150
 for i equals n, n minus 1 to 0.
 
-1093
-00:52:48,960 --> 00:52:50,280
-Now I'm going to do the relation.
+1031
+00:52:49,150 --> 00:52:53,230
+Now I'm going to do the
+relation, b of i equals
 
-1094
-00:52:50,380 --> 00:53:02,880
-b of i equals max of b of i plus 1, and b of i plus 1 plus vi,
+1032
+00:52:53,230 --> 00:53:02,680
+max of b of i plus 1 and
+b of i plus 1 plus bi
 
-1095
-00:53:02,880 --> 00:53:08,660
-and b of i plus 2 plus vi, vi plus 1.
+1033
+00:53:02,680 --> 00:53:08,530
+and b of i plus 2
+plus di vi plus 1.
 
-1096
-00:53:08,660 --> 00:53:12,140
-Technically, this only works if i is strictly less than n minus
+1034
+00:53:08,530 --> 00:53:11,800
+Technically this only works
+if i is strictly less than n
 
-1097
-00:53:12,140 --> 00:53:12,940
-1.
+1035
+00:53:11,800 --> 00:53:12,820
+minus 1.
 
-1098
-00:53:12,940 --> 00:53:16,540
-So I should have an if i is less than n minus 1
+1036
+00:53:12,820 --> 00:53:17,742
+So I should have an if i is less
+than minus 1 for that last part
 
-1099
-00:53:16,540 --> 00:53:17,860
-for that last part.
+1037
+00:53:17,742 --> 00:53:18,700
+because I can only do--
 
-1100
-00:53:17,860 --> 00:53:20,140
-Because I can only do, I can only hit two pins if there's at
+1038
+00:53:18,700 --> 00:53:22,540
+I can only hit two pins if
+there's at least two pins left.
 
-1101
-00:53:20,140 --> 00:53:22,640
-least two pins left.
-
-1102
-00:53:22,640 --> 00:53:27,740
+1039
+00:53:22,540 --> 00:53:27,640
 And then return b of 0.
 
-1103
-00:53:27,740 --> 00:53:29,520
-So what I just did is a transformation
+1040
+00:53:27,640 --> 00:53:29,440
+So what I just did
+is a transformation
 
-1104
-00:53:29,520 --> 00:53:35,900
-from this sort bot template into a non-recursive algorithm,
+1041
+00:53:29,440 --> 00:53:35,950
+from this SRTBOT template into
+a non-recursive algorithm, a
 
-1105
-00:53:35,900 --> 00:53:40,040
-a for loop algorithm, where I wrote my base case first.
+1042
+00:53:35,950 --> 00:53:39,970
+for loop algorithm, where
+I wrote my base case first.
 
-1106
-00:53:40,040 --> 00:53:43,120
+1043
+00:53:39,970 --> 00:53:43,060
 Then I did my topological order.
 
-1107
-00:53:43,120 --> 00:53:46,620
+1044
+00:53:43,060 --> 00:53:46,570
 Then I did my relation.
 
-1108
-00:53:46,620 --> 00:53:49,900
-Then at the end, I did my base, not base case, the original base
+1045
+00:53:46,570 --> 00:53:48,910
+Then at the end, I did my--
 
-1109
-00:53:49,900 --> 00:53:50,400
-case.
+1046
+00:53:48,910 --> 00:53:49,750
+not base case.
 
-1110
-00:53:50,400 --> 00:53:51,900
-And then I did my for loop algorithm,
+1047
+00:53:49,750 --> 00:53:50,650
+The original problem.
 
-1111
-00:53:51,900 --> 00:53:53,000
-which is the original problem.
+1048
+00:53:53,650 --> 00:53:56,380
+And provided you can write
+your topological order
 
-1112
-00:53:57,000 --> 00:53:59,380
-And provided you can write your topological order
+1049
+00:53:56,380 --> 00:53:57,730
+as some for loops.
 
-1113
-00:53:59,380 --> 00:54:01,940
-as some for loops, this is actually a great way
+1050
+00:53:57,730 --> 00:54:00,367
+This is actually a great way
+to write down a dp as code.
 
-1114
-00:54:01,940 --> 00:54:03,620
-to write down a DP as code.
+1051
+00:54:00,367 --> 00:54:02,200
+If I were going to
+implement this algorithm,
 
-1115
-00:54:03,620 --> 00:54:05,380
-If I were going to implement this algorithm,
+1052
+00:54:02,200 --> 00:54:04,450
+I would write it this way,
+because this is super fast.
 
-1116
-00:54:05,380 --> 00:54:06,460
-I would write it this way.
+1053
+00:54:04,450 --> 00:54:05,560
+No recursive calls.
 
-1117
-00:54:06,460 --> 00:54:07,700
-Because this is super fast.
+1054
+00:54:05,560 --> 00:54:06,700
+Just one for loop.
 
-1118
-00:54:07,700 --> 00:54:09,880
-No recursive calls, just one for loop.
+1055
+00:54:06,700 --> 00:54:08,620
+In fact, this is almost
+a trivial algorithm.
 
-1119
-00:54:09,880 --> 00:54:11,880
-In fact, this is almost a trivial algorithm.
+1056
+00:54:08,620 --> 00:54:12,670
+It's amazing that this
+solves the bowling problem.
 
-1120
-00:54:11,880 --> 00:54:16,280
-It's amazing that this solves the bowling problem.
+1057
+00:54:12,670 --> 00:54:16,810
+It's in some sense considering
+every possible strategy I could
 
-1121
-00:54:16,280 --> 00:54:19,440
-It's in some sense considering every possible strategy
+1058
+00:54:16,810 --> 00:54:19,120
+for bowling these pins.
 
-1122
-00:54:19,440 --> 00:54:23,020
-that we're using is what we like to call local brute force.
+1059
+00:54:19,120 --> 00:54:22,840
+What we're using is what we
+like to call local brute force,
 
-1123
-00:54:23,020 --> 00:54:25,280
-Where when we think about pin i, we
+1060
+00:54:22,840 --> 00:54:25,210
+where when we think
+about pin i, we
 
-1124
-00:54:25,280 --> 00:54:28,260
-look at all of the possible things I could do to pin i.
+1061
+00:54:25,210 --> 00:54:28,120
+look at all of the possible
+things I could do to pin i,
 
-1125
-00:54:28,260 --> 00:54:31,420
-Here, there's really only three options of what I could do.
+1062
+00:54:28,120 --> 00:54:31,240
+here there's really only three
+options of what I could do.
 
-1126
-00:54:31,420 --> 00:54:34,860
-Now normally, if I tried all the options for pin i,
+1063
+00:54:31,240 --> 00:54:34,720
+Now, normally, if I tried
+all the options for pin i
 
-1127
-00:54:34,860 --> 00:54:38,060
-and then all the options for i plus 1 and i plus 2 and so on,
+1064
+00:54:34,720 --> 00:54:37,877
+and then all the options for i
+plus 1 and i plus 2 and so on,
 
-1128
-00:54:38,060 --> 00:54:39,100
+1065
+00:54:37,877 --> 00:54:38,960
 that would be exponential.
 
-1129
-00:54:39,100 --> 00:54:40,840
+1066
+00:54:38,960 --> 00:54:40,690
 It'd be 3 times 3 times 3.
 
-1130
-00:54:40,840 --> 00:54:42,080
-That's bad.
+1067
+00:54:40,690 --> 00:54:44,990
+That's bad, but because I
+can reuse these sub problems,
 
-1131
-00:54:42,080 --> 00:54:45,080
-But because I can reuse these subproblems,
+1068
+00:54:44,990 --> 00:54:47,530
+it turns out to
+only be linear time.
 
-1132
-00:54:45,080 --> 00:54:47,640
-it turns out to only be linear time.
-
-1133
-00:54:47,640 --> 00:54:49,240
+1069
+00:54:47,530 --> 00:54:49,090
 It's almost like magic.
 
-1134
-00:54:49,240 --> 00:54:56,560
-dp is essentially an idea of using local brute force.
+1070
+00:54:49,090 --> 00:54:56,455
+dp-- dp is essentially an idea
+of using local brute force.
 
-1135
-00:55:02,279 --> 00:55:06,419
-And by defining a small number of subproblems up front,
+1071
+00:55:02,200 --> 00:55:06,440
+And by defining a small number
+of sub-problems up front--
 
-1136
-00:55:06,419 --> 00:55:09,439
-and as long as I stay within those subproblems,
+1072
+00:55:06,440 --> 00:55:09,370
+and as long as I stay
+within those sub problems,
 
-1137
-00:55:09,439 --> 00:55:12,899
-as long as I'm always recursing into this polynomial space,
+1073
+00:55:09,370 --> 00:55:12,820
+as long as I'm always recursing
+into this polynomial space,
 
-1138
-00:55:12,899 --> 00:55:15,580
-I end up only doing polynomial work,
+1074
+00:55:12,820 --> 00:55:15,425
+I end up only doing
+polynomial work,
 
-1139
-00:55:15,580 --> 00:55:17,819
-even though I'm in some sense exploring exponentially
+1075
+00:55:15,425 --> 00:55:17,050
+even though I'm in
+some sense exploring
 
-1140
-00:55:17,819 --> 00:55:18,439
-many options.
+1076
+00:55:17,050 --> 00:55:19,570
+exponentially many options.
 
-1141
-00:55:19,240 --> 00:55:22,399
-And it's because what I do to this pin
+1077
+00:55:19,570 --> 00:55:22,300
+And it is because
+what I do to this pin
 
-1142
-00:55:22,399 --> 00:55:26,220
-doesn't depend too much to what I do to a pin much later.
+1078
+00:55:22,300 --> 00:55:26,410
+doesn't depend too much to
+what I do to a pin much later.
 
-1143
-00:55:26,220 --> 00:55:31,819
-And there's a lot of intuition going on here for when dp works.
+1079
+00:55:26,410 --> 00:55:30,520
+There's a lot of intuition
+going on here for what--
 
-1144
-00:55:31,819 --> 00:55:36,439
-But we're going to see a lot more examples of that coming up.
+1080
+00:55:30,520 --> 00:55:31,767
+when DP works.
 
-1145
-00:55:36,439 --> 00:55:38,819
-And I just want to mention that the intuition for how
+1081
+00:55:31,767 --> 00:55:33,850
+But we're going to see a
+lot more examples of that
 
-1146
-00:55:38,819 --> 00:55:41,720
-to write a recurrence like this is to think about,
+1082
+00:55:33,850 --> 00:55:36,370
+coming up.
 
-1147
-00:55:41,720 --> 00:55:43,200
-in the case of suffixes, you always
+1083
+00:55:36,370 --> 00:55:38,740
+And I just want to mention
+the intuition for how
 
-1148
-00:55:43,200 --> 00:55:45,000
-want to think about the first item, or maybe
+1084
+00:55:38,740 --> 00:55:40,210
+to write a recurrence
+like this is
 
-1149
-00:55:45,000 --> 00:55:46,279
-the first couple items.
+1085
+00:55:40,210 --> 00:55:42,628
+to think about-- in
+the case of suffixes,
 
-1150
-00:55:46,279 --> 00:55:48,279
-In the case of prefixes, you always think about the last item.
+1086
+00:55:42,628 --> 00:55:44,920
+you always want to think
+about the first item, or maybe
 
-1151
-00:55:48,279 --> 00:55:49,220
-And in the case of prefixes, you always think about the last item.
+1087
+00:55:44,920 --> 00:55:46,210
+the first couple of items.
 
-1152
-00:55:49,240 --> 00:55:52,939
-And for substrings, it could be any item, maybe in the middle.
+1088
+00:55:46,210 --> 00:55:49,150
+The case of prefixes, you always
+think about the last item.
 
-1153
-00:55:52,939 --> 00:55:55,020
-If I remove an item from the middle of a substring,
+1089
+00:55:49,150 --> 00:55:52,845
+And for substrings, it could be
+any item-- maybe in the middle.
 
-1154
-00:55:55,020 --> 00:55:57,839
-I get two substrings, so I can recurse.
+1090
+00:55:52,845 --> 00:55:54,970
+If I remove an item from
+the middle of a substring,
 
-1155
-00:55:57,839 --> 00:56:00,100
-Here, or in general, what we want to do
+1091
+00:55:54,970 --> 00:55:57,760
+I get two substrings,
+so I can recurse.
 
-1156
-00:56:00,100 --> 00:56:03,560
-is identify some feature of the solution
+1092
+00:55:57,760 --> 00:56:00,040
+Here or in general,
+what we want to do
 
-1157
-00:56:03,560 --> 00:56:06,879
-that if we knew that feature, we would be done.
+1093
+00:56:00,040 --> 00:56:03,460
+is identify some
+feature of the solution
 
-1158
-00:56:06,879 --> 00:56:09,479
-We would reduce to a smaller subproblem.
+1094
+00:56:03,460 --> 00:56:06,820
+that if we knew that
+feature we would be done.
 
-1159
-00:56:09,479 --> 00:56:11,379
-In this case, we just say, well, what
+1095
+00:56:06,820 --> 00:56:09,440
+We would reduce to a
+smaller sub problem.
 
-1160
-00:56:11,379 --> 00:56:15,180
-are the possible things I could do to the first pin?
+1096
+00:56:09,440 --> 00:56:11,320
+In this case, we
+just say, well, what
 
-1161
-00:56:15,180 --> 00:56:16,859
+1097
+00:56:11,320 --> 00:56:15,070
+are the possible things I
+could do to the first pin?
+
+1098
+00:56:15,070 --> 00:56:16,720
 There are three options.
 
-1162
-00:56:16,859 --> 00:56:19,040
-If I knew which option it was, I would be done.
+1099
+00:56:16,720 --> 00:56:18,970
+If I knew which option
+it was, I would be done.
 
-1163
-00:56:19,040 --> 00:56:21,660
-I could recurse and do my addition.
+1100
+00:56:18,970 --> 00:56:21,550
+I could recurse
+and do my addition.
 
-1164
-00:56:21,660 --> 00:56:23,759
-Now, I don't know which thing I want to do.
+1101
+00:56:21,550 --> 00:56:23,620
+Now, I don't know which
+thing I want to do.
 
-1165
-00:56:23,759 --> 00:56:26,640
-So just try them all and take the max.
+1102
+00:56:23,620 --> 00:56:26,458
+So I just try them
+all and take the max.
 
-1166
-00:56:26,640 --> 00:56:28,340
-And if you're maximizing, you take the max.
+1103
+00:56:26,458 --> 00:56:28,250
+And if you're maximizing,
+you take the max.
 
-1167
-00:56:28,340 --> 00:56:29,900
-If you're minimizing, you take the min.
+1104
+00:56:28,250 --> 00:56:29,875
+If you're minimizing,
+you take the min.
 
-1168
-00:56:29,900 --> 00:56:32,520
-Sometimes you take an or or an and.
+1105
+00:56:29,875 --> 00:56:32,380
+Sometimes you take
+an or or an and.
 
-1169
-00:56:32,520 --> 00:56:34,480
-There might be some combination function.
+1106
+00:56:32,380 --> 00:56:34,360
+There might be some
+combination function.
 
-1170
-00:56:34,480 --> 00:56:36,120
-For optimization problems where you're
+1107
+00:56:34,360 --> 00:56:36,040
+For optimization
+problems where you're
 
-1171
-00:56:36,120 --> 00:56:37,660
-trying to maximize or minimize something,
+1108
+00:56:36,040 --> 00:56:37,570
+trying to maximize or
+minimize something,
 
-1172
-00:56:37,660 --> 00:56:39,500
-like shortest paths we're trying to minimize,
+1109
+00:56:37,570 --> 00:56:39,487
+like shortest paths
+you're trying to minimize,
 
-1173
-00:56:39,500 --> 00:56:40,660
-we put a min here.
+1110
+00:56:39,487 --> 00:56:40,670
+we put them in here.
 
-1174
-00:56:40,660 --> 00:56:42,940
+1111
+00:56:40,670 --> 00:56:42,760
 So usually it's min or max.
 
-1175
-00:56:42,940 --> 00:56:46,259
+1112
+00:56:42,760 --> 00:56:46,120
 And this is extremely powerful.
 
-1176
-00:56:46,259 --> 00:56:48,400
-All you need to do, the hard part,
+1113
+00:56:46,120 --> 00:56:47,590
+All you need to do--
 
-1177
-00:56:49,040 --> 00:56:50,640
-is to do the next thing.
+1114
+00:56:47,590 --> 00:56:50,680
+the hard part is this
+inspired design part
 
-1178
-00:56:50,640 --> 00:56:53,740
-Now, this is the most complex, most complex,
+1115
+00:56:50,680 --> 00:56:54,640
+where you say, what do I
+need to know that would
 
-1179
-00:56:53,740 --> 00:56:56,600
-and most creative, and most exciting part of this.
-
-1180
-00:56:56,600 --> 00:57:01,100
-And it's the most dynamic part of this inspired design part,
-
-1181
-00:57:01,100 --> 00:57:04,860
-where you say, what do I need to know that would
-
-1182
-00:57:04,860 --> 00:57:06,440
+1116
+00:56:54,640 --> 00:56:56,180
 let me solve my problem?
 
-1183
-00:57:06,440 --> 00:57:09,440
-And if you can identify that and the number of choices
+1117
+00:56:56,180 --> 00:56:58,900
+And if you can identify that
+and the number of choices
 
-1184
-00:57:09,440 --> 00:57:12,540
-for what you need to know is polynomial,
+1118
+00:56:58,900 --> 00:57:01,900
+for what you need to
+know is polynomial,
 
-1185
-00:57:12,540 --> 00:57:16,540
-then you will be able to get a polynomial dynamic program.
+1119
+00:57:01,900 --> 00:57:05,710
+then you will be able to get
+a polynomial dynamic program.
 
-1186
-00:57:16,540 --> 00:57:17,500
+1120
+00:57:05,710 --> 00:57:06,730
 That's the intuition.
 
-1187
-00:57:17,500 --> 00:57:18,900
-We'll see a lot more examples in the next three lectures.
-
+1121
+00:57:06,730 --> 00:57:10,620
+You'll see a lot more examples
+in the next three lectures.

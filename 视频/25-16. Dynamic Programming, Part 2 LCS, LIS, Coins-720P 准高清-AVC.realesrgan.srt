@@ -1,3551 +1,5294 @@
-﻿1
-00:00:13,020 --> 00:00:16,840
-All right, welcome back to 006
-Dynamic Programming. We're now
+1
+00:00:00,000 --> 00:00:02,470
+[SQUEAKING]
 
 2
-00:00:17,700 --> 00:00:18,980
-in step two out of four.
+00:00:02,470 --> 00:00:04,446
+[RUSTLING]
 
 3
-00:00:19,540 --> 00:00:26,240
-Going to see a bunch more examples, three more examples of that dynamic
-programming. Longest common subsequence, longest increasing subsequence, and
+00:00:04,446 --> 00:00:06,916
+[CLICKING]
 
 4
-00:00:26,240 --> 00:00:30,100
-kind of a made up problem
-from 006, alternating coin game.
+00:00:12,850 --> 00:00:14,740
+ERIK DEMAINE: All right
+welcome back to 006,
 
 5
-00:00:31,200 --> 00:00:39,800
-And through those examples, we're going to explore a few new ideas, things
-we haven't seen in action before yet. Dealing with multiple sequences
+00:00:14,740 --> 00:00:16,239
+Dynamic Programming.
 
 6
-00:00:39,800 --> 00:00:44,440
-instead of just one, dealing with substrings
-of sequences instead of prefixes and suffixes,
+00:00:16,239 --> 00:00:19,390
+We're now in step
+two out of four--
 
 7
-00:00:45,160 --> 00:00:48,160
-parent pointers so we can recover
-solutions, like in shortest paths.
+00:00:19,390 --> 00:00:21,100
+going to see a bunch
+more examples--
 
 8
-00:00:48,900 --> 00:00:53,980
-And a big one, which will mostly be fleshed out in the
-next lecture, is subproblem constraint and expansion.
+00:00:21,100 --> 00:00:23,320
+three more examples of
+dynamic programming--
 
 9
-00:00:54,820 --> 00:00:57,980
-This is all part of
-the sort bot paradigm.
+00:00:23,320 --> 00:00:25,900
+longest common subsequence,
+longest increasing subsequence,
 
 10
-00:00:59,280 --> 00:01:00,720
-Remember, subproblems,
+00:00:25,900 --> 00:00:28,990
+and kind of a made
+up problem from 006,
 
 11
-00:01:01,300 --> 00:01:02,020
-relations,
+00:00:28,990 --> 00:00:30,910
+alternating coin game.
 
 12
-00:01:04,160 --> 00:01:07,060
-topological order, base case,
-original problem, and time.
+00:00:30,910 --> 00:00:32,980
+And through those
+examples, we're
 
 13
-00:01:08,000 --> 00:01:15,320
-Here is subproblems and relations. I've written down both what these things
-are and the sort of key lessons we got from the first dynamic programming
+00:00:32,980 --> 00:00:36,760
+going to explore a
+few new ideas, things
 
 14
-00:01:15,320 --> 00:01:22,520
-lecture. Namely, we want to split up our problem into multiple subproblems.
-And if your input is a sequence, that's the main case we've seen so far,
+00:00:36,760 --> 00:00:38,830
+we haven't seen in action
+before yet-- dealing
 
 15
-00:01:23,060 --> 00:01:26,800
+00:00:38,830 --> 00:00:40,990
+with multiple sequences,
+instead of just one;
+
+16
+00:00:40,990 --> 00:00:42,880
+dealing with substrings
+of sequences,
+
+17
+00:00:42,880 --> 00:00:45,190
+instead of prefixes
+and suffixes;
+
+18
+00:00:45,190 --> 00:00:47,200
+parent pointers so we
+can recover solutions,
+
+19
+00:00:47,200 --> 00:00:48,580
+like in shortest paths.
+
+20
+00:00:48,580 --> 00:00:51,220
+And a big one, which will
+mostly be fleshed out
+
+21
+00:00:51,220 --> 00:00:53,290
+in the next lecture, is
+subproblem constraint
+
+22
+00:00:53,290 --> 00:00:55,030
+and expansion.
+
+23
+00:00:55,030 --> 00:00:59,080
+This is all part of
+the SRTBOT paradigm--
+
+24
+00:00:59,080 --> 00:01:04,900
+remember, subproblems,
+relations, topological order,
+
+25
+00:01:04,900 --> 00:01:07,780
+base case, original
+problem, and time.
+
+26
+00:01:07,780 --> 00:01:09,520
+Here is subproblems
+and relations.
+
+27
+00:01:09,520 --> 00:01:11,500
+I've written down both
+what these things are
+
+28
+00:01:11,500 --> 00:01:15,340
+and the key lessons we got from
+the first dynamic programming
+
+29
+00:01:15,340 --> 00:01:16,060
+lecture.
+
+30
+00:01:16,060 --> 00:01:18,400
+Namely, we want to split up
+our problem into multiple
+
+31
+00:01:18,400 --> 00:01:20,980
+subproblems, and if your
+input is a sequence--
+
+32
+00:01:20,980 --> 00:01:24,130
+that's the main case
+we've seen so far--
+
+33
+00:01:24,130 --> 00:01:27,130
 like the bowling
 problem, for example,
 
-16
-00:01:27,300 --> 00:01:31,720
-then the natural subproblems we're going to
-try are prefixes, suffixes, or substrings.
-
-17
-00:01:32,500 --> 00:01:38,600
-Prefixes and suffixes are nice because there's few of them. There's
-only a linear number of them. In general, we want a polynomial number.
-
-18
-00:01:39,620 --> 00:01:42,420
-Sometimes you can get away with one of
-these. They're usually about the same.
-
-19
-00:01:44,420 --> 00:01:47,840
-Sometimes you need substrings.
-There's quadratically many of those.
-
-20
-00:01:49,200 --> 00:01:51,460
-Then once you set up
-the subproblems, which
-
-21
-00:01:52,890 --> 00:01:54,280
-it's easy to set up subproblems,
-
-22
-00:01:55,080 --> 00:02:01,180
-but hard to do it right. To test whether you did it
-right is, can I write a recurrence relation that relates
-
-23
-00:02:01,720 --> 00:02:05,220
-one subproblem solution to
-smaller subproblem solutions?
-
-24
-00:02:05,780 --> 00:02:13,530
-And the general trick for doing this is to identify some feature of the
-solution you're looking for. So you're trying to solve some subproblem.
-
-25
-00:02:14,220 --> 00:02:21,420
-And you try to ask a question whose answer would let you reduce to a
-smaller subproblem. So if you can figure out what that question is, and that
-
-26
-00:02:21,440 --> 00:02:27,380
-question only has a polynomial number of answers, then boom. And you've
-only got polynomial number of subproblems, then you will get a polynomial
-
-27
-00:02:27,380 --> 00:02:27,960
-running time.
-
-28
-00:02:29,180 --> 00:02:29,860
-I think another
-
-29
-00:02:30,560 --> 00:02:37,810
-way to say this, we just locally brute force all possible answers to
-whatever question we come up with, as long as there's polynomially many.
-
-30
-00:02:38,900 --> 00:02:41,280
-And then each of them is
-going to recursively call
-
-31
-00:02:42,060 --> 00:02:49,980
-the smaller subproblems. But because we memoize, we'll only solve each
-subproblem once. And so in the end, the running time will be at most the
-
-32
-00:02:49,980 --> 00:02:53,700
-number of subproblems times the non
--recursive work done in that relation.
-
-33
-00:02:54,640 --> 00:02:59,140
-For that to work, of course, the relations
-between subproblems must be acyclic.
-
 34
-00:02:59,720 --> 00:03:03,680
-So we'd like to give an explicit topological
-order. Usually it's a couple of for loops.
+00:01:27,130 --> 00:01:29,650
+then the natural
+subproblems to try
 
 35
-00:03:04,410 --> 00:03:07,900
-But this is a topological
-order in the subproblem DAG,
+00:01:29,650 --> 00:01:32,200
+are prefixes, suffixes,
+or substrings.
 
 36
-00:03:08,420 --> 00:03:16,680
-which I defined somewhat informally last time. But the vertices are
-subproblems. And I want to draw an edge from a smaller problem to a bigger
+00:01:32,200 --> 00:01:35,188
+Prefixes and suffixes are nice,
+because there's few of them.
 
 37
-00:03:16,680 --> 00:03:17,380
-problem, meaning
+00:01:35,188 --> 00:01:36,730
+There's only a linear
+number of them.
 
 38
-00:03:18,040 --> 00:03:18,360
-that if
+00:01:36,730 --> 00:01:39,455
+In general, we want
+a polynomial number.
 
 39
-00:03:19,060 --> 00:03:27,760
-evaluating B in this relation calls A, then I'll draw an arrow from A
-to B, from the things I need to do first to the things I'll do later.
+00:01:39,455 --> 00:01:41,330
+Sometimes you can get
+away with one of these.
 
 40
-00:03:29,280 --> 00:03:30,300
-And the topological order
+00:01:41,330 --> 00:01:43,750
+They're usually about the same.
 
 41
-00:03:30,900 --> 00:03:35,400
-will be ready by the time I try to
-compute B. I will have already computed A.
+00:01:43,750 --> 00:01:46,060
+Sometimes you need substrings.
 
 42
-00:03:37,340 --> 00:03:39,580
+00:01:46,060 --> 00:01:48,980
+There's quadratically
+many of those.
+
+43
+00:01:48,980 --> 00:01:53,020
+Then, once you set up
+the subproblems, which--
+
+44
+00:01:53,020 --> 00:01:54,940
+it's easy to set
+up some problems,
+
+45
+00:01:54,940 --> 00:01:56,680
+but hard to do it right--
+
+46
+00:01:56,680 --> 00:01:58,420
+to test whether you
+did it right is,
+
+47
+00:01:58,420 --> 00:02:00,400
+can I write a
+recurrence relation
+
+48
+00:02:00,400 --> 00:02:04,600
+that relates one subproblem
+solution to smaller subproblems
+
+49
+00:02:04,600 --> 00:02:05,620
+solutions?
+
+50
+00:02:05,620 --> 00:02:07,390
+And the general
+trick for doing this
+
+51
+00:02:07,390 --> 00:02:11,530
+is to identify some feature
+of the solution you're
+
+52
+00:02:11,530 --> 00:02:12,200
+looking for.
+
+53
+00:02:12,200 --> 00:02:13,990
+So you're trying to
+solve some subproblem,
+
+54
+00:02:13,990 --> 00:02:17,710
+and you try to ask a question
+whose answer would let you
+
+55
+00:02:17,710 --> 00:02:19,112
+reduce to a smaller subproblem.
+
+56
+00:02:19,112 --> 00:02:21,070
+So if you can figure out
+what that question is,
+
+57
+00:02:21,070 --> 00:02:23,618
+and that question only has a
+polynomial number of answers,
+
+58
+00:02:23,618 --> 00:02:25,660
+then boom-- and you've
+only got polynomial number
+
+59
+00:02:25,660 --> 00:02:28,730
+of subproblems, then you will
+get a polynomial running time.
+
+60
+00:02:28,730 --> 00:02:31,810
+So I have, I think,
+another way to say this.
+
+61
+00:02:31,810 --> 00:02:34,450
+We just locally brute
+force all possible answers
+
+62
+00:02:34,450 --> 00:02:36,490
+to whatever question
+we come up with,
+
+63
+00:02:36,490 --> 00:02:38,740
+as long as there's
+polynomially many.
+
+64
+00:02:38,740 --> 00:02:43,180
+And then each of them is going
+to recursively call the smaller
+
+65
+00:02:43,180 --> 00:02:45,190
+subproblems, but
+because we memoize,
+
+66
+00:02:45,190 --> 00:02:47,110
+we'll only solve
+each subproblem once.
+
+67
+00:02:47,110 --> 00:02:48,760
+And so on the end,
+the running time
+
+68
+00:02:48,760 --> 00:02:50,770
+will be, at most, the
+number of subproblems
+
+69
+00:02:50,770 --> 00:02:54,910
+times the non-recursive
+work done in that relation.
+
+70
+00:02:54,910 --> 00:02:58,120
+For that to work, of course, the
+relations between subproblems
+
+71
+00:02:58,120 --> 00:03:00,850
+must be acyclic, so
+we'd like to give
+
+72
+00:03:00,850 --> 00:03:02,380
+an explicit topological order.
+
+73
+00:03:02,380 --> 00:03:04,900
+Usually it's a
+couple of for loops.
+
+74
+00:03:04,900 --> 00:03:07,450
+But this is a topological
+order in the subproblem
+
+75
+00:03:07,450 --> 00:03:11,240
+DAG, which I defined somewhat
+informally last time.
+
+76
+00:03:11,240 --> 00:03:11,740
+the.
+
+77
+00:03:11,740 --> 00:03:13,840
+Vertices are
+subproblems, and I want
+
+78
+00:03:13,840 --> 00:03:17,180
+to draw an edge from a smaller
+problem to a bigger problem,
+
+79
+00:03:17,180 --> 00:03:22,270
+meaning that, if evaluating
+b in this relation calls a,
+
+80
+00:03:22,270 --> 00:03:24,070
+then I'll draw an
+arrow from a to b,
+
+81
+00:03:24,070 --> 00:03:26,890
+from the things I need
+to do first to the things
+
+82
+00:03:26,890 --> 00:03:28,880
+I'll do later.
+
+83
+00:03:28,880 --> 00:03:31,150
+So then topological
+order will be
+
+84
+00:03:31,150 --> 00:03:34,060
+ready-- by the time
+I try to compute b,
+
+85
+00:03:34,060 --> 00:03:37,220
+I will have already computed a.
+
+86
+00:03:37,220 --> 00:03:39,860
 And of course, the relation
 also needs base cases.
 
-43
-00:03:40,160 --> 00:03:44,990
-And then sometimes the original problem we
-want to solve is just one of those subproblems.
+87
+00:03:39,860 --> 00:03:43,940
+And then sometimes the original
+problem we want to solve
 
-44
-00:03:45,700 --> 00:03:50,640
-Sometimes we need to combine multiple. We'll see
-that today. So that's review of this framework.
+88
+00:03:43,940 --> 00:03:45,410
+is just one of
+those subproblems.
 
-45
-00:03:51,540 --> 00:03:53,420
+89
+00:03:45,410 --> 00:03:47,010
+Sometimes we need
+to combine multiple.
+
+90
+00:03:47,010 --> 00:03:48,630
+We'll see that today.
+
+91
+00:03:48,630 --> 00:03:51,770
+So that's a review
+of this framework.
+
+92
+00:03:51,770 --> 00:03:55,430
 And let's dive into
-
-46
-00:03:53,980 --> 00:03:54,940
 longest common subsequence.
 
-47
-00:04:07,420 --> 00:04:14,460
-It even has applications to things like computational biology. You
-have two DNA sequences. You want to measure how in common they are.
+93
+00:03:58,060 --> 00:03:59,665
+This is kind of a
+classic problem.
 
-48
-00:04:15,180 --> 00:04:18,440
-One version of that, you might
-see other versions in recitation,
+94
+00:04:07,280 --> 00:04:09,700
+It even has
+applications to things
 
-49
-00:04:19,420 --> 00:04:25,620
-called edit distance. This is sort of a simplest,
-cleanest version where I give you two sequences. I have an
+95
+00:04:09,700 --> 00:04:11,050
+like computational biology.
 
-50
-00:04:26,420 --> 00:04:27,020
-example here.
+96
+00:04:11,050 --> 00:04:12,490
+You have two DNA sequences.
 
-51
-00:04:29,000 --> 00:04:31,300
+97
+00:04:12,490 --> 00:04:15,250
+You want to measure
+how in common they are.
+
+98
+00:04:15,250 --> 00:04:16,660
+One version of that--
+
+99
+00:04:16,660 --> 00:04:19,209
+might see other
+versions in recitation--
+
+100
+00:04:19,209 --> 00:04:22,540
+called edit distance-- this is
+a simplest, cleanest version,
+
+101
+00:04:22,540 --> 00:04:24,990
+where I give you two sequences--
+
+102
+00:04:24,990 --> 00:04:28,880
+I have an example here.
+
+103
+00:04:28,880 --> 00:04:31,090
 So for example, it could
 be a sequence of letters.
 
-52
-00:04:35,400 --> 00:04:41,160
+104
+00:04:37,010 --> 00:04:41,950
 So my first sequence
-spells hieroglyphology,
+spells hieroglyphology--
 
-53
-00:04:42,180 --> 00:04:42,750
+105
+00:04:41,950 --> 00:04:43,450
 study of hieroglyphs.
 
-54
-00:04:43,660 --> 00:04:47,880
+106
+00:04:43,450 --> 00:04:47,950
 And second sequence
 spells Michelangelo.
 
-55
-00:04:52,540 --> 00:04:58,800
-And what I'd like is a subsequence. So remember,
-substring has to be some continuous range,
+107
+00:04:52,390 --> 00:04:54,630
+And what I'd like
+is a subsequence.
 
-56
-00:04:59,550 --> 00:05:00,100
+108
+00:04:54,630 --> 00:04:58,780
+So remember, substring has
+to be some continuous range,
+
+109
+00:04:58,780 --> 00:05:00,400
 some interval.
 
-57
-00:05:00,800 --> 00:05:03,700
-Subsequence, you can take
-any subset of the letters
+110
+00:05:00,400 --> 00:05:03,010
+Subsequence-- you
+can take any subset
 
-58
-00:05:04,300 --> 00:05:10,460
-in your sequence or any subset of the items in your sequence.
-So you can have blanks in between. You can skip over items.
+111
+00:05:03,010 --> 00:05:05,860
+of the letters in your
+sequence or any subset
 
-59
-00:05:11,260 --> 00:05:14,080
-And so what we want
-is the longest sequence
+112
+00:05:05,860 --> 00:05:07,130
+of the items in your sequence.
 
-60
-00:05:14,580 --> 00:05:23,280
-that is a subsequence of both the first string, the first sequence, and
-the second string. And if you stare at this long enough, the longest common
+113
+00:05:07,130 --> 00:05:09,490
+So you can have
+blanks in between.
 
-61
-00:05:23,280 --> 00:05:27,360
-subsequence, I don't think it's unique, but
-there is a longest common subsequence, which
+114
+00:05:09,490 --> 00:05:11,110
+You can skip over items.
 
-62
-00:05:30,360 --> 00:05:32,880
-is hello, hiding in there.
+115
+00:05:11,110 --> 00:05:14,440
+And so what we want is
+the longest sequence
 
-63
-00:05:35,140 --> 00:05:37,900
+116
+00:05:14,440 --> 00:05:17,650
+that is a subsequence of
+both the first string,
+
+117
+00:05:17,650 --> 00:05:19,910
+the first sequence,
+and the second string.
+
+118
+00:05:19,910 --> 00:05:22,000
+And if you stare at
+this long enough,
+
+119
+00:05:22,000 --> 00:05:24,250
+the longest common subsequence--
+
+120
+00:05:24,250 --> 00:05:25,750
+I don't think it's
+unique, but there
+
+121
+00:05:25,750 --> 00:05:32,830
+is a longest common sequence,
+which is hello hiding in there.
+
+122
+00:05:35,560 --> 00:05:38,440
 And that is a longest
 common subsequence.
 
-64
-00:05:38,580 --> 00:05:41,490
-So given that
-input, the goal is to
-
-65
-00:05:43,420 --> 00:05:48,890
-compute hello, or whatever the longest common subsequence
-is. So we're given, write this down carefully,
-
-66
-00:05:49,540 --> 00:05:53,320
-given two sequences,
-let me name them, A and B.
-
-67
-00:05:57,760 --> 00:06:04,320
-We want to find the
-longest sequence L
-
-68
-00:06:07,980 --> 00:06:11,160
-that's a subsequence
-of both A and B.
-
-69
-00:06:16,260 --> 00:06:17,780
-So that's the
-problem definition.
-
-70
-00:06:19,300 --> 00:06:21,820
-And we're going to see how to
-solve it using dynamic programming.
-
-71
-00:06:23,840 --> 00:06:24,280
-And
-
-72
-00:06:24,860 --> 00:06:27,550
-whereas in the bowling
-problem, we just had a single,
-
-73
-00:06:28,120 --> 00:06:28,730
-sequence of numbers,
-
-74
-00:06:29,600 --> 00:06:33,180
-the values of the bowling
-pins, here we have two sequences.
-
-75
-00:06:33,920 --> 00:06:35,000
-And so we need a new trick.
-
-76
-00:06:36,580 --> 00:06:37,280
-Before we said, OK,
-
-77
-00:06:38,590 --> 00:06:42,800
-if our input consists of a single sequence,
-we'll try prefixes, suffixes, or substrings.
-
-78
-00:06:43,480 --> 00:06:50,990
-Now we've got two sequences. So somehow we
-need to combine multiple inputs together.
-
-79
-00:06:53,200 --> 00:06:54,300
-And so
-
-80
-00:06:55,760 --> 00:06:56,760
-here's a general trick.
-
-81
-00:06:58,040 --> 00:06:59,900
-Some problems for
-
-82
-00:07:00,600 --> 00:07:02,840
-multiple inputs.
-
-83
-00:07:04,880 --> 00:07:05,780
-It's a very simple trick.
-
-84
-00:07:06,980 --> 00:07:10,620
-We just take the product,
-
-85
-00:07:11,620 --> 00:07:12,260
-multiply
-
-86
-00:07:14,700 --> 00:07:16,340
-the subproblem spaces.
-
-87
-00:07:21,010 --> 00:07:23,560
-In the sense of
-cross product of sets,
-
-88
-00:07:24,940 --> 00:07:27,000
-and in particular from an
-accommodatorial perspective,
-
-89
-00:07:27,560 --> 00:07:31,080
-so we have sort of two inputs, the
-first sequence A and the second sequence B.
-
-90
-00:07:31,680 --> 00:07:39,440
-For each of them, there's a natural choice, or there's three natural choices.
-We could do one of these. I will choose suffixes for A and suffixes for
-
-91
-00:07:39,440 --> 00:07:42,800
-B. You could do some other combination,
-but that would be enough for here.
-
-92
-00:07:43,480 --> 00:07:51,360
-And then I want to multiply these spaces, meaning the number of subproblems
-is going to be the product of the number of suffixes here times the
-
-93
-00:07:51,360 --> 00:07:52,530
-number of suffixes here.
-
-94
-00:07:54,020 --> 00:07:59,880
-And in other words, every subproblem
-in LCS is going to be a pair of suffixes.
-
-95
-00:08:00,380 --> 00:08:03,320
-So let me write that down.
-
-96
-00:08:04,760 --> 00:08:06,440
-So for LCS,
-
-97
-00:08:09,300 --> 00:08:16,760
-our subproblems are
-
-98
-00:08:17,500 --> 00:08:19,640
-L of ij.
-
-99
-00:08:20,470 --> 00:08:30,300
-This is going to be the longest common subsequence of the
-suffix of A starting at i and the suffix of B starting at j.
-
-100
-00:08:31,380 --> 00:08:33,039
-And just to be clear
-
-101
-00:08:34,100 --> 00:08:35,059
-how many there are,
-
-102
-00:08:35,760 --> 00:08:38,980
-I'll give the
-ranges for i and j.
-
-103
-00:08:41,980 --> 00:08:44,980
-Not going to assume the sequences are
-the same length, like in the example.
-
-104
-00:08:47,100 --> 00:08:55,980
-So I'll write lengths of A and lengths of B. I like to include the empty
-suffix. So when j equals the length of B, that's zero items in it, because
-
-105
-00:08:55,980 --> 00:08:59,680
-that makes for really easy base cases. So
-I'd like to include those in my subproblems.
-
-106
-00:09:01,040 --> 00:09:04,480
-So that was the S in sort bot.
-
-107
-00:09:05,260 --> 00:09:10,460
-Now I claim that that set of
-subproblems is enough to do a relation,
-
-108
-00:09:13,070 --> 00:09:14,560
-recursive relation among them.
-
-109
-00:09:15,540 --> 00:09:17,980
-So I'd like to solve
-every subproblem Lij.
-
-110
-00:09:20,060 --> 00:09:28,200
-And relation is actually pretty simple, but
-it's maybe not so obvious. So the idea is
-
-111
-00:09:29,480 --> 00:09:34,360
-because we're looking at suffixes, we should always
-think about what happens in the first letter.
-
-112
-00:09:36,160 --> 00:09:38,820
-Because if we remove that first
-letter, then we get a smaller suffix.
-
-113
-00:09:39,620 --> 00:09:43,460
-If you're doing prefixes, you should always look at the
-last letter. Either one would work for this problem.
-
-114
-00:09:44,880 --> 00:09:49,500
-So we're doing suffixes. So we
-look at A of i, and we look at B of j.
-
-115
-00:09:54,440 --> 00:10:00,060
-That's the first letter in the suffix A
-starting at i and the suffix B starting at j.
-
-116
-00:10:01,140 --> 00:10:05,450
-And there are two cases. They
-could be equal or different.
-
-117
-00:10:08,550 --> 00:10:12,380
-I think the easier case to think
-about is when they're different.
-
-118
-00:10:13,140 --> 00:10:20,760
-So like in hieroglyphology and Michelangelo, if we look at the whole
-string, say, the first letter in the top one is H. The first letter in the
-
-119
-00:10:20,760 --> 00:10:22,860
-second one is M. Those
-are different letters.
-
-120
-00:10:24,400 --> 00:10:28,320
-And one of those letters is
-not in the common subsequence
-
-121
-00:10:28,880 --> 00:10:29,500
-because they don't match.
-
-122
-00:10:30,140 --> 00:10:36,200
-I can't start with an H. Well, I can start with
-an H. I could start with an M, but I can't start
-
 123
-00:10:36,720 --> 00:10:37,300
-with both.
+00:05:38,440 --> 00:05:44,410
+So given that input, the
+goal is to compute hello,
 
 124
-00:10:37,940 --> 00:10:40,300
-One of those letters is not
-in the output. In this example,
+00:05:44,410 --> 00:05:46,420
+or whatever the longest
+common subsequence is.
 
 125
-00:10:40,980 --> 00:10:41,360
-it's M.
+00:05:46,420 --> 00:05:49,660
+So we're given-- write
+this down carefully--
 
 126
-00:10:42,620 --> 00:10:44,500
-But I don't know which one.
+00:05:49,660 --> 00:05:50,890
+given two sequences.
 
 127
-00:10:45,040 --> 00:10:46,270
-So I have this question.
+00:05:50,890 --> 00:05:58,120
+Let me name them
+A and B. We want
 
 128
-00:10:47,180 --> 00:10:48,760
+00:05:58,120 --> 00:06:08,290
+to find the longest
+sequence L that's
+
+129
+00:06:08,290 --> 00:06:18,862
+a subsequence both A and B. So
+that's the problem definition,
+
+130
+00:06:18,862 --> 00:06:20,320
+and we're going to
+see how to solve
+
+131
+00:06:20,320 --> 00:06:23,620
+it using dynamic programming.
+
+132
+00:06:23,620 --> 00:06:26,440
+And whereas, in the
+bowling problem,
+
+133
+00:06:26,440 --> 00:06:29,980
+we just had a single
+sequence of numbers--
+
+134
+00:06:29,980 --> 00:06:31,780
+the values of the bowling pins--
+
+135
+00:06:31,780 --> 00:06:33,700
+here we have two sequences.
+
+136
+00:06:33,700 --> 00:06:36,340
+And so we need a new trick.
+
+137
+00:06:36,340 --> 00:06:39,108
+Before, we said, OK, if our
+subproblems-- or sorry--
+
+138
+00:06:39,108 --> 00:06:40,900
+if our input consists
+of a single sequence,
+
+139
+00:06:40,900 --> 00:06:43,330
+we'll try prefixes,
+suffixes, or substrings.
+
+140
+00:06:43,330 --> 00:06:45,370
+Now we've got two
+sequences, so somehow we
+
+141
+00:06:45,370 --> 00:06:53,090
+need to combine multiple
+inputs together.
+
+142
+00:06:53,090 --> 00:06:57,880
+And so here's a general trick--
+
+143
+00:06:57,880 --> 00:07:04,700
+subproblems for multiple inputs.
+
+144
+00:07:04,700 --> 00:07:07,120
+It's a very simple trick.
+
+145
+00:07:07,120 --> 00:07:16,045
+We just take the product,
+multiply the subproblem spaces.
+
+146
+00:07:21,020 --> 00:07:21,520
+OK.
+
+147
+00:07:21,520 --> 00:07:25,660
+In the sense of cross product
+of sets, and in particular,
+
+148
+00:07:25,660 --> 00:07:27,540
+from a combinatorial
+perspective--
+
+149
+00:07:27,540 --> 00:07:29,530
+so we have two inputs,
+the first sequence
+
+150
+00:07:29,530 --> 00:07:32,772
+A and the second sequence
+B. For each of them,
+
+151
+00:07:32,772 --> 00:07:35,230
+there's a natural choice, or
+there's three natural choices.
+
+152
+00:07:35,230 --> 00:07:36,272
+We could do one of these.
+
+153
+00:07:36,272 --> 00:07:39,640
+I will choose suffixes
+for A and suffixes for B.
+
+154
+00:07:39,640 --> 00:07:41,560
+You could do some
+other combination,
+
+155
+00:07:41,560 --> 00:07:43,660
+but that would be
+enough for here.
+
+156
+00:07:43,660 --> 00:07:45,550
+And then I want to
+multiply these spaces,
+
+157
+00:07:45,550 --> 00:07:47,860
+meaning the number
+of subproblems
+
+158
+00:07:47,860 --> 00:07:50,140
+is going to be the product
+of the number of suffixes
+
+159
+00:07:50,140 --> 00:07:53,810
+here times the number
+of suffixes here.
+
+160
+00:07:53,810 --> 00:07:57,500
+And in other words,
+every subproblem in LCS
+
+161
+00:07:57,500 --> 00:08:00,260
+is going to be a
+pair of suffixes.
+
+162
+00:08:00,260 --> 00:08:05,400
+So let me write that down.
+
+163
+00:08:05,400 --> 00:08:20,490
+So for LCS, our
+subproblems are L of i, j--
+
+164
+00:08:20,490 --> 00:08:22,860
+this is going to be the
+longest common subsequence--
+
+165
+00:08:22,860 --> 00:08:27,180
+of the suffix of A starting
+at i and the suffix of B
+
+166
+00:08:27,180 --> 00:08:28,110
+starting at j.
+
+167
+00:08:31,190 --> 00:08:35,750
+And just to be clear
+how many there are,
+
+168
+00:08:35,750 --> 00:08:38,960
+I'll give the
+ranges for i and j--
+
+169
+00:08:41,909 --> 00:08:43,320
+not going to assume
+the sequences
+
+170
+00:08:43,320 --> 00:08:46,980
+are the same length,
+like in the example.
+
+171
+00:08:46,980 --> 00:08:49,490
+So I'll write lengths of
+A and lengths of B. I like
+
+172
+00:08:49,490 --> 00:08:51,050
+to include the empty suffix.
+
+173
+00:08:51,050 --> 00:08:55,730
+So when j equals the length
+of B that's 0 items in it,
+
+174
+00:08:55,730 --> 00:08:58,000
+because that makes for
+really easy base cases.
+
+175
+00:08:58,000 --> 00:09:01,320
+So I'd like to include
+those in my problems.
+
+176
+00:09:01,320 --> 00:09:05,060
+So that was the S in SRTBOT.
+
+177
+00:09:05,060 --> 00:09:13,160
+Now I claim that set subproblems
+is enough to do a relation--
+
+178
+00:09:13,160 --> 00:09:15,480
+recursive relation among them.
+
+179
+00:09:15,480 --> 00:09:18,252
+So I'd like to solve
+every subproblems L i, j.
+
+180
+00:09:21,920 --> 00:09:23,780
+Relation is actually
+pretty simple,
+
+181
+00:09:23,780 --> 00:09:26,930
+but it's maybe not so obvious.
+
+182
+00:09:26,930 --> 00:09:30,800
+So the idea is, because
+we're looking at suffixes,
+
+183
+00:09:30,800 --> 00:09:32,750
+we should always
+think about what
+
+184
+00:09:32,750 --> 00:09:36,500
+happens in the first
+letter, because if we
+
+185
+00:09:36,500 --> 00:09:39,118
+remove that first letter,
+then we get a smaller suffix.
+
+186
+00:09:39,118 --> 00:09:40,910
+If you're doing prefixes,
+you should always
+
+187
+00:09:40,910 --> 00:09:41,910
+look at the last letter.
+
+188
+00:09:41,910 --> 00:09:44,910
+Either one would work
+for this problem.
+
+189
+00:09:44,910 --> 00:09:45,910
+So we're doing suffixes.
+
+190
+00:09:45,910 --> 00:09:49,480
+So we look at A of i
+and we look at B of j.
+
+191
+00:09:54,330 --> 00:09:58,290
+That's the first letter in
+the suffix A starting at i
+
+192
+00:09:58,290 --> 00:10:01,260
+and the suffix B starting at j.
+
+193
+00:10:01,260 --> 00:10:02,350
+And there are two cases.
+
+194
+00:10:02,350 --> 00:10:06,226
+They could be
+equal or different.
+
+195
+00:10:09,960 --> 00:10:11,760
+I think the easier
+case to think about is
+
+196
+00:10:11,760 --> 00:10:12,720
+when they're different.
+
+197
+00:10:12,720 --> 00:10:16,490
+So like in hieroglyphology
+and Michelangelo,
+
+198
+00:10:16,490 --> 00:10:18,768
+if we look at the whole
+string, say, the first letter
+
+199
+00:10:18,768 --> 00:10:21,060
+in the top one is H. The
+first letter in the second one
+
+200
+00:10:21,060 --> 00:10:22,920
+is M. Those are
+different letters,
+
+201
+00:10:22,920 --> 00:10:26,820
+so clearly, one of
+those letters is not
+
+202
+00:10:26,820 --> 00:10:29,850
+in the common subsequence,
+because they don't match.
+
+203
+00:10:29,850 --> 00:10:34,470
+I can't start with an H.
+Well, I can start with an H,
+
+204
+00:10:34,470 --> 00:10:38,000
+I could start with an M,
+but I can't start with both.
+
+205
+00:10:38,000 --> 00:10:39,750
+One of those letters
+is not in the output.
+
+206
+00:10:39,750 --> 00:10:44,950
+In this example, it's M.
+But I don't know which one,
+
+207
+00:10:44,950 --> 00:10:46,990
+so I have this question.
+
+208
+00:10:46,990 --> 00:10:49,120
 I want to identify
 some question.
 
-129
-00:10:49,400 --> 00:10:58,480
-And the question is, do I know that the H is not in the answer, or do I
-know that M is not in the answer, the final longest common subsequence?
+209
+00:10:49,120 --> 00:10:51,810
+And the question is, should I--
 
-130
-00:10:59,180 --> 00:11:01,460
+210
+00:10:51,810 --> 00:10:54,450
+do I know that the H is
+not in the answer or do
+
+211
+00:10:54,450 --> 00:10:56,490
+I know that M is
+not in the answer--
+
+212
+00:10:56,490 --> 00:10:59,070
+the final longest
+common subsequence?
+
+213
+00:10:59,070 --> 00:11:02,160
 We don't know which,
 so we'll just try both.
 
-131
-00:11:02,360 --> 00:11:07,400
-And then we're trying to maximize the length of
-our common subsequence. So we'll take the max
+214
+00:11:02,160 --> 00:11:04,608
+And then we're
+trying to maximize
 
-132
-00:11:08,300 --> 00:11:16,760
-of Li plus 1j and Li
+215
+00:11:04,608 --> 00:11:06,150
+the length of our
+common subsequence,
 
-133
-00:11:17,760 --> 00:11:18,780
-j minus 1.
+216
+00:11:06,150 --> 00:11:18,660
+so we'll take the max of L i
+plus 1 j and L i, j minus 1.
 
-134
-00:11:21,460 --> 00:11:23,050
-So the intuition here is
+217
+00:11:21,280 --> 00:11:24,970
+So the intuition
+here is one of--
 
-135
-00:11:24,320 --> 00:11:25,140
-one of,
+218
+00:11:28,270 --> 00:11:36,105
+at least one of Ai and
+Bj is not in the LCS.
 
-136
-00:11:28,460 --> 00:11:28,940
-at least one,
+219
+00:11:40,100 --> 00:11:41,480
+Got this wrong.
 
-137
-00:11:30,080 --> 00:11:36,850
-of Ai and Bj is not in the LCS.
+220
+00:11:41,480 --> 00:11:45,530
+j plus 1-- sorry--
 
-138
-00:11:38,840 --> 00:11:44,840
-Get this wrong. j plus 1. Sorry.
-
-139
-00:11:45,820 --> 00:11:46,620
-Thinking about
+221
+00:11:45,530 --> 00:11:47,010
+thinking about
 substrings already.
 
-140
-00:11:47,120 --> 00:11:54,360
-Yeah, these are the beginning points. So I want to exclude the i -th letter.
-So if Ai is not in, then I want to look at the suffix starting at i plus
+222
+00:11:47,010 --> 00:11:47,510
+Yeah.
 
-141
-00:11:54,360 --> 00:11:58,060
-1. If Bj is not in, then I want to
-look at the suffix starting at j plus 1.
+223
+00:11:47,510 --> 00:11:50,070
+These are the beginning points,
+so I want exclude the i-th
 
-142
-00:11:58,580 --> 00:12:01,300
-So the indices are always
-increasing in the function calls.
+224
+00:11:50,070 --> 00:11:50,830
+letter--
 
-143
-00:12:03,580 --> 00:12:05,180
-And the other case
-is that they're equal.
+225
+00:11:50,830 --> 00:11:53,640
+so if Ai is not in, then I
+want to look at the suffix
 
-144
-00:12:06,120 --> 00:12:08,790
-So this one, I have a little
+226
+00:11:53,640 --> 00:11:54,720
+starting at i plus 1.
+
+227
+00:11:54,720 --> 00:11:56,850
+If Bj is not in, then I
+want to look at the suffix
+
+228
+00:11:56,850 --> 00:11:58,410
+starting at j plus 1.
+
+229
+00:11:58,410 --> 00:12:00,240
+So the indices are
+always increasing
+
+230
+00:12:00,240 --> 00:12:03,580
+in the function calls.
+
+231
+00:12:03,580 --> 00:12:06,090
+And the other case is
+that they're equal.
+
+232
+00:12:06,090 --> 00:12:08,995
+So this one I have a little
 bit harder time arguing.
 
-145
-00:12:09,400 --> 00:12:11,940
-I'm going to write the answer and
-then prove that the answer is correct.
+233
+00:12:08,995 --> 00:12:10,870
+I'm going to write the
+answer, and then prove
 
-146
-00:12:14,440 --> 00:12:16,900
-Here, I claim you don't
+234
+00:12:10,870 --> 00:12:12,010
+that the answer is correct.
+
+235
+00:12:14,680 --> 00:12:17,870
+Here I claim you don't
 need to make any choices.
 
-147
-00:12:17,540 --> 00:12:19,560
+236
+00:12:17,870 --> 00:12:20,020
 There's no question
 you need to answer.
 
-148
-00:12:20,180 --> 00:12:26,590
-You can actually guarantee that Ai and Bj might
-as well be in the longest common subsequence.
+237
+00:12:20,020 --> 00:12:23,860
+You can actually
+guarantee that Ai and Bj
 
-149
-00:12:27,500 --> 00:12:29,760
-And so I get one point for that.
+238
+00:12:23,860 --> 00:12:27,430
+might as well be in the
+longest common subsequence.
 
-150
-00:12:30,280 --> 00:12:34,900
-And then I recurse on all the remaining letters.
-So from i plus 1 on and from j plus 1 on.
+239
+00:12:27,430 --> 00:12:31,090
+And so I get one point for
+that and then I recurse
 
-151
-00:12:35,600 --> 00:12:36,360
+240
+00:12:31,090 --> 00:12:32,500
+on all the remaining letters--
+
+241
+00:12:32,500 --> 00:12:35,470
+so from i plus 1 on
+and from j plus 1 on.
+
+242
+00:12:35,470 --> 00:12:36,940
 Why is this OK?
 
-152
-00:12:37,000 --> 00:12:39,180
-Well, we have a, b.
+243
+00:12:36,940 --> 00:12:42,040
+Well, we have A, B. We're
+starting at position i,
 
-153
-00:12:39,800 --> 00:12:44,180
-We're starting at position i
-and starting at position j for b.
+244
+00:12:42,040 --> 00:12:47,440
+and starting at
+position j for B.
 
-154
-00:12:46,020 --> 00:12:46,360
-And
+245
+00:12:47,440 --> 00:12:49,378
+Think of some optimal
+solution, some longest
 
-155
-00:12:47,580 --> 00:12:52,100
-think of some optimal solution, some longest
-common subsequence. So it pairs up letters
+246
+00:12:49,378 --> 00:12:50,170
+common subsequence.
 
-156
-00:12:52,620 --> 00:12:52,720
-in
+247
+00:12:50,170 --> 00:12:54,490
+So it pairs up
+letters in some way.
 
-157
-00:12:53,720 --> 00:12:57,940
-some way. This would be some non
--crossing pairing between equal letters.
+248
+00:12:54,490 --> 00:12:57,850
+This would be some non-crossing
+pairing between equal letters.
 
-158
-00:13:00,060 --> 00:13:00,080
-And
+249
+00:13:01,840 --> 00:13:03,880
+So first case is
+that maybe i and j
 
-159
-00:13:00,760 --> 00:13:07,600
-let's say, so first case is that maybe i and j aren't paired with anything.
-Well, that's silly. Because if they're not paired with anything, you have
+250
+00:13:03,880 --> 00:13:05,320
+aren't paired with anything.
 
-160
-00:13:07,600 --> 00:13:12,420
-some pairing on the rest of the items. You can add this pair. And
-that would be a longer subsequence. So that would be a contradiction.
+251
+00:13:05,320 --> 00:13:06,730
+Well, that's silly,
+because if they're not
 
-161
-00:13:13,240 --> 00:13:16,080
-If we're imagining some
+252
+00:13:06,730 --> 00:13:08,020
+paired with anything,
+you have some bearing
+
+253
+00:13:08,020 --> 00:13:09,062
+on the rest of the items.
+
+254
+00:13:09,062 --> 00:13:11,715
+You can add this pair, and that
+would be a longer subsequence.
+
+255
+00:13:11,715 --> 00:13:13,090
+So that would be
+a contradiction.
+
+256
+00:13:13,090 --> 00:13:16,510
+If we're taking-- imagining some
 hypothetical optimal solution,
 
-162
-00:13:16,620 --> 00:13:22,280
-it has to pair one of these with something.
-Maybe it pairs i with something else, though.
+257
+00:13:16,510 --> 00:13:20,050
+it has to pair one of
+these with something.
 
-163
-00:13:23,200 --> 00:13:28,760
-Well, if we have a longest common subsequence
-that looks like that, I can just instead pair i
+258
+00:13:20,050 --> 00:13:23,140
+Maybe it pairs i with
+something else, though.
 
-164
-00:13:29,280 --> 00:13:29,900
-with Bj.
+259
+00:13:23,140 --> 00:13:25,690
+Well, if we have a
+longest common subsequence
 
-165
-00:13:30,760 --> 00:13:33,840
-That's still, if
-I had this pairing,
+260
+00:13:25,690 --> 00:13:31,930
+that looks like that, I can
+just instead pair i with Bj.
 
-166
-00:13:34,400 --> 00:13:38,010
-I'm actually not using any of these letters.
-So why don't I just use this letter instead?
+261
+00:13:31,930 --> 00:13:35,800
+If I had this pairing,
+I'm actually not using any
 
-167
-00:13:38,520 --> 00:13:42,040
-So you can argue there is a longest
-common subsequence that matches Ai with Bj.
+262
+00:13:35,800 --> 00:13:38,510
+of these letters, so why don't
+I just use this letter instead?
 
-168
-00:13:42,540 --> 00:13:45,640
-And so then we can guarantee,
-by that little proof,
+263
+00:13:38,510 --> 00:13:41,052
+So you can argue there is the
+longest common subsequence that
 
-169
-00:13:46,370 --> 00:13:48,800
+264
+00:13:41,052 --> 00:13:43,630
+matches Ai with
+Bj, and so then we
+
+265
+00:13:43,630 --> 00:13:46,600
+can guarantee by
+that little proof
+
+266
+00:13:46,600 --> 00:13:50,200
 that we get one point
-for matching them up.
+for matching them up--
 
-170
-00:13:50,340 --> 00:13:51,650
-That we don't have to
+267
+00:13:50,200 --> 00:13:52,660
+that we don't have to
 max this with anything.
 
-171
-00:13:53,220 --> 00:13:53,560
-So
+268
+00:13:52,660 --> 00:13:55,000
+OK, so two cases--
 
-172
-00:13:54,300 --> 00:13:56,300
-two cases, pretty
-simple formula.
+269
+00:13:55,000 --> 00:13:57,430
+pretty simple formula.
 
-173
-00:13:57,280 --> 00:14:00,820
-And then we're basically done. We just
-need to fill in the rest of sort bot.
+270
+00:13:57,430 --> 00:13:59,000
+And then we're basically done.
 
-174
-00:14:01,640 --> 00:14:03,880
+271
+00:13:59,000 --> 00:14:01,270
+We just need to fill
+in the rest of SRTBOT.
+
+272
+00:14:01,270 --> 00:14:03,500
 So next is topological order.
 
-175
-00:14:08,900 --> 00:14:11,840
+273
+00:14:09,230 --> 00:14:12,040
 So this I'll write as for loops.
 
-176
-00:14:20,700 --> 00:14:26,980
-Because I'm dealing with suffixes, we want to start with the empty suffixes
-and then work our way to larger and larger suffixes. So this might seem
+274
+00:14:20,493 --> 00:14:21,910
+Because I'm dealing
+with suffixes,
 
-177
-00:14:26,980 --> 00:14:27,900
-backwards. If you're
-doing prefixes,
+275
+00:14:21,910 --> 00:14:23,890
+we want to start with
+the empty suffixes,
 
-178
-00:14:28,440 --> 00:14:29,470
-it would be an increasing order.
+276
+00:14:23,890 --> 00:14:26,080
+and then work our way to
+larger and larger suffixes.
 
-179
-00:14:30,080 --> 00:14:36,620
-There's all sorts of orders. You could flip the i and j. It's very symmetric,
-so it doesn't really matter. But anything that's generally decreasing
+277
+00:14:26,080 --> 00:14:27,430
+So this might seem backwards.
 
-180
-00:14:36,740 --> 00:14:38,200
-in i and j is good.
+278
+00:14:27,430 --> 00:14:29,863
+If you're doing prefixes, it
+would be an increasing order.
 
-181
-00:14:39,620 --> 00:14:41,320
+279
+00:14:29,863 --> 00:14:31,030
+There's all sorts of orders.
+
+280
+00:14:31,030 --> 00:14:32,410
+You could flip the i and j.
+
+281
+00:14:32,410 --> 00:14:34,540
+It's very symmetric, so
+it doesn't really matter.
+
+282
+00:14:34,540 --> 00:14:39,670
+But anything that's generally
+decreasing i and j is good.
+
+283
+00:14:39,670 --> 00:14:41,080
 Then we have base cases.
 
-182
-00:14:43,680 --> 00:14:45,920
+284
+00:14:43,750 --> 00:14:46,660
 These are when one of
 the sequences is empty.
 
-183
-00:14:46,820 --> 00:14:51,680
-I don't care how many items are in B. But if A has
-no items, there's no common subsequence. I mean,
+285
+00:14:46,660 --> 00:14:50,080
+I don't care how many items are
+in B, but if A has no items,
 
-184
-00:14:52,300 --> 00:14:52,500
-it's empty.
+286
+00:14:50,080 --> 00:14:52,030
+there's no common subsequence.
 
-185
-00:14:53,660 --> 00:14:57,240
+287
+00:14:52,030 --> 00:14:53,350
+It's empty.
+
+288
+00:14:53,350 --> 00:14:57,670
 And same for no
 matter how big A is,
 
-186
-00:14:57,880 --> 00:14:58,820
-if I've exhausted
+289
+00:14:57,670 --> 00:14:59,890
+if I have exhausted
+the B string--
 
-187
-00:14:59,340 --> 00:15:01,720
-the B string, I start
-from beyond the last item,
+290
+00:14:59,890 --> 00:15:02,200
+I start from beyond
+the last item--
 
-188
-00:15:02,420 --> 00:15:03,520
+291
+00:15:02,200 --> 00:15:05,020
 then I should get 0.
 
-189
-00:15:04,760 --> 00:15:07,600
-Then the original
-problem we want to solve
+292
+00:15:05,020 --> 00:15:12,670
+Then the original problem
+we want to solve is L 0, 0--
 
-190
-00:15:09,900 --> 00:15:12,020
-is L0, 0.
+293
+00:15:12,670 --> 00:15:15,520
+that's just the
+longest common sequence
 
-191
-00:15:12,900 --> 00:15:15,040
-That's just longest
-common subsequence
-
-192
-00:15:15,580 --> 00:15:17,320
+294
+00:15:15,520 --> 00:15:18,340
 of the entire A
-and the entire B.
+and the entire B--
 
-193
-00:15:18,520 --> 00:15:19,570
-And time.
+295
+00:15:18,340 --> 00:15:19,870
+and time.
 
-194
-00:15:50,100 --> 00:15:54,220
-Because they are smaller subproblems, they're already
-dealt with when I multiply by the number of subproblems.
+296
+00:15:22,630 --> 00:15:26,060
+OK, so for time, we need to know
+how many subproblems there are.
 
-195
-00:15:54,900 --> 00:15:58,160
+297
+00:15:26,060 --> 00:15:30,220
+It's A plus 1 times B plus 1.
+
+298
+00:15:30,220 --> 00:15:33,760
+I'll just call that theta
+A, B. Assume these are not
+
+299
+00:15:33,760 --> 00:15:36,290
+empty subsequences.
+
+300
+00:15:36,290 --> 00:15:40,150
+So this is the number
+of subproblems.
+
+301
+00:15:40,150 --> 00:15:43,240
+And then what we care about
+is, how much time do we
+
+302
+00:15:43,240 --> 00:15:46,300
+spend for each sub problem
+in evaluating this recurrence
+
+303
+00:15:46,300 --> 00:15:47,060
+relation?
+
+304
+00:15:47,060 --> 00:15:49,090
+So we ignore the cost
+to recursively call
+
+305
+00:15:49,090 --> 00:15:51,510
+these L's, because they
+are smaller subproblems.
+
+306
+00:15:51,510 --> 00:15:53,260
+They're already dealt
+with when I multiply
+
+307
+00:15:53,260 --> 00:15:54,860
+by the number of subproblems.
+
+308
+00:15:54,860 --> 00:15:58,090
 So I just care about this max
-computation and this equality check.
+computation and this equality
 
-196
-00:15:59,000 --> 00:16:01,320
-And we'll say those
+309
+00:15:58,090 --> 00:16:02,830
+check, and we'll say those
 each cost constant time.
 
-197
-00:16:02,880 --> 00:16:03,960
-So this is
+310
+00:16:02,830 --> 00:16:09,360
+So this is quadratic time.
 
-198
-00:16:07,960 --> 00:16:08,400
-quadratic time.
+311
+00:16:09,360 --> 00:16:11,430
+If the two strings are
+size n, this is n squared.
 
-199
-00:16:09,140 --> 00:16:13,960
-If the two strings are size n, this is n squared. In
-general, it's the product of the two string sizes.
+312
+00:16:11,430 --> 00:16:14,700
+In general, it's the product
+of the two string sizes.
 
-200
-00:16:14,640 --> 00:16:16,960
+313
+00:16:14,700 --> 00:16:18,030
 And that's longest
-common substring.
+common substring--
 
-201
-00:16:18,240 --> 00:16:20,080
-So pretty straightforward.
+314
+00:16:18,030 --> 00:16:22,260
+so pretty straightforward.
 
-202
-00:16:21,430 --> 00:16:25,380
-Other than this little argument and
-understanding the case when they're equal,
+315
+00:16:22,260 --> 00:16:24,360
+Other than this little
+argument understanding
 
-203
-00:16:25,980 --> 00:16:33,940
-the easy case when they're unequal, we just try the only two things we
-could do. One of A i and B j is not in the longest common subsequence.
+316
+00:16:24,360 --> 00:16:26,670
+the case when they're
+equal, the easy case where
 
-204
-00:16:34,820 --> 00:16:43,280
-So what I like to say is we guess which of those is the correct one that
-is not in the longest common subsequence. And if we guess that it's in A,
+317
+00:16:26,670 --> 00:16:30,525
+they're unequal, we just try
+the only two things we could do.
 
-205
-00:16:43,700 --> 00:16:49,220
-then we'll recurse on that side. If we guess that
-it's in j, then we'll recurse by increasing j.
+318
+00:16:30,525 --> 00:16:34,620
+One of Ai and Bj is not in the
+longest common subsequence,
 
-206
-00:16:50,910 --> 00:17:00,100
-And then I'd like to assume, not really, that we always make the correct
-guess, that we made the correct choice whether it's i or j. Now, we don't
+319
+00:16:34,620 --> 00:16:38,280
+so what I like to say is
+we guess which of those
 
-207
-00:17:00,120 --> 00:17:06,300
-actually know how to do that. So instead, we brute force. We try both
-of them. And then because we're trying to maximize, we take the max.
+320
+00:16:38,280 --> 00:16:40,470
+is the correct one that
+is not in the longest
 
-208
-00:17:07,220 --> 00:17:09,000
-Just another way of
+321
+00:16:40,470 --> 00:16:41,550
+common subsequence.
+
+322
+00:16:41,550 --> 00:16:43,980
+And if we guess that
+it's in A, then we'll
+
+323
+00:16:43,980 --> 00:16:44,970
+recurse on that side.
+
+324
+00:16:44,970 --> 00:16:48,000
+If we guess that it's in
+j, then we'll recurse on--
+
+325
+00:16:48,000 --> 00:16:49,190
+by increasing j.
+
+326
+00:16:52,890 --> 00:16:54,210
+I'd like to assume--
+
+327
+00:16:54,210 --> 00:16:57,330
+not really-- that we always
+make the correct guess,
+
+328
+00:16:57,330 --> 00:16:59,580
+that we made the correct
+choice, whether it's i or j.
+
+329
+00:16:59,580 --> 00:17:01,090
+Now, we don't actually
+know how to do that,
+
+330
+00:17:01,090 --> 00:17:02,430
+so instead, we brute force.
+
+331
+00:17:02,430 --> 00:17:04,859
+We try both of them, and
+then, because we're trying
+
+332
+00:17:04,859 --> 00:17:07,260
+to maximize, we take the max--
+
+333
+00:17:07,260 --> 00:17:09,839
+just another way of
 thinking about it.
 
-209
-00:17:09,960 --> 00:17:13,960
-But overall, very straightforward. The only
-added complication here is we had to deal with
+334
+00:17:09,839 --> 00:17:11,880
+But overall, very
+straightforward-- the only
 
-210
-00:17:14,720 --> 00:17:19,020
-two sequences simultaneously. And we just
-took the product of those. Pretty easy.
+335
+00:17:11,880 --> 00:17:16,227
+added complication here is we
+had to deal with two sequences
 
-211
-00:17:21,230 --> 00:17:25,940
-In general, if you have some constant number of sequences,
-you can afford to do this. You'll still get polynomial.
+336
+00:17:16,227 --> 00:17:18,060
+simultaneously, and we
+just took the product
 
-212
-00:17:26,619 --> 00:17:30,400
-But of course, once you go to n sequences, you can't
-afford this. You would get like an n to the n behavior.
+337
+00:17:18,060 --> 00:17:21,450
+of those-- pretty easy.
 
-213
-00:17:31,840 --> 00:17:33,940
-So that's kind of a limit
-to how far you could go.
+338
+00:17:21,450 --> 00:17:23,937
+In general, if you have some
+constant number of sequences,
 
-214
-00:17:34,780 --> 00:17:37,340
-Two sequences is fine. Three
-sequences is fine. But n sequences,
+339
+00:17:23,937 --> 00:17:25,020
+you can afford to do this.
 
-215
-00:17:38,320 --> 00:17:42,340
-there probably is no polynomial
-time algorithm for this problem.
+340
+00:17:25,020 --> 00:17:26,490
+You'll still get polynomial.
 
-216
-00:17:43,820 --> 00:17:45,030
-Cool. I wanted to
+341
+00:17:26,490 --> 00:17:28,283
+But of course, once
+you go to n sequences,
+
+342
+00:17:28,283 --> 00:17:29,200
+you can't afford this.
+
+343
+00:17:29,200 --> 00:17:31,810
+You would an n to
+the n behavior,
+
+344
+00:17:31,810 --> 00:17:34,620
+so that's a limit to
+how far you could go.
+
+345
+00:17:34,620 --> 00:17:36,480
+Two sequences is
+fine, three sequences
+
+346
+00:17:36,480 --> 00:17:38,190
+is fine, but n sequences--
+
+347
+00:17:38,190 --> 00:17:41,580
+there probably is no
+polynomial time algorithm
+
+348
+00:17:41,580 --> 00:17:43,548
+for this problem.
+
+349
+00:17:43,548 --> 00:17:45,090
+Cool-- I want to
 show you an example.
 
-217
-00:17:47,640 --> 00:17:48,940
+350
+00:17:47,710 --> 00:17:50,050
 I have an example here.
 
-218
-00:17:50,140 --> 00:17:54,060
-I didn't want to draw
-hieroglyphology versus Michelangelo.
+351
+00:17:50,050 --> 00:17:52,930
+I didn't want to try
+out hieroglyphology
 
-219
-00:17:54,900 --> 00:17:56,400
-So I came up with
-another example.
+352
+00:17:52,930 --> 00:17:56,450
+versus Michelangelo, so I
+came up with another example.
 
-220
-00:17:56,900 --> 00:18:03,140
-Their habit is to say hi. So the longest
-common subsequence of their and habit is hi.
+353
+00:17:56,450 --> 00:18:00,100
+Their habit is to say hi.
 
-221
-00:18:04,800 --> 00:18:08,960
-And I mean, it's a giant. Well, not that
-giant. It looks kind of like a grid graph.
+354
+00:18:00,100 --> 00:18:02,470
+So the longest common
+subsequence of there and habit
 
-222
-00:18:09,960 --> 00:18:13,490
-The base cases are out here
-because those correspond.
+355
+00:18:02,470 --> 00:18:04,450
+is HI.
 
-223
-00:18:14,040 --> 00:18:20,080
-So when I say this, each of these nodes is a subproblem.
-And this corresponds to what is the longest common
+356
+00:18:04,450 --> 00:18:06,460
+And it's a giant--
 
-224
-00:18:20,580 --> 00:18:24,700
-subsequence between
-EIR and abit.
+357
+00:18:06,460 --> 00:18:09,850
+well, not that giant-- it looks
+kind of like a grid graph.
 
-225
-00:18:25,940 --> 00:18:32,700
-And it should be i. It's the only letter they have in common. And that's
-why there's a 1 here to say that the longest common subsequence has a 1, has
+358
+00:18:09,850 --> 00:18:13,630
+The base cases are out here,
+because those correspond--
 
-226
-00:18:32,740 --> 00:18:33,160
-size 1.
+359
+00:18:16,330 --> 00:18:17,830
+each of these nodes
+is a subproblem,
 
-227
-00:18:33,800 --> 00:18:40,700
-The base cases are when either their has been emptied or when
-habit has been emptied. So those all have zeros on the outside.
+360
+00:18:17,830 --> 00:18:21,070
+and this corresponds to, what is
+the longest common subsequence
 
-228
-00:18:41,200 --> 00:18:44,720
-And then the problem we care about
-is this one. It's their versus habit.
+361
+00:18:21,070 --> 00:18:25,720
+between EIR and ABIT?
 
-229
-00:18:45,480 --> 00:18:46,800
+362
+00:18:25,720 --> 00:18:27,900
+And it should be I. It's
+the only letter they have
+
+363
+00:18:27,900 --> 00:18:29,650
+in common, and that's
+why there's a 1 here
+
+364
+00:18:29,650 --> 00:18:31,840
+to say that the longest
+common subsequence has
+
+365
+00:18:31,840 --> 00:18:33,910
+a 1-- has size 1.
+
+366
+00:18:33,910 --> 00:18:36,910
+The base cases are when
+either their has been emptied
+
+367
+00:18:36,910 --> 00:18:39,880
+or when habit has been
+emptied, so those all have 0's
+
+368
+00:18:39,880 --> 00:18:40,990
+on the outside.
+
+369
+00:18:40,990 --> 00:18:43,240
+And then the problem we
+care about is this one.
+
+370
+00:18:43,240 --> 00:18:45,520
+It's their versus habit.
+
+371
+00:18:45,520 --> 00:18:47,110
 Claim is the length is 2.
 
-230
-00:18:47,300 --> 00:18:48,680
-And what I've drawn in here
+372
+00:18:47,110 --> 00:18:51,640
+And what I've drawn in here are
+what I'll call parent pointers,
 
-231
-00:18:50,100 --> 00:18:57,540
-is what I'll call parent pointers, like we talked
-about with BFS and shortest paths and so on.
+373
+00:18:51,640 --> 00:18:56,980
+like we talked about with BFS,
+and shortest paths, and so on.
 
-232
-00:18:59,130 --> 00:19:00,880
-So we had this choice.
+374
+00:18:59,530 --> 00:19:02,380
+So we had this choice--
 
-233
-00:19:02,720 --> 00:19:08,980
-Sometimes we had a choice on whether we recursed
-here or recursed here was the best thing to do.
+375
+00:19:02,380 --> 00:19:04,210
+sometimes we had a choice--
 
-234
-00:19:09,900 --> 00:19:19,340
-And so I'll just draw in red the arrow from LIJ, sorry, to LIJ from
-one of these in this case. And in this case, there was no choice.
+376
+00:19:04,210 --> 00:19:07,930
+on whether we recursed
+here or recursed here
 
-235
-00:19:20,100 --> 00:19:20,880
-I just draw in red that arrow.
+377
+00:19:07,930 --> 00:19:10,720
+was the best thing to do.
 
-236
-00:19:23,940 --> 00:19:28,560
-So these diagonal edges are exactly the cases
-where the letters match. Here, h equals h.
+378
+00:19:10,720 --> 00:19:15,310
+I'll draw in red the arrow
+from L i, j-- sorry-- to L
 
-237
-00:19:29,680 --> 00:19:37,060
-i equals i here. So I draw this diagonal edge. That's that first case
-where the letters are equal. And so I recurse by increasing i and j.
+379
+00:19:15,310 --> 00:19:17,847
+i, j from one of
+these in this case.
 
-238
-00:19:37,900 --> 00:19:42,660
-That's why I get a diagonal edge. There's
-also one over here where t equals t.
+380
+00:19:17,847 --> 00:19:19,430
+And in this case,
+there was no choice,
 
-239
-00:19:44,270 --> 00:19:51,760
-So for those, we're getting a 1 plus. You see this 1 is 1 larger than
-the 0. This 2 is 1 larger than the 1. This 1 is 1 larger than the 0.
+381
+00:19:19,430 --> 00:19:23,650
+but I'll still draw
+in red that arrow.
 
-240
-00:19:52,340 --> 00:19:53,480
-And for every other vertex,
+382
+00:19:23,650 --> 00:19:26,550
+So these diagonal edges
+are exactly the cases
 
-241
-00:19:54,160 --> 00:19:57,200
-we are recursing
+383
+00:19:26,550 --> 00:19:27,550
+where the letters match.
+
+384
+00:19:27,550 --> 00:19:31,060
+Here H equals H.
+I equals I here,
+
+385
+00:19:31,060 --> 00:19:32,290
+so I draw this diagonal edge.
+
+386
+00:19:32,290 --> 00:19:34,850
+That's that first case,
+where the letters are equal,
+
+387
+00:19:34,850 --> 00:19:37,780
+and so I recurse by
+increasing i and j.
+
+388
+00:19:37,780 --> 00:19:39,220
+That's why I get
+a diagonal edge.
+
+389
+00:19:39,220 --> 00:19:44,560
+There's also one over
+here, where T equals T.
+
+390
+00:19:44,560 --> 00:19:46,270
+So for those, we're
+getting a 1 plus.
+
+391
+00:19:46,270 --> 00:19:48,730
+You see this 1 is 1
+larger than the 0.
+
+392
+00:19:48,730 --> 00:19:50,260
+This 2 is 1 larger than the 1.
+
+393
+00:19:50,260 --> 00:19:52,180
+This 1 is one larger than the 0.
+
+394
+00:19:52,180 --> 00:19:55,840
+And for every other
+vertex, we are rehearsing
+
+395
+00:19:55,840 --> 00:19:57,910
 this way and this way.
 
-242
-00:19:57,780 --> 00:20:00,560
+396
+00:19:57,910 --> 00:20:01,240
 We see what those two numbers
 are, and we take the max.
 
-243
-00:20:01,440 --> 00:20:03,390
+397
+00:20:01,240 --> 00:20:04,630
 So this whole diagram
-is just filled in
+is just filled in by--
 
-244
-00:20:04,160 --> 00:20:13,540
-for each position where they're not equal. We look at the guy below. We
-look at the guy to the right. Those are the slightly smaller substrings. We
+398
+00:20:04,630 --> 00:20:08,210
+for each position,
+where they're not equal.
 
-245
-00:20:13,540 --> 00:20:15,160
-look at those values.
+399
+00:20:08,210 --> 00:20:09,267
+We look at the guy below.
+
+400
+00:20:09,267 --> 00:20:10,600
+We look at the guy to the right.
+
+401
+00:20:10,600 --> 00:20:13,390
+Those are the slightly
+smaller substrings.
+
+402
+00:20:13,390 --> 00:20:14,530
+We look at those values.
+
+403
+00:20:14,530 --> 00:20:15,870
 We take the max.
 
-246
-00:20:15,960 --> 00:20:18,100
-And as long as you compute
-this in a generally right
+404
+00:20:15,870 --> 00:20:18,250
+As long as you compute
+this in a generally
 
-247
-00:20:18,800 --> 00:20:20,380
-left and bottom up fashion,
+405
+00:20:18,250 --> 00:20:21,310
+right-to-left and bottom-up
+fashion, whenever you're
 
-248
-00:20:20,980 --> 00:20:27,260
-whenever you're trying to compute a guy, you will have its predecessors
-already computed. That's the topological order of this graph.
+406
+00:20:21,310 --> 00:20:22,840
+trying to compute
+a guy, you will
 
-249
-00:20:28,320 --> 00:20:35,700
-And then at the end, we get our answer, which is 2. And now if we pay
-attention to where we came from, for example, this vertex had to come from this
+407
+00:20:22,840 --> 00:20:25,630
+have the-- its predecessors
+already computed.
 
-250
-00:20:35,700 --> 00:20:38,540
-direction. 2 is
-the max of 2 and 1.
+408
+00:20:25,630 --> 00:20:28,030
+That's the topological
+order of this graph.
 
-251
-00:20:39,140 --> 00:20:40,480
-So I highlight the 2 edge.
+409
+00:20:28,030 --> 00:20:30,280
+And then, at the end, we
+get our answer, which is 2.
 
-252
-00:20:41,660 --> 00:20:43,360
+410
+00:20:30,280 --> 00:20:33,490
+And now, if we pay attention
+to where we came from--
+
+411
+00:20:33,490 --> 00:20:36,430
+for example, this vertex had
+to come from this direction--
+
+412
+00:20:36,430 --> 00:20:41,800
+2 is the max of 2 and 1,
+so I highlight the 2 edge.
+
+413
+00:20:41,800 --> 00:20:46,600
 And if I follow this path,
+there should be a unique path
 
-253
-00:20:44,240 --> 00:20:47,620
-there should be a unique
-path to some base case.
+414
+00:20:46,600 --> 00:20:48,040
+to some base case.
 
-254
-00:20:49,450 --> 00:20:55,020
-And in this case, the diagonal edges correspond
-to my matching letters. So there's the h
+415
+00:20:48,040 --> 00:20:49,630
+We don't know which one.
 
-255
-00:20:55,540 --> 00:21:03,960
-here followed by the i here. And so hi is our longest common
-substring. In general, we just follow these pointers backwards,
+416
+00:20:49,630 --> 00:20:52,000
+And in this case,
+the diagonal edges
 
-256
-00:21:04,900 --> 00:21:13,320
-the red pointers, and we get our answer. So not only do we compute
-the length of the LCS, but we actually can find the LCS using
+417
+00:20:52,000 --> 00:20:54,070
+correspond to my
+matching letters.
 
-257
-00:21:14,220 --> 00:21:14,960
-parent pointers.
+418
+00:20:54,070 --> 00:20:59,590
+So there's the H here,
+followed by the I here.
 
-258
-00:21:30,150 --> 00:21:35,330
-And this is a concept you can use in most dynamic
-programs, including all the ones from today.
+419
+00:20:59,590 --> 00:21:02,172
+And so HI is our longest
+common substring.
 
-259
-00:21:36,680 --> 00:21:38,120
-Any questions about LCS?
+420
+00:21:02,172 --> 00:21:03,880
+In general, we just
+follow these pointers
 
-260
-00:21:42,580 --> 00:21:42,860
-All right.
+421
+00:21:03,880 --> 00:21:08,090
+backward-- the red pointers--
+and we get our answer.
 
-261
-00:21:44,000 --> 00:21:45,900
-It's perfectly clear to
-everyone in the audience.
+422
+00:21:08,090 --> 00:21:10,660
+So not only do we compute
+the length of the LCS,
 
-262
-00:21:46,900 --> 00:21:48,440
-So we move. Oh, yeah.
+423
+00:21:10,660 --> 00:21:14,740
+but we actually can find the
+LCS using parent pointers.
 
-263
-00:21:48,980 --> 00:21:53,440
-Now we move on to longest
-increasing subsequence, which did
+424
+00:21:30,390 --> 00:21:33,670
+And this is a concept you can
+use in most dynamic programs,
 
-264
-00:21:54,560 --> 00:21:55,620
-I lose a page here?
+425
+00:21:33,670 --> 00:21:36,480
+including all the
+ones from today.
 
-265
-00:21:56,800 --> 00:21:57,440
-I just
+426
+00:21:36,480 --> 00:21:37,950
+OK, any questions about LCS?
 
-266
-00:21:58,220 --> 00:21:59,250
-disordered them.
+427
+00:21:42,370 --> 00:21:45,655
+All right-- perfectly clear
+to everyone in the audience.
 
-267
-00:22:01,340 --> 00:22:04,800
-This problem has almost the same name,
-but it's quite different in behavior.
+428
+00:21:48,880 --> 00:21:54,430
+Now we move onto longest
+increasing subsequence, which--
 
-268
-00:22:06,320 --> 00:22:07,840
-Longest
+429
+00:21:54,430 --> 00:21:56,650
+did I lose a page here?
 
-269
-00:22:08,620 --> 00:22:11,160
-increasing subsequence.
+430
+00:21:56,650 --> 00:21:58,630
+I just disordered them.
 
-270
-00:22:16,500 --> 00:22:18,160
-LIS instead of LCS.
+431
+00:22:01,140 --> 00:22:03,210
+OK, this problem has
+almost the same name,
 
-271
-00:22:21,780 --> 00:22:24,000
-Both famous problems,
-examples of dynamic programming.
+432
+00:22:03,210 --> 00:22:05,920
+but is quite different
+and behavior--
 
-272
-00:22:25,260 --> 00:22:27,360
-Here we're just
-given one sequence,
+433
+00:22:05,920 --> 00:22:11,390
+longest increasing subsequence--
 
-273
-00:22:28,480 --> 00:22:31,770
-like carbohydrate.
+434
+00:22:15,940 --> 00:22:17,720
+LIS, instead of LCS--
 
-274
-00:22:37,770 --> 00:22:46,720
-So this is a sequence of letters. And I want to find the longest subsequence
-of this sequence that is increasing, strictly increasing, let's say. So
+435
+00:22:21,690 --> 00:22:25,470
+both famous problems, examples
+of dynamic programming.
 
-275
-00:22:46,720 --> 00:22:48,200
-in this case, alphabetically.
+436
+00:22:25,470 --> 00:22:33,140
+Here we're just given one
+sequence, like carbohydrate.
 
-276
-00:22:49,040 --> 00:22:55,920
-So I could include CR, for example, but not
-CB. That would be a descending subsequence.
+437
+00:22:37,950 --> 00:22:39,510
+So this is a
+sequence of letters,
 
-277
-00:22:56,740 --> 00:22:57,360
-And in general,
+438
+00:22:39,510 --> 00:22:43,620
+and I want to find the longest
+subsequence of this sequence
 
-278
-00:22:57,860 --> 00:22:58,630
-or in this example,
+439
+00:22:43,620 --> 00:22:45,930
+that is increasing--
+strictly increasing,
 
-279
-00:22:59,420 --> 00:23:01,800
-the right answer,
-or a right answer,
+440
+00:22:45,930 --> 00:22:50,910
+let's say-- so in this
+case, alphabetically.
 
-280
-00:23:02,360 --> 00:23:02,920
-is abort.
+441
+00:22:50,910 --> 00:22:53,760
+I could include CR, for
+example, but not CB.
 
-281
-00:23:05,320 --> 00:23:09,540
-There aren't very many English words that are increasing,
-but there are some. And I looked through all of them.
+442
+00:22:53,760 --> 00:22:57,960
+That would be a
+descending subsequence.
 
-282
-00:23:10,630 --> 00:23:18,760
-As I just implemented this dynamic program we're about to write down, it
-took me like two minutes to write down the DP, and then more work to read
+443
+00:22:57,960 --> 00:23:00,840
+In this example,
+the right answer--
 
-283
-00:23:18,760 --> 00:23:20,420
-the dictionary and
-look for cool examples.
+444
+00:23:00,840 --> 00:23:04,825
+or a right answer is abort.
 
-284
-00:23:22,640 --> 00:23:24,860
+445
+00:23:04,825 --> 00:23:07,200
+There aren't very many English
+words that are increasing,
+
+446
+00:23:07,200 --> 00:23:11,040
+but there are some, and I
+looked through all of them.
+
+447
+00:23:11,040 --> 00:23:12,930
+As I just implemented
+this dynamic program
+
+448
+00:23:12,930 --> 00:23:16,500
+we're about to write down,
+it took me like two minutes
+
+449
+00:23:16,500 --> 00:23:18,240
+to write down the
+DP, and then more
+
+450
+00:23:18,240 --> 00:23:22,540
+work to read the dictionary
+and look for cool examples.
+
+451
+00:23:22,540 --> 00:23:28,680
 So in general, we're
-given some sequence A.
+given some sequence A,
 
-285
-00:23:26,040 --> 00:23:36,490
-And we want to find the longest increasing subsequence
-of A. The longest sequence that is increasing,
+452
+00:23:28,680 --> 00:23:34,350
+and we want to find the longest
+increasing subsequence of A--
 
-286
-00:23:37,780 --> 00:23:38,330
-strictly.
+453
+00:23:34,350 --> 00:23:38,345
+the longest sequence that
+is increasing, strictly.
 
-287
-00:23:42,120 --> 00:23:45,360
+454
+00:23:42,350 --> 00:23:45,210
 We could use the same thing to
-solve not strictly increasing.
+solve not strictly increasing,
 
-288
-00:23:48,860 --> 00:23:56,080
-So here, things are going to be a little trickier. It's easy in that we
-just have a single sequence. So again, we think, OK, let's look at our chart
+455
+00:23:45,210 --> 00:23:45,710
+but--
 
-289
-00:23:56,080 --> 00:24:01,920
-here. We could try prefixes, suffixes, or substrings.
-I personally prefer suffixes. Jason prefers prefixes.
+456
+00:23:48,680 --> 00:23:51,170
+so here things are going
+to be a little trickier.
 
-290
-00:24:02,860 --> 00:24:04,140
-Whatever you prefer is fine.
+457
+00:23:51,170 --> 00:23:53,280
+It's easy, in that we just
+have a single sequence.
 
-291
-00:24:05,960 --> 00:24:07,940
-But I'll generally start there.
+458
+00:23:53,280 --> 00:23:56,360
+So again, we think, OK,
+let's look at our chart here.
 
-292
-00:24:09,540 --> 00:24:14,980
-Because there's nothing in this problem that makes me think I need
-to delete things from both ends. One question. Yeah, question.
+459
+00:23:56,360 --> 00:23:58,370
+We could try prefixes,
+suffixes, or substrings.
 
-293
-00:24:15,660 --> 00:24:17,660
-Isn't the answer to
-this problem always 26?
+460
+00:23:58,370 --> 00:24:00,320
+I personally prefer suffixes.
 
-294
-00:24:18,640 --> 00:24:22,480
-So is the answer
-always, at most, 26?
+461
+00:24:00,320 --> 00:24:02,630
+Jason prefers prefixes.
 
-295
-00:24:23,710 --> 00:24:30,580
-Yes, if you're dealing with English words. So when I say
-sequence here, this is a sequence of arbitrary integers,
+462
+00:24:02,630 --> 00:24:09,317
+Whatever you prefer is fine, but
+always, generally, start there,
 
-296
-00:24:31,640 --> 00:24:35,940
-word size integers. So there you can have a ton
-of variety. This is just for the fun of examples.
+463
+00:24:09,317 --> 00:24:11,150
+because there's nothing
+in this problem that
 
-297
-00:24:36,720 --> 00:24:41,620
-I've drawn this. But even if the answer is 26,
-finding that longest common subsequence is,
+464
+00:24:11,150 --> 00:24:13,433
+makes me think I need to
+delete things from both ends.
 
-298
-00:24:42,540 --> 00:24:46,840
+465
+00:24:13,433 --> 00:24:14,600
+AUDIENCE: I have a question.
+
+466
+00:24:14,600 --> 00:24:15,500
+ERIK DEMAINE: Yeah-- question?
+
+467
+00:24:15,500 --> 00:24:17,708
+AUDIENCE: Isn't the answer
+to this problem always 26?
+
+468
+00:24:20,560 --> 00:24:24,230
+ERIK DEMAINE: Is the
+answer always, at most, 26?
+
+469
+00:24:24,230 --> 00:24:27,110
+Yes, if you're dealing
+with English words--
+
+470
+00:24:27,110 --> 00:24:30,440
+so when I say sequence here,
+this is a sequence of arbitrary
+
+471
+00:24:30,440 --> 00:24:31,520
+integers--
+
+472
+00:24:31,520 --> 00:24:32,430
+word size integers.
+
+473
+00:24:32,430 --> 00:24:34,220
+So there you can have
+a ton of variety.
+
+474
+00:24:34,220 --> 00:24:37,760
+This is just for the fun of
+examples, I've drawn this.
+
+475
+00:24:37,760 --> 00:24:40,490
+But even if the answer is
+26, finding that longest
+
+476
+00:24:40,490 --> 00:24:42,680
+common subsequence is--
+
+477
+00:24:42,680 --> 00:24:46,340
 the obvious algorithm would be
-to take all substrings of size 26,
+to take all substrings of size
 
-299
-00:24:47,420 --> 00:24:48,520
-which is like n to the 26.
+478
+00:24:46,340 --> 00:24:49,620
+26, which is n to the 26.
 
-300
-00:24:49,180 --> 00:24:52,720
-So we're going to do much faster
-than that here. n squared time.
+479
+00:24:49,620 --> 00:24:51,920
+We're going to do much
+faster than that here.
 
-301
-00:24:53,400 --> 00:24:55,220
-And then if you remove
+480
+00:24:51,920 --> 00:24:53,240
+N squared time.
+
+481
+00:24:53,240 --> 00:24:56,810
+And then, if you remove
 the strictly increasing,
 
-302
-00:24:56,810 --> 00:24:57,860
+482
+00:24:56,810 --> 00:24:59,840
 then it can be
 arbitrarily large.
 
-303
-00:25:00,560 --> 00:25:04,180
-OK. So let's try to do this.
+483
+00:24:59,840 --> 00:25:04,310
+OK, so let's try to do this.
 
-304
-00:25:09,540 --> 00:25:10,980
-I'm going to have some
-mystic to write attempt here.
+484
+00:25:07,760 --> 00:25:12,255
+Maybe I won't be so pessimistic
+to write attempt here.
 
-305
-00:25:12,320 --> 00:25:13,510
+485
+00:25:12,255 --> 00:25:13,130
 Let's just go for it.
 
-306
-00:25:15,680 --> 00:25:18,320
-So I want some subproblems.
-And I'm going to choose suffixes.
+486
+00:25:15,660 --> 00:25:18,830
+So I want some subproblems, and
+I'm going to choose suffixes.
 
-307
-00:25:18,980 --> 00:25:20,280
-So I'm going to define l of i
+487
+00:25:18,830 --> 00:25:22,250
+So I'm going to define L of i
+to be the longest increasing
 
-308
-00:25:20,780 --> 00:25:25,540
-to be the longest increasing subsequence
-of the suffix of a starting at i.
+488
+00:25:22,250 --> 00:25:26,870
+subsequence of the suffix
+of A starting at i.
 
-309
-00:25:26,900 --> 00:25:28,540
-OK. That's the
-obvious thing to do.
+489
+00:25:26,870 --> 00:25:30,350
+That's the obvious thing to do.
 
-310
-00:25:30,640 --> 00:25:32,600
-And now I'm going to
-leave myself a little space.
+490
+00:25:30,350 --> 00:25:33,200
+And now I'm going to leave
+myself a little space,
 
-311
-00:25:33,380 --> 00:25:35,040
-And then I'd like a relation
+491
+00:25:33,200 --> 00:25:38,200
+and then I'd like a
+relation on these.
 
-312
-00:25:36,960 --> 00:25:37,420
-on these.
+492
+00:25:38,200 --> 00:25:43,260
+So I'd like to say
+what L of i is.
 
-313
-00:25:40,220 --> 00:25:41,190
-So I'm going to
-say what l of i is.
+493
+00:25:43,260 --> 00:25:44,670
+And what do I have to work with?
 
-314
-00:25:43,420 --> 00:25:49,380
-And what do I have to work with? Well, I have l of
-things larger than i. Those would be smaller suffixes.
+494
+00:25:44,670 --> 00:25:47,680
+Well, I have live
+things larger than i.
 
-315
-00:25:51,380 --> 00:26:01,560
-But let's go back to what is a question that I could ask about this subproblem
-that might help me figure out what the longest increasing subsequence
+495
+00:25:47,680 --> 00:25:51,570
+Those would be smaller suffixes.
 
-316
-00:26:01,800 --> 00:26:02,180
-looks like.
+496
+00:25:51,570 --> 00:25:55,200
+But let's go back to, what
+is a question that I could
 
-317
-00:26:02,720 --> 00:26:04,200
-So we're looking at a,
+497
+00:25:55,200 --> 00:26:00,120
+ask about this subproblem
+that might help me figure out
 
-318
-00:26:06,800 --> 00:26:08,540
-here's a, from i on.
+498
+00:26:00,120 --> 00:26:02,710
+what the longest increasing
+subsequence looks like?
 
-319
-00:26:09,740 --> 00:26:13,480
-Longest increasing subsequence is sub
--subsequence. And we'd like to remove letter i.
+499
+00:26:02,710 --> 00:26:03,885
+So we're looking at a--
 
-320
-00:26:14,040 --> 00:26:21,420
-Now when we do that, there are two choices. Maybe i is in the longest
-increasing subsequence, or it's not in. So the question I would like to answer
+500
+00:26:06,420 --> 00:26:09,630
+here's A from i on.
 
-321
-00:26:21,420 --> 00:26:21,770
-is,
+501
+00:26:09,630 --> 00:26:11,970
+Longest increasing subsequence
+is some subsequence.
 
-322
-00:26:23,780 --> 00:26:23,780
-is
+502
+00:26:11,970 --> 00:26:13,857
+And we'd like to
+remove letter i.
 
-323
-00:26:24,660 --> 00:26:27,580
-i in the longest
-increasing subsequence of a,
+503
+00:26:13,857 --> 00:26:15,690
+Now, when we do that,
+there are two choices.
 
-324
-00:26:28,760 --> 00:26:30,060
-of a from i onwards?
+504
+00:26:15,690 --> 00:26:18,840
+Maybe i is in the longest
+increasing subsequence,
 
-325
-00:26:33,580 --> 00:26:39,240
-This is a binary question. There are two options. So again,
-just like before. And so I can brute force those two options.
+505
+00:26:18,840 --> 00:26:19,807
+or it's not in.
 
-326
-00:26:40,320 --> 00:26:44,660
-The trouble, and then I want the
-longest one. So I'm going to take the max.
+506
+00:26:19,807 --> 00:26:21,390
+So the question I
+would like to answer
 
-327
-00:26:45,320 --> 00:26:55,460
-So I'd like to take the max of something like li plus 1. So in the
-case that I don't put i in the solution, that's fine. Then I just look
+507
+00:26:21,390 --> 00:26:28,620
+is, is i in the longest
+increasing subsequence of A--
 
-328
-00:26:56,020 --> 00:27:00,160
-at i plus 1 on and recursively compute
-that. And that would be my answer.
+508
+00:26:28,620 --> 00:26:30,135
+of A from i onwards?
 
-329
-00:27:00,800 --> 00:27:05,680
-And the other option is that I do put i in the
-longest increasing subsequence. So I do 1 plus
+509
+00:26:33,480 --> 00:26:34,590
+This is a binary question.
 
-330
-00:27:07,220 --> 00:27:07,700
-the rest.
+510
+00:26:34,590 --> 00:26:35,680
+There are two options--
 
-331
-00:27:09,680 --> 00:27:10,620
-So i plus 1.
+511
+00:26:35,680 --> 00:26:37,240
+so again, just like before.
 
-332
-00:27:11,520 --> 00:27:13,220
-If I close this brace,
+512
+00:26:37,240 --> 00:26:41,340
+And so I can brute
+force those two options.
 
-333
-00:27:13,880 --> 00:27:20,840
-this would be a very strange recurrence, right? Because this is always bigger
-than this one. So there's something wrong here. And the something wrong
+513
+00:26:41,340 --> 00:26:45,510
+And then I want the longest one,
+so I'm going to take the max.
 
-334
-00:27:20,840 --> 00:27:21,340
-is I
+514
+00:26:45,510 --> 00:26:49,980
+So I'd like to take the max
+of something like Li plus 1.
 
-335
-00:27:22,980 --> 00:27:29,540
-haven't enforced increasing at all. There's no constraints here. It's
-just saying, well, I'll put i in, and then I'll do whatever remains.
+515
+00:26:49,980 --> 00:26:54,630
+So in the case that I don't put
+i in the solution, that's fine.
 
-336
-00:27:30,220 --> 00:27:32,900
-And I'll pray that that's
-increasing. Probably won't be.
+516
+00:26:54,630 --> 00:26:59,370
+Then I just look at i plus 1 on,
+and recursively compute that,
 
-337
-00:27:34,100 --> 00:27:36,140
-Because indeed, if i is
+517
+00:26:59,370 --> 00:27:00,660
+and that would be my answer.
 
-338
-00:27:36,700 --> 00:27:45,680
-a letter or is a number that is strictly greater than i plus 1, then this
-will be wrong. So I really can't always do this. I need to somehow know.
+518
+00:27:00,660 --> 00:27:02,520
+And the other
+option is that I do
 
-339
-00:27:46,490 --> 00:27:51,460
-I could check whether i plus 1 is in the
-answer. But I don't know. Maybe i plus 1.
+519
+00:27:02,520 --> 00:27:05,130
+put i in the longest increasing
+subsequence, so I do 1
 
-340
-00:27:52,460 --> 00:27:55,980
-So I can check whether the letter
-i is less than the letter i plus 1.
+520
+00:27:05,130 --> 00:27:11,830
+plus the rest L i plus 1.
 
-341
-00:27:56,560 --> 00:28:03,360
-But maybe I put this in the longest increasing subsequence. And then I put
-this in the longest increasing subsequence. And so I need to compare these
+521
+00:27:11,830 --> 00:27:14,070
+If I close this
+brace, this would
 
-342
-00:28:03,360 --> 00:28:05,300
-two items. But I don't know
-when that's going to happen.
+522
+00:27:14,070 --> 00:27:16,620
+be a very strange recurrence,
+because this is always
 
-343
-00:28:06,420 --> 00:28:07,300
+523
+00:27:16,620 --> 00:27:18,570
+bigger than this one.
+
+524
+00:27:18,570 --> 00:27:20,880
+There's something wrong
+here, and the something wrong
+
+525
+00:27:20,880 --> 00:27:24,753
+is I haven't enforced
+increasing at all.
+
+526
+00:27:24,753 --> 00:27:25,920
+There's no constraints here.
+
+527
+00:27:25,920 --> 00:27:28,610
+It's just saying, well, I'll
+i put in, and then I'll do
+
+528
+00:27:28,610 --> 00:27:31,970
+whatever remains, and I'll
+pray that that's increasing--
+
+529
+00:27:31,970 --> 00:27:37,430
+probably won't be, because
+indeed, if i is a letter--
+
+530
+00:27:37,430 --> 00:27:41,090
+or is a number that is
+strictly greater than i plus 1,
+
+531
+00:27:41,090 --> 00:27:42,180
+then this will be wrong.
+
+532
+00:27:42,180 --> 00:27:46,820
+So I really can't
+always do this.
+
+533
+00:27:46,820 --> 00:27:50,000
+I could check whether i plus
+1 is in the answer, but some--
+
+534
+00:27:50,000 --> 00:27:52,550
+but I don't.
+
+535
+00:27:52,550 --> 00:27:56,990
+I can check whether the letter
+i is less than letter i plus 1.
+
+536
+00:27:56,990 --> 00:27:59,733
+But maybe I put this in the
+longest increasing subsequence
+
+537
+00:27:59,733 --> 00:28:02,150
+and then I put this in the
+longest increasing subsequence,
+
+538
+00:28:02,150 --> 00:28:03,858
+and so I need to
+compare these two items.
+
+539
+00:28:03,858 --> 00:28:06,290
+But I don't know when
+that's going to happen.
+
+540
+00:28:06,290 --> 00:28:07,940
 Things seem really hard.
 
-344
-00:28:08,580 --> 00:28:13,740
-There's no way from this subproblem
-definition to write down a relation.
+541
+00:28:07,940 --> 00:28:12,260
+And indeed, there's no way,
+from this subproblem definition,
 
-345
-00:28:15,080 --> 00:28:20,500
-But there is a slight tweak to
-this definition that makes it work.
+542
+00:28:12,260 --> 00:28:14,910
+to write down a relation.
 
-346
-00:28:21,140 --> 00:28:21,140
-So
+543
+00:28:14,910 --> 00:28:19,260
+But there is a slight
+tweak to this definition
 
-347
-00:28:23,280 --> 00:28:28,760
-the trouble we have here, and this is the
-idea of subproblem constraints or conditions,
+544
+00:28:19,260 --> 00:28:20,530
+that makes it work.
 
-348
-00:28:29,380 --> 00:28:38,020
-the trouble we have is when we recursively compute the longest
-increasing subsequence on the remainder, we don't know the first
+545
+00:28:20,530 --> 00:28:25,500
+So the trouble we have
+here-- and this is the idea
 
-349
-00:28:39,080 --> 00:28:40,460
+546
+00:28:25,500 --> 00:28:29,640
+of subproblem constraints
+or conditions--
+
+547
+00:28:29,640 --> 00:28:32,010
+the trouble we have
+is, when we recursively
+
+548
+00:28:32,010 --> 00:28:35,580
+compute the longest increasing
+subsequence on the remainder,
+
+549
+00:28:35,580 --> 00:28:40,920
+we don't know the first
 item in that answer.
 
-350
-00:28:41,040 --> 00:28:43,200
-Maybe it's i plus 1. Maybe
-it's some guy over here.
+550
+00:28:40,920 --> 00:28:42,030
+Maybe it's i plus 1.
 
-351
-00:28:43,800 --> 00:28:47,180
-If we knew who it was, then we
-could compare that item to item i.
+551
+00:28:42,030 --> 00:28:43,560
+Maybe it's some guy over here.
 
-352
-00:28:47,860 --> 00:28:58,200
-And so what we'd like to do is add a constraint to this subproblem that
-somehow lets us know where the longest increasing subsequence starts.
+552
+00:28:43,560 --> 00:28:45,060
+If we knew who it
+was, then we could
 
-353
-00:28:59,240 --> 00:29:05,780
-So what I would like to say is longest
-increasing subsequence of that suffix that starts
+553
+00:28:45,060 --> 00:28:47,850
+compare that item to item i.
 
-354
-00:29:07,900 --> 00:29:11,340
-with a of i.
+554
+00:28:47,850 --> 00:28:53,340
+And so what we'd like to
+do is add a constraint
 
-355
-00:29:12,540 --> 00:29:16,410
+555
+00:28:53,340 --> 00:28:56,790
+to the subproblem that somehow
+lets us know where the longest
+
+556
+00:28:56,790 --> 00:28:59,018
+increasing subsequence starts.
+
+557
+00:28:59,018 --> 00:29:01,560
+So what I would like to say is
+long as increasing subsequence
+
+558
+00:29:01,560 --> 00:29:12,390
+of that suffix that
+starts with A of i.
+
+559
+00:29:12,390 --> 00:29:16,060
 So in other words,
-it includes a of i.
+it includes A of i.
 
-356
-00:29:19,400 --> 00:29:21,400
+560
+00:29:19,660 --> 00:29:21,025
 This was a separate question.
 
-357
-00:29:24,600 --> 00:29:27,180
-This is a bit of a funny
-constraint. It changes the problem.
+561
+00:29:24,430 --> 00:29:26,410
+OK, this is a bit of
+a funny constraint.
 
-358
-00:29:28,120 --> 00:29:30,300
+562
+00:29:26,410 --> 00:29:27,880
+It changes the problem.
+
+563
+00:29:27,880 --> 00:29:30,280
 It's no longer what
 we want to solve.
 
-359
-00:29:31,620 --> 00:29:32,050
-It's a terminal problem
+564
+00:29:30,280 --> 00:29:34,510
+If you think about
+the original problem,
 
-360
-00:29:34,620 --> 00:29:43,240
-before it was solving l of 0. We just want the longest increasing subsequence
-of the whole thing. Now it's not necessarily l of 0. l of 0 means what
+565
+00:29:34,510 --> 00:29:36,662
+before, it was solving L of 0.
 
-361
-00:29:43,240 --> 00:29:47,260
-is the longest increasing
-subsequence of the whole sequence a
+566
+00:29:36,662 --> 00:29:38,620
+We just want the longest
+increasing subsequence
 
-362
-00:29:48,320 --> 00:29:50,240
-that includes the
-first letter of a.
+567
+00:29:38,620 --> 00:29:39,710
+of the whole thing.
 
-363
-00:29:50,980 --> 00:29:56,840
-And maybe we do include the first letter of a. Maybe we don't. We don't
-know where the longest increasing subsequence starts. Here, for example, it
+568
+00:29:39,710 --> 00:29:42,150
+Now it's not necessarily L of 0.
 
-364
-00:29:56,840 --> 00:29:58,020
-didn't. It started
-at the second letter.
+569
+00:29:42,150 --> 00:29:44,800
+L of 0 means, what is the
+longest increasing sub sequence
 
-365
-00:29:59,780 --> 00:30:00,660
-But conveniently,
+570
+00:29:44,800 --> 00:29:50,800
+of the whole sequence A that
+includes the first letter of A?
 
-366
-00:30:01,740 --> 00:30:06,480
-it's OK that we don't know because
-that's just another question we could ask
+571
+00:29:50,800 --> 00:29:52,933
+And maybe we do include
+the first letter of A,
 
-367
-00:30:07,040 --> 00:30:08,200
-is where do we start?
+572
+00:29:52,933 --> 00:29:54,850
+maybe we don't we don't
+know where the longest
 
-368
-00:30:08,800 --> 00:30:13,440
-Where might the LIS start? It could start at the first
-letter, second letter, third letter. There's only n choices.
+573
+00:29:54,850 --> 00:29:55,960
+increasing subsequence starts.
 
-369
-00:30:13,960 --> 00:30:15,880
-And let's just take
+574
+00:29:55,960 --> 00:29:57,168
+Here, for example, it didn't.
+
+575
+00:29:57,168 --> 00:29:59,970
+It started at the second letter.
+
+576
+00:29:59,970 --> 00:30:03,450
+But conveniently, it's
+OK that we don't know,
+
+577
+00:30:03,450 --> 00:30:05,880
+because that's just
+another question we could
+
+578
+00:30:05,880 --> 00:30:08,610
+ask is, where do we start?
+
+579
+00:30:08,610 --> 00:30:09,982
+Where might the LIS start?
+
+580
+00:30:09,982 --> 00:30:11,940
+Could start at the first
+letter, second letter,
+
+581
+00:30:11,940 --> 00:30:13,770
+third letter-- there's
+only n choices,
+
+582
+00:30:13,770 --> 00:30:16,480
+and let's just take
 the max of all of them.
 
-370
-00:30:16,520 --> 00:30:18,920
+583
+00:30:16,480 --> 00:30:19,740
 So before I get to the relation,
 let's solve this problem.
 
-371
-00:30:19,440 --> 00:30:22,560
-I just want the max of l of i
+584
+00:30:19,740 --> 00:30:24,380
+I just want the max
+of L of i for all i.
 
-372
-00:30:23,600 --> 00:30:24,200
-for all i.
-
-373
-00:30:29,460 --> 00:30:31,720
+585
+00:30:29,305 --> 00:30:33,580
 I guess we've been
-writing sides of a here. OK,
+writing size of A here.
 
-374
-00:30:33,920 --> 00:30:42,060
-the maximum will be the overall longest increasing subsequence. So if I
-could find longest increasing subsequence that includes the first letter or
+586
+00:30:33,580 --> 00:30:37,062
+OK, the maximum will
+be the overall longest
 
-375
-00:30:42,060 --> 00:30:49,240
-the longest one that includes the second letter and so on, so it starts at
-the first letter, starts at the second letter, then this max will be the
+587
+00:30:37,062 --> 00:30:38,020
+increasing subsequence.
 
-376
-00:30:49,240 --> 00:30:49,960
-longest overall.
+588
+00:30:38,020 --> 00:30:40,480
+So if I could find longest
+increasing sub sequence that
 
-377
-00:30:50,640 --> 00:30:58,840
-So this subproblem is not what I really wanted, but it's still good enough
-because it lets me solve my original problem. And this is adding an extra
+589
+00:30:40,480 --> 00:30:43,450
+includes the first letter, or
+the longest one that includes
 
-378
-00:30:59,120 --> 00:30:59,500
-constraint
+590
+00:30:43,450 --> 00:30:44,865
+the second letter, and so on--
 
-379
-00:31:01,160 --> 00:31:10,000
-to my subproblem. And doing this is challenging. Thinking about what the
-right constraint that would let you solve your problem is tricky, especially
+591
+00:30:44,865 --> 00:30:46,240
+so it starts at
+the first letter,
 
-380
-00:31:10,000 --> 00:31:10,580
-in the beginning.
+592
+00:30:46,240 --> 00:30:48,520
+starts at the second
+letter-- then this max
 
-381
-00:31:11,140 --> 00:31:14,580
-But for now, let's just take this as
-a thing that works. Why does it work?
+593
+00:30:48,520 --> 00:30:51,220
+will be the longest overall.
 
-382
-00:31:15,660 --> 00:31:16,380
-Because now I
+594
+00:30:51,220 --> 00:30:53,358
+This subproblem is not
+what I really wanted,
 
-383
-00:31:17,240 --> 00:31:19,700
-can say, well,
-this term was fine,
+595
+00:30:53,358 --> 00:30:55,150
+but it's still good
+enough, because it lets
 
-384
-00:31:20,200 --> 00:31:20,200
-max.
+596
+00:30:55,150 --> 00:30:57,190
+me solve my original problem.
 
-385
-00:31:20,760 --> 00:31:21,260
-So I'm trying to
+597
+00:30:57,190 --> 00:31:02,020
+And this is adding an extra
+constraint to my problem.
 
-386
-00:31:21,880 --> 00:31:26,100
-write longest increasing subsequence
-starting with the ith letter versus,
+598
+00:31:02,020 --> 00:31:04,840
+And doing this is challenging.
 
-387
-00:31:28,500 --> 00:31:30,800
-yeah, actually, no, this is
-just going to be different.
+599
+00:31:04,840 --> 00:31:07,660
+Thinking about what the right
+constraint that would let you
 
-388
-00:31:31,620 --> 00:31:31,720
-OK,
+600
+00:31:07,660 --> 00:31:11,360
+solve your problem is tricky,
+especially in the beginning.
 
-389
-00:31:34,560 --> 00:31:44,120
-so now I get to the central issue, which is I know by the definition of l
-of i that I include letter i. This is going to be in my longest increasing
+601
+00:31:11,360 --> 00:31:13,840
+But for now, let's just take
+this as a thing that works.
 
-390
-00:31:44,120 --> 00:31:47,310
-subsequence. That's what I'm
-looking for by this definition.
+602
+00:31:13,840 --> 00:31:15,250
+Why does it work?
 
-391
-00:31:48,400 --> 00:31:48,800
-But
+603
+00:31:15,250 --> 00:31:18,050
+Because now I can say--
 
-392
-00:31:49,460 --> 00:31:51,140
-I don't know what
-the second letter is.
+604
+00:31:18,050 --> 00:31:20,620
+well, this term was fine, max--
 
-393
-00:31:52,200 --> 00:31:55,320
-Could be i plus 1, could be i
-plus 2, could be anything bigger.
+605
+00:31:20,620 --> 00:31:23,680
+so I'm trying to write longest
+increasing subsequence starting
 
-394
-00:31:56,560 --> 00:31:59,760
-Whenever there's something I
-don't know, I'll just brute force it.
+606
+00:31:23,680 --> 00:31:25,900
+with the i-th letter, versus--
 
-395
-00:32:00,600 --> 00:32:08,620
-I don't care. I don't care that I don't know. I'll just take a max over
-all the possible choices. Let's say that the next letter included in the
+607
+00:31:28,610 --> 00:31:29,750
+yeah, actually, no.
 
-396
-00:32:08,620 --> 00:32:10,640
-longest increasing
-subsequence i is j.
+608
+00:31:29,750 --> 00:31:31,442
+This is just going
+to be different.
 
-397
-00:32:11,740 --> 00:32:20,440
-Then I would like to look at l of j. Now, I don't know what j is, but
-I'll just brute force all possible choices for j. So it's going to be i
+609
+00:31:34,220 --> 00:31:37,940
+OK, so now I get to the
+central issue, which is I
 
-398
-00:32:20,480 --> 00:32:25,040
-strictly less than j because I don't
-want to include the same letter i again.
+610
+00:31:37,940 --> 00:31:42,050
+know, by the definition of L
+of i, that I include letter i.
 
-399
-00:32:26,500 --> 00:32:29,980
-And otherwise, I would get an infinite recursive
-loop if I put less than or equal to here.
+611
+00:31:42,050 --> 00:31:44,690
+This is going to be in my
+longest increasing subsequence.
 
-400
-00:32:31,720 --> 00:32:35,020
+612
+00:31:44,690 --> 00:31:49,320
+That's what I'm looking
+for, this definition.
+
+613
+00:31:49,320 --> 00:31:52,020
+But I don't know what
+the second letter is--
+
+614
+00:31:52,020 --> 00:31:53,910
+could be i plus 1,
+could be i plus 2,
+
+615
+00:31:53,910 --> 00:31:56,530
+could be anything bigger.
+
+616
+00:31:56,530 --> 00:31:58,240
+Whenever there's
+something I don't know,
+
+617
+00:31:58,240 --> 00:32:00,940
+I'll just brute force it.
+
+618
+00:32:00,940 --> 00:32:03,010
+I don't care that I don't know.
+
+619
+00:32:03,010 --> 00:32:05,470
+I'll just take a max over
+all the possible choices.
+
+620
+00:32:05,470 --> 00:32:08,740
+Let's say that the next
+letter included in the longest
+
+621
+00:32:08,740 --> 00:32:11,590
+increasing subsequence i is j.
+
+622
+00:32:11,590 --> 00:32:15,460
+Then I would like
+to look at L of j.
+
+623
+00:32:15,460 --> 00:32:17,860
+Now, I don't know what j is,
+but I'll just brute force
+
+624
+00:32:17,860 --> 00:32:19,330
+all possible choices for j.
+
+625
+00:32:19,330 --> 00:32:22,150
+So that's going to be
+i strictly less than j,
+
+626
+00:32:22,150 --> 00:32:26,290
+because I don't want include
+the same letter i again.
+
+627
+00:32:26,290 --> 00:32:28,600
+And otherwise, I would get
+an infinite recursive loop,
+
+628
+00:32:28,600 --> 00:32:31,330
+if I put less than
+or equal to here.
+
+629
+00:32:31,330 --> 00:32:36,420
 And maybe I don't do
-anything else up to n.
+anything else to n.
 
-401
-00:32:35,660 --> 00:32:37,540
-And OK, not quite done.
+630
+00:32:36,420 --> 00:32:39,420
+OK, not quite done--
 
-402
-00:32:39,200 --> 00:32:43,760
-Now, this is the interesting
-part. I can enforce increasing
+631
+00:32:39,420 --> 00:32:41,880
+now-- this is the
+interesting part--
 
-403
-00:32:44,420 --> 00:32:47,660
+632
+00:32:41,880 --> 00:32:45,270
+I can enforce increasing,
 because I can't just choose
+
+633
+00:32:45,270 --> 00:32:48,000
 any letter j to the right of i.
 
-404
-00:32:48,280 --> 00:32:48,600
-Also,
+634
+00:32:48,000 --> 00:32:52,080
+Also, the number-- or letter
+that's written in here
 
-405
-00:32:49,360 --> 00:32:56,240
-the number or letter that's written in here has to be greater than the
-number that's written here. That's the strictly increasing property.
+635
+00:32:52,080 --> 00:32:54,360
+has to be greater than the
+number that's written here.
 
-406
-00:32:57,020 --> 00:32:58,560
+636
+00:32:54,360 --> 00:32:56,980
+That's the strictly
+increasing property.
+
+637
+00:32:56,980 --> 00:33:06,820
 So I can add as a constraint
+in this max to say A of i
 
-407
-00:32:59,660 --> 00:33:01,000
-in this max
+638
+00:33:06,820 --> 00:33:08,960
+am strictly less than A of j.
 
-408
-00:33:02,100 --> 00:33:03,680
-to say
+639
+00:33:08,960 --> 00:33:11,370
+And if you wanted
+non-strictly increasing,
 
-409
-00:33:04,560 --> 00:33:12,820
-a of i is strictly less than a of j. And if you wanted
-non -strictly increasing, you would add an equal there.
+640
+00:33:11,370 --> 00:33:14,480
+you would add an equal there.
 
-410
-00:33:14,060 --> 00:33:16,960
-OK, this is mathematical
-notation. In Python, you would
+641
+00:33:14,480 --> 00:33:16,010
+This is mathematical notation.
 
-411
-00:33:17,540 --> 00:33:24,000
-say max open paren of this thing
-for j in this range if this holds.
+642
+00:33:16,010 --> 00:33:21,200
+In Python, you would say max
+open paren of this thing for j
 
-412
-00:33:24,660 --> 00:33:25,780
-So I'm just doing the for loop.
+643
+00:33:21,200 --> 00:33:24,530
+in this range, if this holds.
 
-413
-00:33:27,420 --> 00:33:35,160
-And I only look at the possible choices for
-j when the strict increasing property holds.
+644
+00:33:24,530 --> 00:33:27,680
+So I'm just doing for
+loop, but I only do--
 
-414
-00:33:35,720 --> 00:33:36,780
-And then when that holds,
+645
+00:33:27,680 --> 00:33:31,160
+I only look at the
+possible choices for j
 
-415
-00:33:37,360 --> 00:33:41,720
-I check this. Now, this set might be empty. I
-need to define what the max is when it's empty.
+646
+00:33:31,160 --> 00:33:35,550
+when the strict
+increasing property holds.
 
-416
-00:33:42,460 --> 00:33:51,080
-Then I will just say, oh, I also need a
-1 plus, don't I? Let me just do 1 plus.
+647
+00:33:35,550 --> 00:33:38,420
+And then, when that
+holds, I put-- check this.
 
-417
-00:33:51,820 --> 00:33:54,560
-So we're told that i is in
-the answer. So we always get 1.
+648
+00:33:38,420 --> 00:33:39,680
+Now, this set might be empty.
 
-418
-00:33:56,920 --> 00:34:00,780
-The remainder is this or 0.
+649
+00:33:39,680 --> 00:33:44,030
+I need to define what the
+max is when it's empty.
 
-419
-00:34:01,900 --> 00:34:08,120
-If there are no
-aj's greater than ai,
+650
+00:33:44,030 --> 00:33:45,770
+Oh, I also need a
+1 plus, don't I?
 
-420
-00:34:09,080 --> 00:34:12,440
-then we'll default
-to 0 and say, eh,
+651
+00:33:49,280 --> 00:33:51,680
+Let me just do 1 plus.
 
-421
-00:34:12,960 --> 00:34:14,219
-that i is the only
+652
+00:33:51,680 --> 00:33:55,760
+So we're told that i is in the
+answer, so we always get 1.
 
-422
-00:34:14,719 --> 00:34:15,080
-item in
+653
+00:33:55,760 --> 00:34:00,560
+And then the remainder
+is this or 0.
 
-423
-00:34:15,699 --> 00:34:16,690
-my increasing subsequence.
+654
+00:34:06,200 --> 00:34:09,140
+If there are no Aj's
+greater than Ai,
 
-424
-00:34:18,290 --> 00:34:25,820
-OK, so there are a few details to get, right? But in general, once you
-figure out what these recurrences look like, they're very simple. And this is
+655
+00:34:09,140 --> 00:34:14,929
+then we'll default to 0 and
+say that i is the only item
 
-425
-00:34:25,820 --> 00:34:26,620
-one line of code.
+656
+00:34:14,929 --> 00:34:18,350
+in my increasing subsequence.
 
-426
-00:34:28,659 --> 00:34:31,420
-And then all you need
-in addition to this
+657
+00:34:18,350 --> 00:34:20,600
+OK, so there are a few
+details to get right,
 
-427
-00:34:31,940 --> 00:34:33,000
-is the original
+658
+00:34:20,600 --> 00:34:23,570
+but in general, once you figure
+out what these recurrences look
 
-428
-00:34:33,580 --> 00:34:36,820
-subproblem and
-some other things.
+659
+00:34:23,570 --> 00:34:25,429
+like, they're very simple.
 
-429
-00:34:37,400 --> 00:34:38,960
-We need the
+660
+00:34:25,429 --> 00:34:30,870
+This is one line of code, and
+then all you need in addition
 
-430
-00:34:40,280 --> 00:34:40,600
-base cases.
+661
+00:34:30,870 --> 00:34:34,260
+to this is the
+original subproblem
 
-431
-00:34:41,340 --> 00:34:42,380
-But I should do them in order.
+662
+00:34:34,260 --> 00:34:37,230
+and some other things.
 
-432
-00:34:42,960 --> 00:34:49,600
-Topological order is just the usual
-for loop because I'm doing suffixes.
+663
+00:34:37,230 --> 00:34:42,659
+We need the base cases, but
+I should do them in order.
 
-433
-00:34:50,480 --> 00:34:52,560
-It's going to be i
-equals length of a
+664
+00:34:42,659 --> 00:34:48,510
+Topological order is
+just the usual for loop,
 
-434
-00:34:53,300 --> 00:34:58,400
-down to 0. Base case is going to
+665
+00:34:48,510 --> 00:34:50,400
+because I'm doing suffixes.
 
-435
-00:34:59,240 --> 00:35:05,020
-be l of length of a, which is 0.
-So there's no letters in that suffix.
+666
+00:34:50,400 --> 00:34:55,440
+It's going to be i equals
+length of A down to 0.
 
-436
-00:35:06,300 --> 00:35:06,300
-And
+667
+00:34:55,440 --> 00:35:00,925
+Base case is going
+to be L of length
 
-437
-00:35:06,820 --> 00:35:07,660
-we already did o.
+668
+00:35:00,925 --> 00:35:03,240
+of A, which is 0,
+because there's
 
-438
-00:35:08,460 --> 00:35:09,260
-And then time.
+669
+00:35:03,240 --> 00:35:06,480
+no letters in that suffix.
 
-439
-00:35:11,180 --> 00:35:13,490
-OK, this is a little different
+670
+00:35:06,480 --> 00:35:08,955
+And we already did
+O, and then time--
+
+671
+00:35:11,500 --> 00:35:14,030
+is a little different
 from the past examples.
 
-440
-00:35:14,080 --> 00:35:16,560
-So the number of subproblems,
-just like usual, is linear,
+672
+00:35:14,030 --> 00:35:15,960
+So number of subproblems,
+just like usual,
 
-441
-00:35:17,160 --> 00:35:18,140
-length of a.
+673
+00:35:15,960 --> 00:35:20,660
+is linear length
+of A subproblems.
 
-442
-00:35:20,440 --> 00:35:20,540
-Oops.
-
-443
-00:35:23,500 --> 00:35:25,520
-There's only one sequence
+674
+00:35:23,360 --> 00:35:25,875
+It's only one sequence
 we're thinking about now,
 
-444
-00:35:26,280 --> 00:35:32,960
-unlike the previous example. But the work we're doing in this relation
-now is nontrivial work. Before, we were just guessing among two different
+675
+00:35:25,875 --> 00:35:27,710
+unlike the previous example.
 
-445
-00:35:32,960 --> 00:35:33,410
-choices.
+676
+00:35:27,710 --> 00:35:29,510
+But the work we're
+doing in this relation
 
-446
-00:35:34,140 --> 00:35:38,660
-Now we're guessing among up to n different
-choices. This n here is length of a.
+677
+00:35:29,510 --> 00:35:31,040
+now is non-trivial work.
 
-447
-00:35:42,320 --> 00:35:42,740
-And so
+678
+00:35:31,040 --> 00:35:33,890
+Before we were just guessing
+among two different choices.
 
-448
-00:35:44,260 --> 00:35:46,800
-we have theta length of
+679
+00:35:33,890 --> 00:35:36,920
+Now we're guessing among
+up to n different choices.
 
-449
-00:35:47,760 --> 00:35:50,880
-a non -recursive work
+680
+00:35:36,920 --> 00:35:42,130
+This n here is length of A.
 
-450
-00:35:55,560 --> 00:35:57,780
-that we're doing
-in each subproblem.
+681
+00:35:42,130 --> 00:35:49,620
+And so we have
+theta length of A,
 
-451
-00:36:00,920 --> 00:36:03,480
+682
+00:35:49,620 --> 00:36:00,990
+non-recursive work that we're
+doing in each subproblem.
+
+683
+00:36:00,990 --> 00:36:06,210
 Or you might think of this as
 choices that we're considering.
 
-452
-00:36:06,060 --> 00:36:13,340
-And for each choice, we're just spending. I mean, we're just taking a max
-of those items, adding 1. So that's a constant overhead. And so we just get
+684
+00:36:06,210 --> 00:36:08,310
+And for each choice,
+we're just spending--
 
-453
-00:36:13,420 --> 00:36:13,820
-this product,
+685
+00:36:08,310 --> 00:36:10,870
+I mean, we're just taking a
+max of those items, adding 1.
 
-454
-00:36:14,660 --> 00:36:17,940
-which is a squared.
+686
+00:36:10,870 --> 00:36:12,610
+So that's a constant overhead.
 
-455
-00:36:22,720 --> 00:36:25,140
+687
+00:36:12,610 --> 00:36:17,910
+And so we just get this
+product, which is A squared--
+
+688
+00:36:21,790 --> 00:36:22,960
+cool.
+
+689
+00:36:22,960 --> 00:36:25,890
 So that's longest
 increasing subsequence.
 
-456
-00:36:25,980 --> 00:36:27,620
+690
+00:36:25,890 --> 00:36:28,820
 Make sure I didn't
-miss anything else.
+miss anything else--
 
-457
-00:36:28,940 --> 00:36:32,440
-So we're using this
-idea of asking a question
+691
+00:36:28,820 --> 00:36:32,800
+so we're using this idea
+of asking a question,
 
-458
-00:36:32,960 --> 00:36:36,040
-and guessing or brute forcing
-the answer to that question
+692
+00:36:32,800 --> 00:36:35,320
+and guessing or brute
+forcing the answer
 
-459
-00:36:36,620 --> 00:36:38,090
-in two places.
+693
+00:36:35,320 --> 00:36:39,200
+to that question in two places.
 
-460
-00:36:39,260 --> 00:36:47,260
-One place is we're requesting that the
-longest increasing subsequence starts at i.
+694
+00:36:39,200 --> 00:36:43,900
+One place is we're
+promising-- we're
 
-461
-00:36:47,780 --> 00:36:50,500
-So then the question is,
-well, what is the very second
+695
+00:36:43,900 --> 00:36:46,900
+requesting that the longest
+increasing subsequence starts
 
-462
-00:36:53,940 --> 00:36:58,700
-item that's in the longest increasing subsequence
-that starts with i? We're calling that j.
+696
+00:36:46,900 --> 00:36:49,000
+at i, so then the
+question is, well,
 
-463
-00:36:59,680 --> 00:37:03,120
-And we're brute forcing all the
-possible choices that j could be,
+697
+00:36:49,000 --> 00:36:54,450
+what is the very
+second item that's
 
-464
-00:37:03,640 --> 00:37:10,380
-which conveniently lets us check, confirm that it's
-actually an increasing subsequence locally from i to j.
+698
+00:36:54,450 --> 00:36:57,360
+in the longest increasing
+subsequence that starts with i?
 
-465
-00:37:11,020 --> 00:37:17,540
-And then L of j will take care of the rest by induction. The rest of the
-longest increasing subsequence starting at j will also be increasing.
+699
+00:36:57,360 --> 00:37:00,600
+We're calling that
+j, and we're brute
 
-466
-00:37:18,080 --> 00:37:21,260
-And so this guarantees by induction
-the whole thing will be increasing.
+700
+00:37:00,600 --> 00:37:03,810
+forcing all the possible
+choices that j could be,
 
-467
-00:37:22,760 --> 00:37:24,480
+701
+00:37:03,810 --> 00:37:06,210
+which conveniently
+lets us check,
+
+702
+00:37:06,210 --> 00:37:09,600
+confirm that it's actually an
+increasing subsequence locally
+
+703
+00:37:09,600 --> 00:37:10,860
+from i to j.
+
+704
+00:37:10,860 --> 00:37:13,320
+And then L of j will
+take care of the rest.
+
+705
+00:37:13,320 --> 00:37:15,450
+By induction, the rest
+of the longest increase
+
+706
+00:37:15,450 --> 00:37:18,000
+in subsequence starting at
+j will also be increasing.
+
+707
+00:37:18,000 --> 00:37:20,550
+And so this guarantees, by
+induction, the whole thing
+
+708
+00:37:20,550 --> 00:37:22,620
+will be increasing.
+
+709
+00:37:22,620 --> 00:37:26,190
 Then we also use this
+local brute force
 
-468
-00:37:25,220 --> 00:37:31,480
-local brute force to solve the original problem. So we added this constraint
-of starting at i, but we didn't actually know overall where to start.
+710
+00:37:26,190 --> 00:37:27,645
+to solve the original problem.
 
-469
-00:37:32,060 --> 00:37:37,480
-But that's fine, because there's only eight choices.
-So I should mention, in the running time analysis,
+711
+00:37:27,645 --> 00:37:29,520
+So we added this constraint
+of starting at i,
 
-470
-00:37:38,640 --> 00:37:39,880
-so there's solving
+712
+00:37:29,520 --> 00:37:32,340
+but we didn't actually know
+overall where to start.
+
+713
+00:37:32,340 --> 00:37:34,740
+But that's fine, because
+there's only A choices.
+
+714
+00:37:34,740 --> 00:37:38,590
+So I should mention, in
+the running time analysis--
+
+715
+00:37:38,590 --> 00:37:40,830
+so they're solving
 the subproblems.
 
-471
-00:37:40,860 --> 00:37:45,420
-That's fine. But then there's also a plus
-whatever it costs to solve the original problem.
+716
+00:37:40,830 --> 00:37:42,360
+That's fine, but
+then there's also
 
-472
-00:37:46,180 --> 00:37:48,100
+717
+00:37:42,360 --> 00:37:46,050
+a plus whatever it costs to
+solve the original problem.
+
+718
+00:37:46,050 --> 00:37:46,950
 But that's OK.
-That's length of a.
 
-473
-00:37:49,660 --> 00:37:54,860
-So this was all of this plus length
-of a is still length of a squared.
+719
+00:37:46,950 --> 00:37:50,100
+That's length of A.
 
-474
-00:37:57,820 --> 00:38:04,220
-OK, but if you're doing exponential work here, that would be bad. We have
-to do some reasonable amount of work to solve the original problem in terms
+720
+00:37:50,100 --> 00:37:54,900
+All of this plus length of A
+is still length of A squared.
 
-475
-00:38:04,280 --> 00:38:05,060
-of all the subproblems.
+721
+00:37:57,970 --> 00:38:00,850
+But if you're doing exponential
+work here, that would be bad.
 
-476
-00:38:06,280 --> 00:38:09,740
+722
+00:38:00,850 --> 00:38:02,890
+We have to do some
+reasonable amount of work
+
+723
+00:38:02,890 --> 00:38:05,980
+to solve the original problem
+in terms of all the subproblems.
+
+724
+00:38:05,980 --> 00:38:09,700
 I have an example hiding here.
 
-477
-00:38:12,540 --> 00:38:14,160
+725
+00:38:12,410 --> 00:38:14,990
 This is a little
 harder to stare at.
 
-478
-00:38:15,140 --> 00:38:16,420
+726
+00:38:14,990 --> 00:38:17,510
 Here I have empathy.
 
-479
-00:38:17,800 --> 00:38:23,780
-And this example doesn't have much empathy, because
-the longest increasing subsequence of empathy is empty.
+727
+00:38:17,510 --> 00:38:20,090
+And this example is not--
+doesn't have much empathy,
 
-480
-00:38:27,380 --> 00:38:29,780
-Empty is one of the few
-English words that's increasing.
+728
+00:38:20,090 --> 00:38:22,400
+because the longest increasing
+subsequence of empathy
 
-481
-00:38:31,580 --> 00:38:39,680
-And the hard part here is drawing the DAG. I mean,
-it's almost the complete graph. But we only draw edges
+729
+00:38:22,400 --> 00:38:23,705
+is empty.
 
-482
-00:38:40,260 --> 00:38:45,080
-from smaller letters to bigger letters.
-So we draw from e to m, from e to p,
+730
+00:38:27,060 --> 00:38:31,350
+Empty is one of the few English
+words that's increasing.
 
-483
-00:38:45,820 --> 00:38:49,260
-from e not to a. There's
-no edge from e to a. From e
+731
+00:38:31,350 --> 00:38:35,970
+And the hard part here
+is drawing the DAG.
 
-484
-00:38:49,860 --> 00:38:57,220
-to t, not from e to h, but yes, from e to y. And then we also
-draw from e to the base case, which is there's no more letters.
+732
+00:38:35,970 --> 00:38:38,790
+It's almost the complete
+graph, but we only
 
-485
-00:38:59,400 --> 00:39:07,820
-That edge to the base
-case corresponds to this 0,
+733
+00:38:38,790 --> 00:38:42,780
+draw edges from smaller
+letters to bigger letters.
 
-486
-00:39:08,540 --> 00:39:09,640
-or I guess this n,
+734
+00:38:42,780 --> 00:38:45,510
+So we draw from E
+to M, from E to P,
 
-487
-00:39:10,280 --> 00:39:12,180
-where we say, ah,
-let's just recurse.
+735
+00:38:45,510 --> 00:38:49,620
+from E not to A-- there's
+no edge from E to A-- from E
 
-488
-00:39:12,800 --> 00:39:13,740
-Let's just throw away.
+736
+00:38:49,620 --> 00:38:53,760
+to T, not from E to H,
+but yes from E to Y.
 
-489
-00:39:16,060 --> 00:39:18,900
-Actually, maybe we don't need
-the union 0 there, in fact, because
+737
+00:38:53,760 --> 00:38:55,710
+And then we also draw
+from E to the base
 
-490
-00:39:19,440 --> 00:39:23,160
-we include l of n, which
-is the empty substring.
+738
+00:38:55,710 --> 00:38:58,620
+case, which is there's
+no more letters.
 
-491
-00:39:24,420 --> 00:39:24,540
-Then
+739
+00:38:58,620 --> 00:39:02,491
+That edge to the base case is--
 
-492
-00:39:25,200 --> 00:39:27,280
-the definition of
-l is a little funny.
+740
+00:39:05,648 --> 00:39:10,760
+corresponds to this 0, or I
+guess this n, where we say,
 
-493
-00:39:28,160 --> 00:39:30,180
-What does it mean to
-say you start with a of n?
+741
+00:39:10,760 --> 00:39:12,700
+oh, let's just recurse.
 
-494
-00:39:31,040 --> 00:39:32,260
-You have to define a of n.
+742
+00:39:12,700 --> 00:39:16,085
+Let's just throw away--
 
-495
-00:39:32,840 --> 00:39:35,160
-Right. a of n is not
-defined. So that's not so nice.
+743
+00:39:16,085 --> 00:39:18,460
+actually, maybe we don't need
+the union 0 there, in fact,
 
-496
-00:39:35,960 --> 00:39:37,360
-So maybe I'll fix that.
+744
+00:39:18,460 --> 00:39:25,060
+because we include L of n,
+which is the empty substring.
 
-497
-00:39:40,380 --> 00:39:41,100
-And erase
+745
+00:39:25,060 --> 00:39:27,820
+Then the definition of
+L is a little funny.
 
-498
-00:39:42,600 --> 00:39:42,800
-equals case.
+746
+00:39:27,820 --> 00:39:30,410
+What does it mean to say
+you start with A of n?
 
-499
-00:39:44,060 --> 00:39:45,550
-But I'm still going
-to draw an edge there,
+747
+00:39:30,410 --> 00:39:30,910
+Hm?
 
-500
-00:39:46,060 --> 00:39:47,720
-conceptually say, oh, we're
-just done at that point.
+748
+00:39:30,910 --> 00:39:32,488
+AUDIENCE: If we define A of n.
 
-501
-00:39:48,720 --> 00:39:52,000
-That's the base case where
-we have no string left.
+749
+00:39:32,488 --> 00:39:34,280
+ERIK DEMAINE: Right,
+A of n is not defined,
 
-502
-00:39:54,340 --> 00:39:54,560
-Cool.
+750
+00:39:34,280 --> 00:39:35,650
+so that's not so nice.
 
-503
-00:39:55,330 --> 00:39:59,340
-And when I said from to to, actually, I meant
-the reverse. So the edges go from right to left.
+751
+00:39:35,650 --> 00:39:39,700
+So maybe fix that.
 
-504
-00:40:00,280 --> 00:40:04,800
-And then what we're doing is looking
-for the longest path in this DAG.
+752
+00:39:39,700 --> 00:39:43,565
+n equals case.
 
-505
-00:40:06,200 --> 00:40:09,240
+753
+00:39:43,565 --> 00:39:45,190
+OK, but I'm still
+going to draw an edge
+
+754
+00:39:45,190 --> 00:39:48,880
+there-- conceptually say, oh,
+we're just done at that point.
+
+755
+00:39:48,880 --> 00:39:54,160
+That's the base case, where
+we have no string left--
+
+756
+00:39:54,160 --> 00:39:55,420
+cool.
+
+757
+00:39:55,420 --> 00:39:58,270
+And when I said from to to
+actually, I meant the reverse.
+
+758
+00:39:58,270 --> 00:40:00,410
+All the edges go
+from right to left.
+
+759
+00:40:00,410 --> 00:40:02,770
+And then what we're doing
+is looking for the longest
+
+760
+00:40:02,770 --> 00:40:05,950
+path in this DAG.
+
+761
+00:40:05,950 --> 00:40:08,980
 Longest path is maybe a problem
-we've talked about in problem session.
+we've talked about in problem
 
-506
-00:40:11,240 --> 00:40:12,060
-Because it's a DAG,
+762
+00:40:08,980 --> 00:40:12,730
+session, because it's a DAG--
 
-507
-00:40:12,960 --> 00:40:19,740
-well, longest path is the same thing as shortest path if you just negate
-all the weights. There are no weights in this picture. So if you just put
+763
+00:40:12,730 --> 00:40:15,250
+well, longest path is the
+same thing as shortest path,
 
-508
-00:40:19,740 --> 00:40:23,320
-negative 1 on all these edges
+764
+00:40:15,250 --> 00:40:16,960
+if you just negate
+all the weights.
+
+765
+00:40:16,960 --> 00:40:18,620
+There are no weights
+in this picture,
+
+766
+00:40:18,620 --> 00:40:21,700
+so if you just put negative
+1 on all these edges
+
+767
+00:40:21,700 --> 00:40:28,630
 and ask for the shortest path
+from the base to anywhere--
 
-509
-00:40:24,240 --> 00:40:26,460
-from the base
-
-510
-00:40:27,420 --> 00:40:28,020
-to anywhere,
-
-511
-00:40:28,760 --> 00:40:30,820
+768
+00:40:28,630 --> 00:40:32,050
 so single source shortest
-paths from this base,
+paths from this base--
 
-512
-00:40:31,840 --> 00:40:34,860
-then we would end
-up getting this path,
+769
+00:40:32,050 --> 00:40:36,740
+then we would end up
+getting this path, which,
 
-513
-00:40:36,440 --> 00:40:40,760
-which if you look at
-it is EMPTY, empty.
+770
+00:40:36,740 --> 00:40:41,880
+if you look at it,
+is E-M-P-T-Y, empty.
 
-514
-00:40:41,680 --> 00:40:46,880
-And so that shortest path is indeed the right answer.
-What I've drawn here is the shortest path tree.
+771
+00:40:41,880 --> 00:40:45,070
+And so that shortest path
+is indeed the right answer.
 
-515
-00:40:47,540 --> 00:40:55,760
-So also, if you wanted the longest increasing subsequence starting
-at a, then it is ATY, just by following the red arrows here.
+772
+00:40:45,070 --> 00:40:47,340
+What I've drawn here is
+the shortest path tree.
 
-516
-00:40:57,020 --> 00:41:04,860
-And how do you get that? Just draw the parent pointers just like we did
-before. I didn't mention this example can also be solved with shortest paths.
+773
+00:40:47,340 --> 00:40:49,980
+So also, if you wanted the
+longest increasing subsequence
 
-517
-00:41:05,060 --> 00:41:06,500
+774
+00:40:49,980 --> 00:40:54,630
+starting at A, then it is
+A-T-Y, just by following
+
+775
+00:40:54,630 --> 00:40:56,930
+the red arrows here.
+
+776
+00:40:56,930 --> 00:40:57,930
+And how do you get that?
+
+777
+00:40:57,930 --> 00:40:59,700
+You just draw the
+parent pointers,
+
+778
+00:40:59,700 --> 00:41:01,020
+just like we did before.
+
+779
+00:41:01,020 --> 00:41:03,030
+I didn't mention, but
+this example can also
+
+780
+00:41:03,030 --> 00:41:05,080
+be solved with shortest paths.
+
+781
+00:41:05,080 --> 00:41:09,510
 Once I construct this graph,
+you can do the shortest path
 
-518
-00:41:07,400 --> 00:41:11,060
-you can do the shortest
-path from some base, I
+782
+00:41:09,510 --> 00:41:11,530
+from some base--
 
-519
-00:41:11,740 --> 00:41:12,600
-don't know which one,
+783
+00:41:11,530 --> 00:41:13,470
+I don't know which one--
 
-520
-00:41:13,280 --> 00:41:14,500
+784
+00:41:13,470 --> 00:41:16,440
 to here.
 
-521
-00:41:16,140 --> 00:41:18,000
-If you put negative 1
+785
+00:41:16,440 --> 00:41:21,030
+If you put negative 1 on
+all of the diagonal edges
 
-522
-00:41:18,540 --> 00:41:20,500
-on all of the diagonal edges
-
-523
-00:41:21,180 --> 00:41:23,100
+786
+00:41:21,030 --> 00:41:23,520
 and you put weight
 0 everywhere else,
 
-524
-00:41:23,760 --> 00:41:31,840
-then that corresponds to the shortest path in that graph will correspond
-to the longest, the path with the most diagonal edges. And that makes sense
+787
+00:41:23,520 --> 00:41:25,560
+then that corresponds to--
 
-525
-00:41:31,840 --> 00:41:34,640
-because the diagonal edges are where
-we actually get letters in common.
+788
+00:41:25,560 --> 00:41:27,360
+the shortest path
+in that graph will
 
-526
-00:41:35,400 --> 00:41:37,240
+789
+00:41:27,360 --> 00:41:29,010
+correspond to the longest--
+
+790
+00:41:29,010 --> 00:41:30,630
+the path with the
+most diagonal edges.
+
+791
+00:41:30,630 --> 00:41:32,880
+And that makes sense, because
+the diagonal is where we
+
+792
+00:41:32,880 --> 00:41:35,280
+actually get letters in common.
+
+793
+00:41:35,280 --> 00:41:38,070
 And so in this case, it's 2.
 
-527
-00:41:38,200 --> 00:41:47,200
-So both of these dynamic programs could instead of writing them as a
-recursive thing with memorization or writing them bottom up as a for loop and
+794
+00:41:38,070 --> 00:41:40,560
+So both of these dynamic
+programs could instead--
 
-528
-00:41:47,200 --> 00:41:50,980
-then doing the computation, you
-could instead construct a graph
+795
+00:41:40,560 --> 00:41:42,660
+instead of writing them
+as a recursive thing
 
-529
-00:41:51,540 --> 00:41:54,400
-and then run DAG
-shortest paths on it.
+796
+00:41:42,660 --> 00:41:46,980
+with memoization or writing
+them bottom-up as a for loop
 
-530
-00:41:55,240 --> 00:41:57,100
+797
+00:41:46,980 --> 00:41:49,320
+and then doing the
+computation, you
+
+798
+00:41:49,320 --> 00:41:52,410
+could instead construct
+a graph and then
+
+799
+00:41:52,410 --> 00:41:55,190
+run DAG shortest paths on it.
+
+800
+00:41:55,190 --> 00:41:57,170
 But the point is these
 are the same thing.
 
-531
-00:41:58,180 --> 00:42:02,760
-It's just simpler to write the dynamic programming code
-because it's just a for loop and then a recurrence,
+801
+00:41:57,170 --> 00:41:58,890
+It's actually a lot
+simpler to just write
 
-532
-00:42:03,980 --> 00:42:05,540
-which we were just
+802
+00:41:58,890 --> 00:42:00,640
+the dynamic programming
+code, because it's
+
+803
+00:42:00,640 --> 00:42:04,240
+just a for loop and
+then a recurrence.
+
+804
+00:42:04,240 --> 00:42:06,550
+So you're just
 updating an array.
 
-533
-00:42:06,420 --> 00:42:13,780
-Because you already know what the topological order is, you
-don't have to write a generic depth -first search algorithm,
+805
+00:42:06,550 --> 00:42:10,240
+Because you already know what
+the topological order is,
 
-534
-00:42:14,280 --> 00:42:23,980
-take the finishing order, reverse it, and
-then run DAG shortest paths with relaxation.
+806
+00:42:10,240 --> 00:42:13,360
+you don't have to write a
+generic depth for search
 
-535
-00:42:25,180 --> 00:42:28,140
-Much simpler to just write down the
-recurrence once you've figured it out.
+807
+00:42:13,360 --> 00:42:15,460
+algorithm, take the
+finishing order,
 
-536
-00:42:29,100 --> 00:42:31,300
-OK? But they are the
-same in these examples.
+808
+00:42:15,460 --> 00:42:21,070
+reverse it, and then run this--
 
-537
-00:42:32,220 --> 00:42:38,860
-In Fibonacci, for example, you cannot write Fibonacci as a single -source
-shortest paths problem. But a lot of DPs you can write as a shortest paths
+809
+00:42:21,070 --> 00:42:25,030
+run DAG shortest paths
+with relaxation--
 
-538
-00:42:38,860 --> 00:42:39,260
-problem.
+810
+00:42:25,030 --> 00:42:27,380
+much simpler to just
+write down the recurrence,
 
-539
-00:42:40,870 --> 00:42:44,250
-Just a connection
-to things we've seen.
+811
+00:42:27,380 --> 00:42:29,320
+once you figured it out.
 
-540
-00:42:45,660 --> 00:42:47,280
-All right. Last example.
+812
+00:42:29,320 --> 00:42:32,140
+But they are the same
+in these examples.
 
-541
-00:42:49,400 --> 00:42:54,000
-Last problem for today.
-We'll do more next week.
+813
+00:42:32,140 --> 00:42:34,480
+In Fibonacci, for example,
+you cannot write Fibonacci
 
-542
-00:43:02,680 --> 00:43:05,080
-Alternating coin game.
-This is a two -player game.
+814
+00:42:34,480 --> 00:42:36,230
+as a single source
+shortest paths problem,
 
-543
-00:43:05,760 --> 00:43:07,340
+815
+00:42:36,230 --> 00:42:41,250
+but a lot of DPs you can write
+as shortest paths problem--
+
+816
+00:42:41,250 --> 00:42:45,480
+just a connection to
+things we've seen.
+
+817
+00:42:45,480 --> 00:42:52,440
+All right, last example,
+last problem for today--
+
+818
+00:42:52,440 --> 00:42:54,090
+we'll do more next week.
+
+819
+00:43:02,350 --> 00:43:05,590
+Alternating coin game--
+this is a two player game.
+
+820
+00:43:05,590 --> 00:43:09,960
 We're going to find the
 optimal strategy in this game.
 
-544
-00:43:08,820 --> 00:43:12,080
-So an example is, in general,
-you have a sequence of coins.
+821
+00:43:09,960 --> 00:43:17,560
+In general, you have
+a sequence of coins,
 
-545
-00:43:17,740 --> 00:43:18,220
-And
+822
+00:43:17,560 --> 00:43:20,800
+and we have two players.
 
-546
-00:43:19,240 --> 00:43:21,840
-we have two players.
+823
+00:43:20,800 --> 00:43:22,520
 They take turns.
 
-547
-00:43:23,000 --> 00:43:30,420
+824
+00:43:22,520 --> 00:43:35,700
 So given coins of value
+v0 to v n minus 1--
 
-548
-00:43:31,340 --> 00:43:32,120
-v0
+825
+00:43:35,700 --> 00:43:38,940
+so it's a sequence.
 
-549
-00:43:33,400 --> 00:43:34,640
-to vn minus 1.
+826
+00:43:38,940 --> 00:43:40,410
+They're given in order--
 
-550
-00:43:35,500 --> 00:43:36,820
-So it's a sequence.
+827
+00:43:40,410 --> 00:43:45,930
+in some order-- for
+example, 5, 10, 100,
 
-551
-00:43:39,100 --> 00:43:41,360
-They're given in
-order, in some order.
+828
+00:43:45,930 --> 00:43:47,460
+25-- not necessarily
+sorted order.
 
-552
-00:43:44,140 --> 00:43:47,100
-For example, 5, 10, 125.
-Not necessarily sorted order.
+829
+00:43:47,460 --> 00:43:50,340
+And the rules of the game are
+we're going to take turns.
 
-553
-00:43:47,640 --> 00:43:49,340
-And the rules of the game
-are we're going to take turns.
+830
+00:43:50,340 --> 00:43:51,970
+I'm going to take
+turns with you.
 
-554
-00:43:50,560 --> 00:43:54,800
-I'm going to take turns with you. I'm going
-to use i and u to refer to the two players.
+831
+00:43:51,970 --> 00:43:56,340
+I'm going to use I and you
+to refer to the two players.
 
-555
-00:43:56,780 --> 00:43:58,240
-And so in each turn,
+832
+00:43:56,340 --> 00:44:00,390
+And so in each turn, either
+one-- whoever's turn it is,
 
-556
-00:43:59,020 --> 00:44:00,180
-whoever's turn it is,
+833
+00:44:00,390 --> 00:44:01,110
+I get to--
 
-557
-00:44:00,680 --> 00:44:05,580
-we get to choose either the first coin or
-the last coin among the coins that remain.
+834
+00:44:01,110 --> 00:44:04,410
+we get to choose either the
+first coin or the last coin
 
-558
-00:44:06,460 --> 00:44:09,180
-So at the beginning, I can
-choose 5 or 25. And I might think,
+835
+00:44:04,410 --> 00:44:06,400
+among the coins that remain.
 
-559
-00:44:09,720 --> 00:44:16,160
-oh, 25 is really good. That's better than 5. I should choose that. But
-then, of course, you're going next. And you're going to choose 100.
+836
+00:44:06,400 --> 00:44:08,700
+So at the beginning,
+I can choose 5 or 25.
 
-560
-00:44:16,820 --> 00:44:19,820
-And you'll win the game. You'll get
-more of the total value of the coins.
+837
+00:44:08,700 --> 00:44:11,070
+And I might think,
+oh, 25's really good.
 
-561
-00:44:22,080 --> 00:44:28,010
-The strategy is to take the 5, because then the
-100 is still in the middle. And so once I take 5,
+838
+00:44:11,070 --> 00:44:11,995
+That's better than 5.
 
-562
-00:44:28,990 --> 00:44:31,740
-you get to choose 10 or 25.
+839
+00:44:11,995 --> 00:44:12,870
+I should choose that.
 
-563
-00:44:32,340 --> 00:44:36,580
-At this point, you probably prefer 25, because
-that's better than 10. But whichever you choose,
+840
+00:44:12,870 --> 00:44:15,100
+But then, of course,
+you're going next,
 
-564
-00:44:37,120 --> 00:44:39,900
+841
+00:44:15,100 --> 00:44:17,490
+and you're going to choose
+100, and you'll win the game.
+
+842
+00:44:17,490 --> 00:44:20,563
+You'll get more of the
+total value of the coins.
+
+843
+00:44:20,563 --> 00:44:22,230
+So in this is example,
+a better strategy
+
+844
+00:44:22,230 --> 00:44:26,290
+is to take the 5, because then
+the 100 is still in the middle.
+
+845
+00:44:26,290 --> 00:44:32,280
+And so once I take 5, you
+get to choose 10 or 25.
+
+846
+00:44:32,280 --> 00:44:34,170
+At this point, you'd
+probably prefer 25,
+
+847
+00:44:34,170 --> 00:44:35,550
+because that's better than 10.
+
+848
+00:44:35,550 --> 00:44:38,350
+But whichever you choose,
 I can take the 100.
-And so I get 105 points.
 
-565
-00:44:40,480 --> 00:44:42,690
-And you're going
-to get 35 points.
+849
+00:44:38,350 --> 00:44:43,670
+And so I get 105 points, and
+you're going to get 35 points.
 
-566
-00:44:43,960 --> 00:44:45,360
-OK? Good example for me.
+850
+00:44:43,670 --> 00:44:47,910
+OK-- good example for me.
 
-567
-00:44:46,720 --> 00:44:54,040
-And what we're going to do, so that's easy for a simple example. But in
-general, there are exponentially many strategies here. At each step, either
+851
+00:44:47,910 --> 00:44:49,740
+So that's easy for
+a simple example,
 
-568
-00:44:54,040 --> 00:44:55,200
-of us could go left or right.
+852
+00:44:49,740 --> 00:44:52,260
+but in general, there are
+exponentially many strategies
 
-569
-00:44:55,840 --> 00:44:57,080
-Choose the leftmost
+853
+00:44:52,260 --> 00:44:52,760
+here.
+
+854
+00:44:52,760 --> 00:44:55,610
+At each step, either of us
+could go left or right--
+
+855
+00:44:55,610 --> 00:44:58,000
+choose is the leftmost
 or the rightmost.
 
-570
-00:44:58,100 --> 00:44:59,740
-And we're going to give
-a dynamic programming
+856
+00:44:58,000 --> 00:45:00,620
+And we're going to give a
+dynamic programming algorithm
 
-571
-00:45:00,360 --> 00:45:02,660
-algorithm that just
-solves this fast.
+857
+00:45:00,620 --> 00:45:04,710
+that just solves this fast.
 
-572
-00:45:04,660 --> 00:45:05,360
-I didn't mention.
+858
+00:45:04,710 --> 00:45:08,250
+I didn't mention-- so this
+algorithm is quadratic time,
 
-573
-00:45:06,540 --> 00:45:14,760
-So this algorithm is quadratic time. But it can be made n log n time. It's
-a fun exercise. Using a lot of the data structure augmentation stuff we've
+859
+00:45:08,250 --> 00:45:10,430
+but it can be made n log n time.
 
-574
-00:45:14,760 --> 00:45:17,380
-done, you can make this n log n.
+860
+00:45:10,430 --> 00:45:11,940
+It's a fun exercise.
 
-575
-00:45:17,900 --> 00:45:21,720
+861
+00:45:11,940 --> 00:45:14,460
+Using a lot of the data
+structure augmentation stuff
+
+862
+00:45:14,460 --> 00:45:17,760
+we've done, you can
+make this n log n.
+
+863
+00:45:17,760 --> 00:45:21,750
 This algorithm, I think, is
 going to be n squared time.
 
-576
-00:45:26,340 --> 00:45:29,400
-So I won't write
-the problem exactly.
+864
+00:45:26,440 --> 00:45:30,670
+So I won't right
+the problem exactly,
 
-577
-00:45:30,680 --> 00:45:31,960
-But I think you know the rules.
+865
+00:45:30,670 --> 00:45:32,180
+but I think you know the rules.
 
-578
-00:45:32,460 --> 00:45:34,280
+866
+00:45:32,180 --> 00:45:36,130
 Choose leftmost or rightmost
 coin, alternating moves.
 
-579
-00:45:36,360 --> 00:45:37,900
+867
+00:45:36,130 --> 00:45:40,420
 So I'd like to define
-
-580
-00:45:39,380 --> 00:45:40,060
 some subproblems.
 
-581
-00:45:40,600 --> 00:45:49,400
-And this is a problem that's very naturally a substring problem. If I just
-looked at suffixes, that would deal great with if I'm deleting coins from
+868
+00:45:40,420 --> 00:45:43,180
+And this is a problem that's
+very naturally a substring
 
-582
-00:45:49,420 --> 00:45:49,720
-the left.
+869
+00:45:43,180 --> 00:45:43,960
+problem.
 
-583
-00:45:52,180 --> 00:45:54,480
-Delete coins only from the
-right, that would give me prefixes.
+870
+00:45:43,960 --> 00:45:47,800
+If I just looked at suffixes,
+that would deal great with--
 
-584
-00:45:55,220 --> 00:45:59,840
-But I'll tell you now, there's no dynamic programming
-where the answer is suffixes and prefixes.
+871
+00:45:47,800 --> 00:45:51,340
+if I'm deleting coins from the
+left, but as soon as I delete--
 
-585
-00:46:00,480 --> 00:46:03,200
+872
+00:45:51,340 --> 00:45:53,440
+and if I delete coins
+only from the right,
+
+873
+00:45:53,440 --> 00:45:55,090
+that would give me prefixes.
+
+874
+00:45:55,090 --> 00:45:57,850
+But I'll tell you now,
+there's no dynamic programming
+
+875
+00:45:57,850 --> 00:46:00,490
+where the answer is
+suffixes and prefixes.
+
+876
+00:46:00,490 --> 00:46:03,830
 You can do suffixes or
-prefixes. But if you need both,
+prefixes, but if you need both,
 
-586
-00:46:03,900 --> 00:46:05,380
-you almost certainly
-need substrings.
+877
+00:46:03,830 --> 00:46:06,700
+you almost certainly need
+substring, because as soon
 
-587
-00:46:06,300 --> 00:46:08,560
-Because as soon as I
-delete the first coin,
+878
+00:46:06,700 --> 00:46:09,880
+as I delete the first
+coin, and then maybe you
 
-588
-00:46:09,180 --> 00:46:11,040
-and then maybe you
-take the second coin,
+879
+00:46:09,880 --> 00:46:11,710
+take the second coin--
 
-589
-00:46:11,780 --> 00:46:17,660
-that's exactly the optimal strategy here. Now you have an arbitrary
-substring in the middle. OK? But substrings are enough, because we're only
+880
+00:46:11,710 --> 00:46:13,750
+that's exactly the optimal
+strategy here-- now
 
-590
-00:46:17,660 --> 00:46:18,600
-deleting from the ends.
+881
+00:46:13,750 --> 00:46:15,775
+you have an arbitrary
+substring in the middle.
 
-591
-00:46:19,220 --> 00:46:20,540
+882
+00:46:15,775 --> 00:46:17,650
+But substrings are
+enough, because we're only
+
+883
+00:46:17,650 --> 00:46:19,060
+leading from the ends.
+
+884
+00:46:19,060 --> 00:46:20,740
 We'll look at substrings.
 
-592
-00:46:23,680 --> 00:46:26,580
-So more precisely, this
-is just the intuition,
+885
+00:46:23,500 --> 00:46:27,370
+So more precisely-- this
+is just the intuition--
 
-593
-00:46:27,260 --> 00:46:35,160
-we're going to define some generic
-x of ij is going to be what is the
+886
+00:46:27,370 --> 00:46:31,715
+we're going to define
+some generic x of i,
 
-594
-00:46:36,940 --> 00:46:37,040
-maximum
+887
+00:46:31,715 --> 00:46:44,300
+j is going to be what is
+the maximum total value I
 
-595
-00:46:39,520 --> 00:46:40,280
-total value
+888
+00:46:44,300 --> 00:47:01,890
+can get from this game, if we
+play it on coins of value Vi
 
-596
-00:46:44,140 --> 00:46:45,020
-I can get
+889
+00:47:01,890 --> 00:47:04,290
+to Vj.
 
-597
-00:46:47,380 --> 00:46:49,020
-from this game
-
-598
-00:46:49,800 --> 00:46:51,820
-if we play it on coins
-
-599
-00:46:53,060 --> 00:46:55,820
-of value
-
-600
-00:46:57,040 --> 00:47:02,800
-vi to vj.
-
-601
-00:47:04,020 --> 00:47:05,520
+890
+00:47:04,290 --> 00:47:07,340
 So that's a substring.
 
-602
-00:47:07,460 --> 00:47:10,810
-So this is one way to write
-down the subproblems. And it's also
+891
+00:47:07,340 --> 00:47:10,030
+So this is one way to
+write down the subproblems,
 
-603
-00:47:12,200 --> 00:47:18,520
-a good way. I mean, you can write
-down a relation on this definition
+892
+00:47:10,030 --> 00:47:13,790
+and it's also a good way.
 
-604
-00:47:21,580 --> 00:47:28,760
-of subproblems. But I'm low on time. There's two ways to solve this
-problem. This is a reasonable way, exploiting that the game is zero -sum.
+893
+00:47:13,790 --> 00:47:21,450
+You could write down a
+relation on this definition
 
-605
-00:47:29,300 --> 00:47:35,100
-But I'd like to change this a little bit to give you,
-I think, what's a cleaner way to solve the problem,
+894
+00:47:21,450 --> 00:47:22,110
+of subproblems.
 
-606
-00:47:36,140 --> 00:47:42,140
-which is to add a third coordinate to my subproblems.
-So now it's parameterized by three things.
+895
+00:47:22,110 --> 00:47:23,280
+But I'm low on time.
 
-607
-00:47:42,880 --> 00:47:45,100
-p here only
+896
+00:47:23,280 --> 00:47:25,690
+There's two ways to
+solve this problem.
 
-608
-00:47:46,440 --> 00:47:47,480
+897
+00:47:25,690 --> 00:47:27,690
+This is a reasonable
+way, exploiting
+
+898
+00:47:27,690 --> 00:47:28,830
+that the game is zero-sum.
+
+899
+00:47:28,830 --> 00:47:32,880
+But I'd like to change just
+a little bit to give you,
+
+900
+00:47:32,880 --> 00:47:36,300
+I think, what's a cleaner way
+to solve the problem, which
+
+901
+00:47:36,300 --> 00:47:40,430
+is to add a third coordinate
+to my subproblems.
+
+902
+00:47:40,430 --> 00:47:42,540
+So now it's parameterized
+by three things.
+
+903
+00:47:42,540 --> 00:47:48,150
+P here is-- only
 has two choices.
 
-609
-00:47:48,480 --> 00:47:49,580
+904
+00:47:48,150 --> 00:47:51,390
 It's me or you.
 
-610
-00:47:51,480 --> 00:47:55,020
-And this gets at a point that's maybe
-not totally clear from this definition.
+905
+00:47:51,390 --> 00:47:53,880
+And this gets at a point
+that's maybe not totally
 
-611
-00:47:55,880 --> 00:48:00,540
-Max total value that I can get
-from this substring of coins. But
+906
+00:47:53,880 --> 00:47:55,680
+clear from this definition--
 
-612
-00:48:01,040 --> 00:48:06,400
-this is not obviously what I need. So obviously,
-at the beginning, I want the whole string.
+907
+00:47:55,680 --> 00:47:59,800
+max total value that I can get
+from these-- this substring
 
-613
-00:48:07,040 --> 00:48:09,360
-And I want to know what
-my maximum value is. Fine.
+908
+00:47:59,800 --> 00:48:00,300
+of coins.
 
-614
-00:48:10,240 --> 00:48:12,850
-And I go first in this
-game. I didn't specify.
+909
+00:48:00,300 --> 00:48:03,780
+But this is not
+obviously what I need.
 
-615
-00:48:14,040 --> 00:48:14,720
-But I do.
+910
+00:48:03,780 --> 00:48:06,870
+So obviously, at the beginning,
+I want the whole string
 
-616
-00:48:16,540 --> 00:48:16,980
-Overloading i.
+911
+00:48:06,870 --> 00:48:10,050
+and I want to know what my
+maximum value is-- fine.
 
-617
-00:48:18,470 --> 00:48:23,220
-But as soon as I do a move, as soon as I take
-the first coin, for example, it's now your turn.
+912
+00:48:10,050 --> 00:48:12,090
+And I go first in this game.
 
-618
-00:48:24,460 --> 00:48:29,720
-And so I don't really want to know the maximum
-total value that I would get if I go first.
+913
+00:48:12,090 --> 00:48:16,260
+I didn't specify, but I do.
 
-619
-00:48:30,980 --> 00:48:33,120
-I'd like to say if
+914
+00:48:16,260 --> 00:48:18,750
+[INAUDIBLE]
 
-620
-00:48:35,280 --> 00:48:36,280
-player p goes first.
+915
+00:48:18,750 --> 00:48:21,720
+But as soon as I do a move-- as
+soon as I take the first coin,
 
-621
-00:48:37,160 --> 00:48:41,200
-I'd really like to know what
-happens in the case where you go first.
+916
+00:48:21,720 --> 00:48:22,540
+for example--
 
-622
-00:48:42,860 --> 00:48:50,040
-And so for some of the substrings, I want to know what happens when you go
-first. And for some of them, I want to know what happens when I go first.
+917
+00:48:22,540 --> 00:48:24,300
+it's now your turn.
 
-623
-00:48:51,650 --> 00:48:56,560
-So if I move, it's your turn. And so we're going to
-flip back and forth between p being me and p being you.
+918
+00:48:24,300 --> 00:48:28,140
+And so I don't really want to
+know the maximum total value
 
-624
-00:48:57,520 --> 00:48:57,840
-p, you.
+919
+00:48:28,140 --> 00:48:30,810
+that I would get if I go first.
 
-625
-00:48:59,110 --> 00:49:03,320
-So you don't have to parameterize by this.
-There's a way to write the recurrence otherwise.
+920
+00:48:30,810 --> 00:48:37,020
+I'd like to say, if
+player P goes first.
 
-626
-00:49:03,900 --> 00:49:05,720
-But this is, I think,
-a lot more intuitive.
+921
+00:48:37,020 --> 00:48:39,870
+I'd really like to
+know what happens
 
-627
-00:49:06,560 --> 00:49:07,820
-Because now we can do
+922
+00:48:39,870 --> 00:48:43,380
+in the case where you go first.
 
-628
-00:49:08,760 --> 00:49:09,930
-a very simple relation,
+923
+00:48:43,380 --> 00:48:45,998
+So for some of the
+substrings, I want
 
-629
-00:49:12,700 --> 00:49:14,240
-which is as follows.
+924
+00:48:45,998 --> 00:48:48,540
+to know what happens when you
+go first, and for some of them,
 
-630
-00:49:16,340 --> 00:49:18,000
+925
+00:48:48,540 --> 00:48:50,373
+I want to know what
+happens when I go first,
+
+926
+00:48:50,373 --> 00:48:52,530
+because as soon as I make
+a move, it's your turn.
+
+927
+00:48:52,530 --> 00:48:55,530
+And so we're going to flip back
+and forth between P being me
+
+928
+00:48:55,530 --> 00:48:57,330
+and P being you--
+
+929
+00:48:57,330 --> 00:49:01,810
+P-U. So you don't
+have to parameterize.
+
+930
+00:49:01,810 --> 00:49:03,810
+There's a way to write
+the recurrence otherwise,
+
+931
+00:49:03,810 --> 00:49:06,390
+but this is, I think,
+a lot more intuitive,
+
+932
+00:49:06,390 --> 00:49:13,340
+because now we can do a
+very simple relation, which
+
+933
+00:49:13,340 --> 00:49:16,240
+is as follows.
+
+934
+00:49:16,240 --> 00:49:18,450
 So I'm going to
 split into two cases.
 
-631
-00:49:18,540 --> 00:49:19,920
-One is x of i, j, me.
+935
+00:49:18,450 --> 00:49:22,220
+One is x of i, j, me and
+the other is x of i, j, you.
 
-632
-00:49:20,520 --> 00:49:22,220
-And the other is x of i, j, you.
+936
+00:49:25,610 --> 00:49:28,280
+So x of i, j, me--
 
-633
-00:49:25,860 --> 00:49:27,300
-So x of i, j, me.
-
-634
-00:49:28,420 --> 00:49:31,180
-So I have some
+937
+00:49:28,280 --> 00:49:30,905
+so I have some
 substring from i to j.
 
-635
-00:49:33,790 --> 00:49:36,920
-What could I do? I could take the first
-coin. Or I could take the second coin.
+938
+00:49:34,060 --> 00:49:34,970
+What could I do?
 
-636
-00:49:37,740 --> 00:49:44,860
-Which should I do? That's my question. What is my first move? Should
-I take the first coin or the second coin? So this is my question.
+939
+00:49:34,970 --> 00:49:37,570
+I could take the first coin or
+I could take the second coin.
 
-637
-00:49:45,560 --> 00:49:47,280
+940
+00:49:37,570 --> 00:49:38,390
+Which should I do?
+
+941
+00:49:38,390 --> 00:49:39,700
+That's my question.
+
+942
+00:49:39,700 --> 00:49:41,140
+What is my first move?
+
+943
+00:49:41,140 --> 00:49:43,510
+Should I take the first
+coin or the second coin?
+
+944
+00:49:43,510 --> 00:49:45,730
+So this is my question.
+
+945
+00:49:45,730 --> 00:49:47,300
 What is the first move?
 
-638
-00:49:51,160 --> 00:49:55,590
-There are exactly two possible answers to that
-question. So we can afford to just brute force them.
+946
+00:49:51,040 --> 00:49:53,870
+There are exactly two possible
+answers to that question,
 
-639
-00:49:56,100 --> 00:49:58,560
-And take the max.
+947
+00:49:53,870 --> 00:49:59,290
+so we can afford to just brute
+force them and take the max.
 
-640
-00:49:59,380 --> 00:50:10,120
-If we're moving, we want the maximum number of points we can get, maximum
-total value of the two choices. So if I take from the i side, the left
+948
+00:49:59,290 --> 00:50:02,650
+If we're moving, we
+want the maximum number
 
-641
-00:50:10,120 --> 00:50:12,840
-side, that would
-be x of i plus 1,
+949
+00:50:02,650 --> 00:50:07,570
+of points we can get-- maximum
+total value of the two choices.
 
-642
-00:50:13,520 --> 00:50:13,840
-j.
+950
+00:50:07,570 --> 00:50:10,910
+So if I take from the
+i side, the left side,
 
-643
-00:50:15,180 --> 00:50:16,180
+951
+00:50:10,910 --> 00:50:14,664
+that would be x sub i plus 1, j.
+
+952
+00:50:14,664 --> 00:50:15,490
+Sorry.
+
+953
+00:50:15,490 --> 00:50:18,100
 And now, crucially,
+we flip players,
 
-644
-00:50:16,760 --> 00:50:18,920
-we flip players.
-And it's your turn.
+954
+00:50:18,100 --> 00:50:21,070
+because then it's your turn.
 
-645
-00:50:20,980 --> 00:50:24,520
+955
+00:50:21,070 --> 00:50:25,095
 And if I take from the j side,
 that will make it j minus 1.
 
-646
-00:50:25,480 --> 00:50:27,540
-This is what I accidentally wrote
-at the beginning of the lecture.
+956
+00:50:25,095 --> 00:50:26,470
+This is what I
+accidentally wrote
 
-647
-00:50:31,820 --> 00:50:32,920
+957
+00:50:26,470 --> 00:50:27,637
+at the beginning of lecture.
+
+958
+00:50:31,630 --> 00:50:33,790
 Also flip players.
 
-648
-00:50:33,960 --> 00:50:44,020
-So either I shrink on the i side or I shrink on the j side. Oh, I should
-add on here the value of the coin that I get. And add on the value of the
+959
+00:50:33,790 --> 00:50:36,550
+So either I shrink on the i
+side or I shrink on the j side.
 
-649
-00:50:44,040 --> 00:50:44,720
-coin that I took.
+960
+00:50:36,550 --> 00:50:41,500
+Oh, I should add on here the
+value of the coin that I get,
 
-650
-00:50:45,600 --> 00:50:49,140
-So this is an expression
+961
+00:50:41,500 --> 00:50:46,900
+and add on the value
+the coin that I took.
+
+962
+00:50:46,900 --> 00:50:49,930
+This is an expression
 inside the max.
 
-651
-00:50:49,940 --> 00:50:50,540
+963
+00:50:49,930 --> 00:50:51,995
 That sum.
 
-652
-00:50:52,120 --> 00:50:53,560
-And if I take the max
-of those two options,
+964
+00:50:51,995 --> 00:50:54,370
+And if I take the max those
+two options, that will give--
 
-653
-00:50:54,480 --> 00:50:57,180
-that is my locally
-brute forced best choice
+965
+00:50:54,370 --> 00:50:59,275
+that is my local brute force
+the best choice of how many--
 
-654
-00:50:58,040 --> 00:51:03,340
-of what are the total value of coins I will
-get out of the remainder given the u start,
+966
+00:50:59,275 --> 00:51:00,650
+what are the total
+value of coins
 
-655
-00:51:03,920 --> 00:51:06,220
+967
+00:51:00,650 --> 00:51:03,760
+I will get out of the
+remainder, given that you start,
+
+968
+00:51:03,760 --> 00:51:06,640
 plus this coin that I took
-right now in the first step
+right now in the first step,
 
-656
-00:51:06,820 --> 00:51:09,040
+969
+00:51:06,640 --> 00:51:09,610
 and for the two possible
-choices of what that coin is.
+choices of what that coin is?
 
-657
-00:51:10,000 --> 00:51:13,440
-What remains is how do we
-define this x of i, j, u?
+970
+00:51:09,610 --> 00:51:14,770
+OK, what remains is, how do
+we define this x of i, j, you.
 
-658
-00:51:14,940 --> 00:51:15,940
-This is a little bit funnier.
+971
+00:51:14,770 --> 00:51:18,820
+This is a little bit funnier,
+but it's conceptually similar.
 
-659
-00:51:17,080 --> 00:51:19,610
-But it's conceptually
-similar. I'm going to write
+972
+00:51:18,820 --> 00:51:25,150
+I'm going to write basically the
+same thing here, but with me,
 
-660
-00:51:20,420 --> 00:51:21,740
-basically the same
+973
+00:51:25,150 --> 00:51:26,980
+instead of you--
+because again, it flips.
 
-661
-00:51:23,140 --> 00:51:24,720
-thing here, but with a me
-
-662
-00:51:25,400 --> 00:51:27,280
-instead of a u.
-Because again, it flips.
-
-663
-00:51:30,780 --> 00:51:33,740
-This is if u go first, then
+974
+00:51:30,670 --> 00:51:35,390
+This is, if you go first, then
 the very next move will be me.
 
-664
-00:51:35,500 --> 00:51:37,660
-So this is just the symmetric
+975
+00:51:35,390 --> 00:51:43,080
+So this is just the
+symmetric formula here.
 
-665
-00:51:40,520 --> 00:51:40,840
-formula here.
+976
+00:51:43,080 --> 00:51:45,650
+I can even put the braces in--
 
-666
-00:51:43,180 --> 00:51:44,620
-I can even put the braces in.
+977
+00:51:45,650 --> 00:51:48,230
+so far, the same.
 
-667
-00:51:45,800 --> 00:51:46,540
-So far the same.
+978
+00:51:48,230 --> 00:51:52,400
+Now, I don't put in the plus Vi
+and I don't put in the plus Vj
 
-668
-00:51:48,360 --> 00:51:54,680
-Now, I don't put in the plus vi. And I don't put in the plus
-vj here. Because if you're moving, I don't get those points.
+979
+00:51:52,400 --> 00:51:54,988
+here, because if you're moving,
+I don't get those points.
 
-669
-00:51:55,300 --> 00:52:01,940
-So there's an asymmetry in this definition. You could define it in different
-ways. But this is the maximum total value that I would get if you start.
+980
+00:51:54,988 --> 00:51:56,780
+So there's an asymmetry
+in this definition.
 
-670
-00:52:02,620 --> 00:52:03,700
+981
+00:51:56,780 --> 00:51:57,950
+You could define it
+in different ways,
+
+982
+00:51:57,950 --> 00:51:59,720
+but this is the
+maximum total value
+
+983
+00:51:59,720 --> 00:52:02,420
+that I would get if you start.
+
+984
+00:52:02,420 --> 00:52:05,120
 So in your first move,
+you get some points,
 
-671
-00:52:04,280 --> 00:52:06,500
-you get some points. But I
-don't get any points out of that.
+985
+00:52:05,120 --> 00:52:06,990
+but I don't get any
+points out of that.
 
-672
-00:52:07,060 --> 00:52:09,200
-So there's no plus
-vi. There's no plus vj.
+986
+00:52:06,990 --> 00:52:08,240
+So there's no plus Vi.
 
-673
-00:52:09,760 --> 00:52:15,100
-It's just you either choose the i -th coin or you choose
-the j -th coin. And then the coins that remain, for me,
+987
+00:52:08,240 --> 00:52:09,530
+There's no plus Vj.
 
-674
-00:52:15,660 --> 00:52:16,360
+988
+00:52:09,530 --> 00:52:11,840
+It's just you either
+choose the i-th coin
+
+989
+00:52:11,840 --> 00:52:13,820
+or you choose the j-th
+coin, and then the coins
+
+990
+00:52:13,820 --> 00:52:17,550
+that remain for me
 shrink accordingly.
 
-675
-00:52:17,600 --> 00:52:17,780
-Now,
+991
+00:52:17,550 --> 00:52:19,895
+Now, you're kind of
+a pain in the ass.
 
-676
-00:52:18,860 --> 00:52:23,260
-you're kind of a pain in the ass. You're an adversary.
-You're trying to minimize my score, potentially.
+992
+00:52:19,895 --> 00:52:21,270
+You're an adversary
+you're trying
 
-677
-00:52:24,140 --> 00:52:31,600
-Because you're trying to maximize your score. This is a zero -sum game.
-So everything that you get, I don't get. So if you want to maximize your
+993
+00:52:21,270 --> 00:52:24,360
+to minimize my score
+potentially because you're
 
-678
-00:52:31,600 --> 00:52:33,920
-score, you're trying to minimize
-my score. These are symmetric things.
+994
+00:52:24,360 --> 00:52:25,780
+trying to maximize your score.
 
-679
-00:52:34,460 --> 00:52:35,860
+995
+00:52:25,780 --> 00:52:26,860
+This is a 0 sum game.
+
+996
+00:52:26,860 --> 00:52:30,292
+So anything that
+you get I don't get.
+
+997
+00:52:30,292 --> 00:52:31,750
+If you want to
+maximize your score,
+
+998
+00:52:31,750 --> 00:52:33,208
+you're trying to
+minimize my score.
+
+999
+00:52:33,208 --> 00:52:34,420
+These are symmetric things.
+
+1000
+00:52:34,420 --> 00:52:37,620
 And so if you think for a while,
+the right thing to put here
 
-680
-00:52:36,410 --> 00:52:38,240
-the right thing
-to put here is min.
+1001
+00:52:37,620 --> 00:52:39,030
+is min.
 
-681
-00:52:39,160 --> 00:52:42,500
-From our perspective, we're imagining
-what is the worst case that could happen,
+1002
+00:52:39,030 --> 00:52:40,710
+From our perspective,
+we're imagining
 
-682
-00:52:43,180 --> 00:52:44,080
-no matter what you do.
+1003
+00:52:40,710 --> 00:52:43,410
+what is the worst case that
+could happen, no matter
 
-683
-00:52:45,240 --> 00:52:53,260
-And we don't have control over what you do. And so we'd really like
-to see what score would I get if you chose the i -th coin? What
+1004
+00:52:43,410 --> 00:52:45,070
+what you do.
 
-684
-00:52:53,780 --> 00:52:56,000
-score do you get if
-you chose the j -th coin?
+1005
+00:52:45,070 --> 00:52:48,250
+And we don't have
+control over what you do,
 
-685
-00:52:57,110 --> 00:53:01,310
-And then what we get is going to be
-the worst of those two possibilities.
+1006
+00:52:48,250 --> 00:52:51,748
+and so we'd really like
+to see, what score would I
 
-686
-00:53:02,380 --> 00:53:08,060
-So when we get to choose, we're maximizing. And this is
-a general two -player phenomenon that when you choose,
+1007
+00:52:51,748 --> 00:52:53,040
+get if you chose the i-th coin?
 
-687
-00:53:08,640 --> 00:53:11,730
-we end up minimizing. Because that's
-the saddest thing that can happen to us.
+1008
+00:52:53,040 --> 00:52:57,360
+What score do you get if
+you chose the j-th coin?
 
-688
-00:53:13,180 --> 00:53:16,840
+1009
+00:52:57,360 --> 00:53:00,690
+And then what we get is going
+to be the worst of those two
+
+1010
+00:53:00,690 --> 00:53:02,290
+possibilities.
+
+1011
+00:53:02,290 --> 00:53:04,800
+So when we get to
+choose, we're maximizing.
+
+1012
+00:53:04,800 --> 00:53:06,870
+And this is a general
+two player phenomenon
+
+1013
+00:53:06,870 --> 00:53:09,630
+that, when you choose,
+we end up minimizing,
+
+1014
+00:53:09,630 --> 00:53:12,870
+because that's the saddest
+thing that could happen to us.
+
+1015
+00:53:12,870 --> 00:53:18,480
 OK, this is one way to
 write a recurrence relation.
 
-689
-00:53:18,700 --> 00:53:19,800
+1016
+00:53:18,480 --> 00:53:25,480
 We have, of course,
+all of SRTBOT to do,
 
-690
-00:53:23,570 --> 00:53:33,500
-all of sort bot to do. So the topological order here is
-in increasing length of substrings. So the t is increasing
+1017
+00:53:25,480 --> 00:53:30,100
+so the topological order
+here is in increasing length
 
-691
-00:53:34,240 --> 00:53:35,240
-j minus i.
+1018
+00:53:30,100 --> 00:53:31,190
+of substance.
 
-692
-00:53:35,920 --> 00:53:38,700
-Start with empty
-strings. So base case is
+1019
+00:53:31,190 --> 00:53:35,680
+So the T is
+increasing j minus i.
 
-693
-00:53:39,420 --> 00:53:40,960
-that x of i,
+1020
+00:53:35,680 --> 00:53:37,040
+Start with empty strings.
 
-694
-00:53:41,640 --> 00:53:42,460
-i me.
+1021
+00:53:37,040 --> 00:53:46,120
+So base case is that
+x of i, i, me is Vi.
 
-695
-00:53:43,680 --> 00:53:44,200
-Is vi.
-
-696
-00:53:45,720 --> 00:53:47,880
-So here, I'm inclusive in
-
-697
-00:53:48,460 --> 00:53:49,670
+1022
+00:53:46,120 --> 00:53:50,600
+So here I'm inclusive in
 both ends in this definition.
 
-698
-00:53:50,680 --> 00:53:56,080
-So there is a coin I can take at the end. But if you move last
-and there's one coin left, then I don't get it. So it's 0.
+1023
+00:53:50,600 --> 00:53:52,532
+So there is a coin I
+can take at the end.
 
-699
-00:53:56,860 --> 00:54:00,760
+1024
+00:53:52,532 --> 00:53:54,490
+But if you move last and
+there's one coin left,
+
+1025
+00:53:54,490 --> 00:53:57,010
+then I don't get it, so it's 0.
+
+1026
+00:53:57,010 --> 00:54:02,110
 Then we have the original
-problem. That is xij me.
+problem that is x i, j, me--
 
-700
-00:54:02,360 --> 00:54:02,460
-Sorry,
+1027
+00:54:02,110 --> 00:54:05,740
+sorry-- x 0, n.
 
-701
-00:54:03,100 --> 00:54:09,260
-x0n. That's the entire coin set starting
-with me. That was the problem I wanted to do.
+1028
+00:54:05,740 --> 00:54:07,900
+That's the entire coin
+set, starting with me.
 
-702
-00:54:09,760 --> 00:54:11,430
-And then the running
-time we get is
+1029
+00:54:07,900 --> 00:54:09,550
+That was the problem
+I wanted to do.
 
-703
-00:54:11,940 --> 00:54:14,380
-the number of subproblems.
-That's theta n squared
+1030
+00:54:09,550 --> 00:54:13,240
+And then the running time we get
+is the number of subproblems--
 
-704
-00:54:15,220 --> 00:54:16,320
-because we're doing substrings
+1031
+00:54:13,240 --> 00:54:16,870
+that's theta n squared, because
+we're doing substrings--
 
-705
-00:54:17,060 --> 00:54:21,900
-times the amount of non -recursive work I do here.
-That's just a max of two numbers. Very simple.
+1032
+00:54:16,870 --> 00:54:19,960
+times the amount of
+non-recursive work I do here.
 
-706
-00:54:22,580 --> 00:54:22,900
+1033
+00:54:19,960 --> 00:54:21,350
+That's just a max
+of two numbers.
+
+1034
+00:54:21,350 --> 00:54:22,240
+Very simple.
+
+1035
+00:54:22,240 --> 00:54:25,210
 Constant time.
 
-707
-00:54:25,360 --> 00:54:26,380
+1036
+00:54:25,210 --> 00:54:26,440
 So this is quadratic.
 
-708
-00:54:30,720 --> 00:54:32,640
+1037
+00:54:31,100 --> 00:54:32,320
 Let me show you an example.
 
-709
-00:54:35,020 --> 00:54:36,180
-This is hard to draw.
+1038
+00:54:34,910 --> 00:54:38,050
+This is hard to draw, but
+what I've described here
 
-710
-00:54:36,880 --> 00:54:39,480
-But what I've described here is
-called solution 2 in the notes.
+1039
+00:54:38,050 --> 00:54:40,970
+is called solution
+2 in the notes.
 
-711
-00:54:41,920 --> 00:54:42,400
-5, 10,
+1040
+00:54:40,970 --> 00:54:42,010
+So here's our sequence--
 
-712
-00:54:43,180 --> 00:54:52,060
-125 in both directions. And what we're interested in is all
-substrings. So over here, I've written the choice for i.
+1041
+00:54:42,010 --> 00:54:43,540
+5, 10, 100, 25--
 
-713
-00:54:52,960 --> 00:54:55,700
-So we start at one of
-these. And if you start here,
+1042
+00:54:43,540 --> 00:54:45,310
+in both directions.
 
-714
-00:54:56,300 --> 00:55:00,800
-you can't end earlier than there. So that's
-why we're in the upper diagonal of this matrix.
+1043
+00:54:45,310 --> 00:54:48,070
+And what we're interested
+in is all substrings.
 
-715
-00:55:01,340 --> 00:55:07,380
-And then there's two versions of each problem, the white version and the
-blue version just down into the right of it if you can't see what blue is.
+1044
+00:54:48,070 --> 00:54:53,050
+So over here I've
+written the choice for i.
 
-716
-00:55:07,940 --> 00:55:10,860
-This is the version where you start.
-This is the version where I start.
+1045
+00:54:53,050 --> 00:54:56,110
+So we start at one of these,
+and if you start here,
 
-717
-00:55:11,960 --> 00:55:16,700
-And I've labeled here all of the different numbers.
-Please admire because this took a long time to draw.
+1046
+00:54:56,110 --> 00:54:58,050
+you can't end
+earlier than there.
 
-718
-00:55:17,600 --> 00:55:22,320
-But in particular, we have 105 here, meaning
-that the maximum points I can get are 105.
+1047
+00:54:58,050 --> 00:55:01,250
+So that's why we're in the
+upper diagonal of this matrix.
 
-719
-00:55:22,840 --> 00:55:24,600
-And that's the case because if
+1048
+00:55:01,250 --> 00:55:03,557
+And then there's two
+versions of each problem--
 
-720
-00:55:25,260 --> 00:55:27,040
-we look over
-there, it is the max
+1049
+00:55:03,557 --> 00:55:05,140
+the white version
+and the blue version
 
-721
-00:55:27,640 --> 00:55:31,020
-of these two incoming values
+1050
+00:55:05,140 --> 00:55:06,515
+just down and to
+the right of it.
 
-722
-00:55:31,700 --> 00:55:32,520
-plus
+1051
+00:55:06,515 --> 00:55:08,050
+If you can't see
+what blue is, this
 
-723
-00:55:33,040 --> 00:55:39,380
-the vi that I get. So either I go to the left and
-I take that item or I go down and I take that item.
+1052
+00:55:08,050 --> 00:55:09,670
+is the version where you start.
 
-724
-00:55:42,460 --> 00:55:45,120
-The option here is
-I went to the left
+1053
+00:55:09,670 --> 00:55:11,740
+This is the version
+where I start.
 
-725
-00:55:46,020 --> 00:55:46,800
-and took,
+1054
+00:55:11,740 --> 00:55:14,650
+And I've labeled here all
+of the different numbers.
 
-726
-00:55:47,560 --> 00:55:56,440
-well, that's going to be tricky to do in time. The claim is that
-the best answer here is to go here with the 100 and take the 5
+1055
+00:55:14,650 --> 00:55:17,470
+Please admire, because this
+took a long time to draw.
 
-727
-00:55:57,060 --> 00:56:00,160
-because going down corresponds
-to removing the last item.
+1056
+00:55:17,470 --> 00:55:19,510
+But in particular,
+we have 105 here,
 
-728
-00:56:00,660 --> 00:56:07,020
-If I went to the left, that corresponds to removing, sorry, the first item.
-If I went to the left, that corresponds to removing the last item. So my
+1057
+00:55:19,510 --> 00:55:22,630
+meaning that the maximum
+points I can get 105.
 
-729
-00:56:07,020 --> 00:56:08,440
-options are 10 plus 25,
+1058
+00:55:22,630 --> 00:55:26,020
+And that's the case because,
+if we look over there,
 
-730
-00:56:09,320 --> 00:56:10,130
-which is 35,
+1059
+00:55:26,020 --> 00:55:31,960
+it is the max of these
+two incoming values
 
-731
-00:56:12,800 --> 00:56:14,980
-100 plus 5, 105 wins.
+1060
+00:55:31,960 --> 00:55:34,010
+plus the Vi that I get.
 
-732
-00:56:15,520 --> 00:56:18,640
-So that's why there's a red edge
-here showing that was my better choice.
+1061
+00:55:34,010 --> 00:55:38,290
+So either I go to the left and
+I take that item or I go down
 
-733
-00:56:19,600 --> 00:56:24,040
-And in general, if you follow these parent
-pointers back, it gives you the optimal strategy
+1062
+00:55:38,290 --> 00:55:40,870
+and I take that item.
 
-734
-00:56:24,580 --> 00:56:32,000
-in what you should do. First, you should take the 5 is what this is saying
-because we just clipped off the 5. We used to start here. Now we start
+1063
+00:55:40,870 --> 00:55:47,970
+So the option here is I
+went to the left and took--
 
-735
-00:56:32,060 --> 00:56:33,540
-here in this subinterval.
+1064
+00:55:47,970 --> 00:55:50,820
+well, that's going to
+be tricky to do in time.
 
-736
-00:56:34,340 --> 00:56:35,020
-Then
+1065
+00:55:50,820 --> 00:55:53,170
+The claim is that
+the best answer here
 
-737
-00:56:35,740 --> 00:56:38,680
-our opponent, to be
-annoying, will take the 25.
+1066
+00:55:53,170 --> 00:55:58,330
+is to go here with the 100 and
+take the 5, because going down
 
-738
-00:56:39,240 --> 00:56:40,740
-Doesn't actually
+1067
+00:55:58,330 --> 00:56:00,530
+corresponds to
+removing the last item.
+
+1068
+00:56:00,530 --> 00:56:02,800
+If I went to the left,
+that corresponds to--
+
+1069
+00:56:02,800 --> 00:56:03,785
+sorry-- the first item.
+
+1070
+00:56:03,785 --> 00:56:05,410
+If I went to the
+left, that corresponds
+
+1071
+00:56:05,410 --> 00:56:07,390
+to removing the last
+item, so my options
+
+1072
+00:56:07,390 --> 00:56:14,390
+are 10 plus 25, which is
+35, versus 100 plus 5.
+
+1073
+00:56:14,390 --> 00:56:17,530
+105 wins, so that's why
+there's a red edge here showing
+
+1074
+00:56:17,530 --> 00:56:19,460
+that was my better choice.
+
+1075
+00:56:19,460 --> 00:56:22,390
+And in general, if you follow
+these parent pointers back,
+
+1076
+00:56:22,390 --> 00:56:25,855
+it gives you the optimal
+strategy in what you should do.
+
+1077
+00:56:25,855 --> 00:56:28,480
+First, you should take the 5 is
+what this is saying, because we
+
+1078
+00:56:28,480 --> 00:56:30,310
+just clipped off the 5.
+
+1079
+00:56:30,310 --> 00:56:31,750
+We used to start
+here, and now we
+
+1080
+00:56:31,750 --> 00:56:34,480
+start here in this subinterval.
+
+1081
+00:56:34,480 --> 00:56:39,280
+Then our opponents, to be
+annoying, will take the 25--
+
+1082
+00:56:39,280 --> 00:56:41,110
+doesn't actually
 matter, I think.
 
-739
-00:56:41,920 --> 00:56:47,160
-They'll take the 100. And then
-they take the 10. And it's game over.
+1083
+00:56:41,110 --> 00:56:44,710
+Then we will take the
+100, and then they
 
-740
-00:56:48,900 --> 00:56:53,960
-All the numbers here are how many points we get. It doesn't say how
-many points the opponent gets. Of course, you could add that as well.
+1084
+00:56:44,710 --> 00:56:48,507
+take the 10, and it's game over.
 
-741
-00:56:55,000 --> 00:56:58,380
+1085
+00:56:48,507 --> 00:56:50,340
+OK, all the numbers
+here are how many points
+
+1086
+00:56:50,340 --> 00:56:52,810
+we get-- doesn't say how many
+points the opponent gets.
+
+1087
+00:56:52,810 --> 00:56:54,870
+Of course, you could
+add that as well.
+
+1088
+00:56:54,870 --> 00:57:00,060
 It's just the total
 sum minus what we get.
 
-742
-00:57:00,180 --> 00:57:03,470
-Now let me come back to high
-level here. What we're really doing
+1089
+00:57:00,060 --> 00:57:02,160
+Now, let me come back
+to high level here.
 
-743
-00:57:04,580 --> 00:57:06,480
-is subproblem expansion.
+1090
+00:57:02,160 --> 00:57:07,290
+What we're really doing
+is subproblem expansion,
 
-744
-00:57:07,440 --> 00:57:11,000
-And this is an idea that we
+1091
+00:57:07,290 --> 00:57:11,070
+and this is an idea that we
 will expand on next lecture.
 
-745
-00:57:15,640 --> 00:57:22,860
-And the idea is that sometimes you start with the obvious subproblems of
-prefixes, suffixes, or substrings. Here, the obvious version was substrings
+1092
+00:57:15,790 --> 00:57:18,160
+And the idea is
+that sometimes you
 
-746
-00:57:22,860 --> 00:57:27,420
-because we're removing from both ends. If
-you don't know, probably suffixes or prefixes
+1093
+00:57:18,160 --> 00:57:20,200
+start with the obvious
+subproblems of prefixes,
 
-747
-00:57:28,420 --> 00:57:28,920
+1094
+00:57:20,200 --> 00:57:21,310
+suffixes, or substrings.
+
+1095
+00:57:21,310 --> 00:57:23,018
+Here, the obvious
+version was substrings,
+
+1096
+00:57:23,018 --> 00:57:24,700
+because we were
+moving from both ends.
+
+1097
+00:57:24,700 --> 00:57:28,295
+If you don't know, probably
+suffixes or prefixes
+
+1098
+00:57:28,295 --> 00:57:28,795
 are enough.
 
-748
-00:57:31,880 --> 00:57:34,620
-So we start there. But sometimes,
-that's still not enough subproblems.
+1099
+00:57:31,625 --> 00:57:33,250
+So we start there,
+but sometimes that's
 
-749
-00:57:35,730 --> 00:57:40,860
-Here, as soon as we made a move, our problem almost turned
-upside down because now it's your turn instead of my turn.
+1100
+00:57:33,250 --> 00:57:35,710
+still not enough subproblems.
 
-750
-00:57:41,680 --> 00:57:43,280
+1101
+00:57:35,710 --> 00:57:38,290
+Here, as soon as we made
+a move, our problem almost
+
+1102
+00:57:38,290 --> 00:57:39,790
+turned upside-down,
+because now it's
+
+1103
+00:57:39,790 --> 00:57:41,530
+your turn, instead of my turn.
+
+1104
+00:57:41,530 --> 00:57:43,640
 And that was just
-annoying to deal with.
+annoying to deal with,
 
-751
-00:57:43,780 --> 00:57:45,340
-And so whenever you
+1105
+00:57:43,640 --> 00:57:47,260
+and so we could-- whenever you
+run into a new type of problem,
 
-752
-00:57:45,860 --> 00:57:51,840
-run into a new type of problem, just build more subproblems. As
-long as it stays a polynomial number, we'll get polynomial time.
+1106
+00:57:47,260 --> 00:57:48,490
+just build more subproblems.
 
-753
-00:57:52,880 --> 00:57:59,220
-And so here, we doubled the number of subproblems to just the B case and
-the U case. And that made this recurrence really easy to write. In the
+1107
+00:57:48,490 --> 00:57:50,680
+As long as it stays
+polynomial number,
 
-754
-00:57:59,220 --> 00:58:01,650
-notes, you'll see a messier way
-to write it if you don't do that.
+1108
+00:57:50,680 --> 00:57:53,240
+we'll get polynomial time.
 
-755
-00:58:02,300 --> 00:58:06,420
-In the examples we'll see next lecture,
-we're going to do a lot more expansion, maybe
+1109
+00:57:53,240 --> 00:57:55,420
+And so here we doubled
+the number of subproblems
 
-756
-00:58:07,300 --> 00:58:09,360
-multiplying the number of
-subproblems by n or n squared.
+1110
+00:57:55,420 --> 00:57:57,280
+to just the me case
+and the you case,
 
-757
-00:58:10,080 --> 00:58:10,860
-And this will give us,
+1111
+00:57:57,280 --> 00:57:58,990
+and that made this recurrence
+really easy to write.
 
-758
-00:58:11,820 --> 00:58:15,060
-it will let us add
-more constraints
+1112
+00:57:58,990 --> 00:58:01,115
+In the notes, you'll see
+a messier way to write it,
 
-759
-00:58:15,820 --> 00:58:15,960
-to
+1113
+00:58:01,115 --> 00:58:02,110
+if you don't do that.
 
-760
-00:58:17,120 --> 00:58:18,840
-our subproblems like we did
+1114
+00:58:02,110 --> 00:58:03,980
+In the examples we'll
+see next lecture,
 
-761
-00:58:19,440 --> 00:58:22,780
-in longest increasing subsequence.
-We added this constraint
+1115
+00:58:03,980 --> 00:58:06,430
+we're going to do a
+lot more expansion,
 
-762
-00:58:23,480 --> 00:58:30,840
-that we start with a particular item. The more subproblems we have, we can
-consider more constraints because we'll just brute force all the possible
+1116
+00:58:06,430 --> 00:58:10,010
+maybe multiplying the number
+of problems by n or n squared.
 
-763
-00:58:30,840 --> 00:58:32,020
-constraints that could apply.
+1117
+00:58:10,010 --> 00:58:12,100
+And this will give us--
 
-764
-00:58:32,780 --> 00:58:34,320
-We'll see more
+1118
+00:58:12,100 --> 00:58:17,800
+it will let us add more
+constraints to our subproblems,
+
+1119
+00:58:17,800 --> 00:58:21,400
+like we did in longest
+increasing subsequence.
+
+1120
+00:58:21,400 --> 00:58:25,340
+We added this constraint that
+we start with a particular item.
+
+1121
+00:58:25,340 --> 00:58:28,450
+The more subproblems we have, we
+can consider more constraints,
+
+1122
+00:58:28,450 --> 00:58:31,330
+because we'll just brute force
+all the possible constraints
+
+1123
+00:58:31,330 --> 00:58:32,560
+that could apply.
+
+1124
+00:58:32,560 --> 00:58:34,760
+Well, we'll see more
 of that next time.
 
-765
-00:58:34,840 --> 00:58:35,730
+1125
+00:58:34,760 --> 00:58:36,750
 That's it for today.
-
